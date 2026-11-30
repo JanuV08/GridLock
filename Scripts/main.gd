@@ -36,6 +36,7 @@ func _ready() -> void:
 	Global.enemyCount = 0
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
+	Global.gold = starting_gold + (Global.level - 1) * 75
 	
 	$waveButton.process_mode = Node.PROCESS_MODE_ALWAYS
 	$waveButton.disabled = false
@@ -126,7 +127,7 @@ func spawn(lvl: PackedScene) -> void:
 	
 	var new_enemy = lvl.instantiate()
 	# V Levelu 1 je násobič 1.0x, v Levelu 2 1.15x, v Levelu 5 1.60x
-	var hp_mult: float = 1.0 + (Global.level - 1) * 0.15
+	var hp_mult: float = 1.0 + (Global.level - 1) * 0.10
 	new_enemy.max_hp = roundi(new_enemy.max_hp * hp_mult)
 	
 	new_path_follow.add_child(new_enemy)
@@ -142,44 +143,69 @@ func spawn_wave(wave: int) -> void:
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
 	
-	var mult: float = 1.0 + (Global.level - 1) * 0.2
-	var c1: int = 0; var d1: float = 0.6
-	var c2: int = 0; var d2: float = 0.7
-	var c3: int = 0; var d3: float = 0.9
+	var mult: float = 1.0 + (Global.level - 1) * 0.15
+	# Formát položky: [scéna_nepřítele, počet_kusů, rozestup_v_sekundách]
+	var sequence: Array = []
 	
 	match wave:
 		1:
-			c1 = roundi(8 * mult); d1 = 0.7
+			sequence = [
+				[LVL1, 8, 0.7]
+			]
 		2:
-			c1 = roundi(14 * mult); d1 = 0.6
+			sequence = [
+				[LVL1, 14, 0.6]
+			]
 		3:
-			c1 = roundi(8 * mult); d1 = 0.6
-			c2 = roundi(3 * mult); d2 = 0.8
+			sequence = [
+				[LVL1, 3, 0.6], [LVL2, 1, 0.8],
+				[LVL1, 3, 0.6], [LVL2, 1, 0.8],
+				[LVL1, 2, 0.6], [LVL2, 1, 0.8]
+			]
 		4:
-			c1 = roundi(10 * mult); d1 = 0.6
-			c2 = roundi(6 * mult); d2 = 0.7
+			sequence = [
+				[LVL1, 4, 0.6], [LVL2, 2, 0.75],
+				[LVL1, 3, 0.6], [LVL2, 2, 0.75],
+				[LVL1, 3, 0.6], [LVL2, 2, 0.75]
+			]
 		5:
-			c1 = roundi(8 * mult); d1 = 0.6
-			c2 = roundi(4 * mult); d2 = 0.7
-			c3 = maxi(1, roundi(1 * mult)); d3 = 1.0
+			sequence = [
+				[LVL1, 4, 0.6], [LVL2, 2, 0.75],
+				[LVL3, 1, 1.0],
+				[LVL1, 4, 0.6], [LVL2, 2, 0.75]
+			]
 		6:
-			c1 = roundi(15 * mult); d1 = 0.5
-			c2 = roundi(6 * mult); d2 = 0.7
-			c3 = roundi(2 * mult); d3 = 1.0
+			sequence = [
+				[LVL1, 5, 0.55], [LVL2, 2, 0.75], [LVL3, 1, 1.0],
+				[LVL1, 5, 0.55], [LVL2, 2, 0.75],
+				[LVL1, 5, 0.55], [LVL2, 2, 0.75], [LVL3, 1, 1.0]
+			]
 		7:
-			c1 = roundi(12 * mult); d1 = 0.5
-			c2 = roundi(8 * mult); d2 = 0.6
-			c3 = roundi(3 * mult); d3 = 0.9
+			sequence = [
+				[LVL1, 4, 0.55], [LVL2, 3, 0.7], [LVL3, 1, 0.95],
+				[LVL1, 4, 0.55], [LVL2, 3, 0.7], [LVL3, 1, 0.95],
+				[LVL1, 4, 0.55], [LVL2, 2, 0.7], [LVL3, 1, 0.95]
+			]
 		8:
-			c1 = roundi(20 * mult); d1 = 0.45
-			c2 = roundi(8 * mult); d2 = 0.6
-			c3 = roundi(5 * mult); d3 = 0.8
-			
-	wave_total_enemies = c1 + c2 + c3
-	if c1 > 0: await spawn_group(LVL1, c1, d1)
-	if c2 > 0: await spawn_group(LVL2, c2, d2)
-	if c3 > 0: await spawn_group(LVL3, c3, d3)
+			sequence = [
+				[LVL1, 4, 0.5], [LVL2, 2, 0.65], [LVL3, 1, 0.9],
+				[LVL1, 4, 0.5], [LVL2, 2, 0.65], [LVL3, 1, 0.9],
+				[LVL1, 4, 0.5], [LVL2, 2, 0.65], [LVL3, 1, 0.9],
+				[LVL1, 4, 0.5], [LVL2, 2, 0.65], [LVL3, 1, 0.9],
+				[LVL1, 4, 0.5], [LVL3, 1, 0.9]
+			]
 	
+	# Spočítáme přesný celkový počet nepřátel pro UI ($enemiesLeft) ještě před startem
+	wave_total_enemies = 0
+	for batch in sequence:
+		wave_total_enemies += roundi(batch[1] * mult)
+		
+	# Postupně odspawnujeme jednotlivé promíchané skupinky
+	for batch in sequence:
+		var count: int = roundi(batch[1] * mult)
+		if count > 0:
+			await spawn_group(batch[0], count, batch[2])
+			
 	is_spawning = false
 
 func _on_button_pressed() -> void:

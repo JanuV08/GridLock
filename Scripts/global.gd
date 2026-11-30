@@ -15,7 +15,7 @@ var lvl5Completed = false
 var nextBtnPressed = false
 var gold: int = 250
 var turretLVL1_cost: int = 100
-var turretLVL2_cost: int = 180
+var turretLVL2_cost: int = 220
 var turretLVL3_cost: int = 500
 var volume: float = 1.0
 
