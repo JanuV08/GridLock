@@ -28,17 +28,15 @@ func _get_enemy_node(body: Node2D) -> Node2D:
 
 func _on_attack_range_body_entered(body: Node2D) -> void:
 	var enemy = _get_enemy_node(body)
-	print("ENTER: body=", body.name, " -> vysledny enemy=", enemy)
 	
 	if enemy and not enemy in enemies_in_range:
 		enemies_in_range.append(enemy)
-		print("Pocet nepriatel v dosahu: ", enemies_in_range.size())
+
 		if damage_timer.is_stopped():
 			damage_timer.start()
 
 func _on_attack_range_body_exited(body: Node2D) -> void:
 	var enemy = _get_enemy_node(body)
-	print("EXIT: body=", body.name, " -> vysledny enemy=", enemy)
 	
 	if enemy in enemies_in_range:
 		enemies_in_range.erase(enemy)

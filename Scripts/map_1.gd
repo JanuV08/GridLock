@@ -20,6 +20,7 @@ func _ready() -> void:
 	lvl3Btn.pivot_offset = lvl3Btn.size / 2
 	lvl4Btn.pivot_offset = lvl4Btn.size / 2
 	lvl5Btn.pivot_offset = lvl5Btn.size / 2
+	
 	#lvl 1
 	if Global.lvl1Completed == true:
 		$lvl1Btn.texture_normal = btn_completed
@@ -73,6 +74,7 @@ func reset(lvl,enemyCount,hp) -> void:
 	Global.gold = 250
 	
 func _on_back_btn_pressed() -> void:
+	
 	Music.play_click()
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 

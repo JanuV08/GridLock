@@ -18,3 +18,57 @@ var turretLVL1_cost: int = 100
 var turretLVL2_cost: int = 180
 var turretLVL3_cost: int = 500
 var volume: float = 1.0
+
+const SAVE_PATH = "user://save.cfg"
+
+var unlocked_level: int = 1
+
+func _ready() -> void:
+	load_game()
+
+func save_game() -> void:
+	var config := ConfigFile.new()
+	config.set_value("progress", "unlocked_level", unlocked_level)
+	config.set_value("settings", "volume", volume)
+	config.save(SAVE_PATH)
+
+func load_game() -> void:
+	var config := ConfigFile.new()
+	# Pokud soubor ještě neexistuje (hráč hru zapnul poprvé), nechají se výchozí hodnoty
+	if config.load(SAVE_PATH) != OK:
+		return
+	
+	unlocked_level = config.get_value("progress", "unlocked_level", 1)
+	volume = config.get_value("settings", "volume", 1.0)
+	match unlocked_level:
+		0:
+			lvl1Completed = false
+			lvl2Completed = false
+			lvl3Completed = false
+			lvl4Completed = false
+			lvl5Completed = false
+		1: 
+			lvl1Completed = true
+		2: 
+			lvl1Completed = true
+			lvl2Completed = true
+		3: 
+			lvl1Completed = true
+			lvl2Completed = true
+			lvl3Completed = true
+		4: 
+			lvl1Completed = true
+			lvl2Completed = true
+			lvl3Completed = true
+			lvl4Completed = true
+		5: 
+			lvl1Completed = true
+			lvl2Completed = true
+			lvl3Completed = true
+			lvl4Completed = true
+			lvl5Completed = true
+
+func reset_progress() ->void:
+	unlocked_level = 0
+	save_game()
+	load_game()

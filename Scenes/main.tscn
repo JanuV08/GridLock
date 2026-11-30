@@ -57,6 +57,9 @@ offset_top = 180.0
 offset_right = 362.0
 offset_bottom = 231.0
 
+[node name="ResetProgressButton" parent="PauseMenu/settings/TextureRect" parent_id_path=PackedInt32Array(1427811714, 703400629, 1610434915) index="3" unique_id=811084417]
+visible = false
+
 [node name="Konec" parent="." unique_id=385382761 instance=ExtResource("4_ynf5e")]
 position = Vector2(1579, 512)
 

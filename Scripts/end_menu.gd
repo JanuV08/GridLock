@@ -27,6 +27,8 @@ func _process(_delta: float) -> void:
 			$levelWon.play()
 			Global.levelWon = true
 			_set_level_completed(Global.level, true)
+			Global.unlocked_level = maxi(Global.unlocked_level, Global.level + 1)
+			Global.save_game()
 			
 			if Global.health == 5:
 				$TextureRect/star_1.texture = star_done
