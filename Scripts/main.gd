@@ -48,10 +48,10 @@ func _get_active_level_root() -> Node:
 	return lvl_node if lvl_node != null else self
 
 func _process(_delta: float) -> void:
-	$enemiesLeft.text = "1".repeat(max(0, wave_total_enemies - Global.enemiesKilled))
-	$gold.text = str(Global.gold)
-	$HP.text = str(Global.health) + " / 5"
-	$HealthBar.value = Global.health
+	$main_ui/ColorRect/enemiesLeftIcon/enemiesLeft.text = "1".repeat(max(0, wave_total_enemies - Global.enemiesKilled))
+	$main_ui/ColorRect/gold.text = str(Global.gold)
+	$main_ui/ColorRect/HealthBar/HP.text = str(Global.health) + " / 5"
+	$main_ui/ColorRect/HealthBar.value = Global.health
 
 	# Kontrola konce aktuální vlny
 	if wave_running and not is_spawning and Global.enemyCount <= 0:

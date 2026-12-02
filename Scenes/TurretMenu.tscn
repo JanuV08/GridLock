@@ -17,7 +17,7 @@ base_font = ExtResource("4_0vub3")
 spacing_glyph = 1
 
 [node name="TurretMenu" type="Control" unique_id=1637748730]
-z_index = 5
+z_index = 10
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_u5dek")

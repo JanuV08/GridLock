@@ -131,6 +131,7 @@ offset_left = -34.0
 offset_top = -42.0
 offset_right = 34.0
 offset_bottom = -32.0
+mouse_filter = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_xgwiv")
 step = 1.0
 rounded = true

@@ -83,12 +83,11 @@ func _on_next_btn_pressed() -> void:
 	Global.nextBtnPressed = true
 
 func _on_menu_btn_pressed() -> void:
-
 	Music.play_click()
-
 	_reset_global_stats()
 	Global.levelWon = false
 	spusteno = false
 	get_tree().paused = false
+	Global.save_game()
 
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")

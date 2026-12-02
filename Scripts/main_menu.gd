@@ -72,7 +72,6 @@ func _on_quit_btn_mouse_exited() -> void:
 
 func _on_quit_btn_pressed() -> void:
 	Music.play_click()
-	await get_tree().create_timer(0.1).timeout
 	get_tree().quit()
 
 

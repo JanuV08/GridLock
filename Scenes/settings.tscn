@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dtixj8j2jvi5f" path="res://assets/GUI/dropMenu/volume-icon-half.png" id="8_bismi"]
 [ext_resource type="Texture2D" uid="uid://c3ocedq1lccxo" path="res://assets/GUI/dropMenu/volume-icon-zero.png" id="9_rgw85"]
 [ext_resource type="Texture2D" uid="uid://d24sr446uxugl" path="res://assets/GUI/mainMenu/main-menu-start-button-idle.png" id="10_rgw85"]
-[ext_resource type="Texture2D" uid="uid://4uk60i0h83oe" path="res://assets/GUI/levelSelect/level-select-hover.png" id="11_l7vst"]
+[ext_resource type="Texture2D" uid="uid://lhugbwfpc2vk" path="res://assets/GUI/mainMenu/main-menu-quit-button-idle.png" id="11_l7vst"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_he84e"]
 content_margin_top = 8.0

@@ -170,8 +170,7 @@ offset_bottom = 411.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("7_cp0ys")
 theme_override_font_sizes/font_size = 128
-text = "TOWER
-DEFENSE"
+text = "GRIDLOCK"
 horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
