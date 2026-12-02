@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://xo1wvhgv2aia" path="res://Scripts/turret_tesla.gd" id="1_oohm5"]
 [ext_resource type="Texture2D" uid="uid://d0kwbcwmqfw8g" path="res://assets/Turrets/turret_bottom.png" id="2_oohm5"]
 [ext_resource type="Texture2D" uid="uid://f75rim8oli7i" path="res://assets/Turrets/turret_tesla.png" id="3_k4vo1"]
+[ext_resource type="AudioStream" uid="uid://cnc1ehmwgq0fl" path="res://assets/Sounds/nove_zvuky/shoot_tesla.wav" id="4_k4vo1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_he84e"]
-radius = 198.00252
+radius = 160.0
 
 [node name="tesla" type="Node2D" unique_id=1786636331]
 script = ExtResource("1_oohm5")
@@ -25,6 +26,10 @@ texture = ExtResource("3_k4vo1")
 shape = SubResource("CircleShape2D_he84e")
 
 [node name="DamageTimer" type="Timer" parent="." unique_id=1659445549]
+wait_time = 0.55
+
+[node name="fire" type="AudioStreamPlayer" parent="." unique_id=621135741]
+stream = ExtResource("4_k4vo1")
 
 [connection signal="body_entered" from="attackRange" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="attackRange" to="." method="_on_attack_range_body_exited"]

@@ -5,8 +5,8 @@ extends Node2D
 
 
 var enemies_in_range: Array = []
-var damage_amount: int = 10
-@export var cost: int = 250
+var damage_amount: int = 3
+@export var cost: int = 220
 
 func _get_enemy_node(body: Node2D) -> Node2D:
 	if body == null:
@@ -28,17 +28,15 @@ func _get_enemy_node(body: Node2D) -> Node2D:
 
 func _on_attack_range_body_entered(body: Node2D) -> void:
 	var enemy = _get_enemy_node(body)
-	print("ENTER: body=", body.name, " -> vysledny enemy=", enemy)
 	
 	if enemy and not enemy in enemies_in_range:
 		enemies_in_range.append(enemy)
-		print("Pocet nepriatel v dosahu: ", enemies_in_range.size())
+
 		if damage_timer.is_stopped():
 			damage_timer.start()
 
 func _on_attack_range_body_exited(body: Node2D) -> void:
 	var enemy = _get_enemy_node(body)
-	print("EXIT: body=", body.name, " -> vysledny enemy=", enemy)
 	
 	if enemy in enemies_in_range:
 		enemies_in_range.erase(enemy)
@@ -65,6 +63,7 @@ func _on_damage_timer_timeout() -> void:
 					enemy.queue_free()
 
 func _spawn_lightning(target_pos: Vector2) -> void:
+	$fire.play()
 	var outer_bolt = Line2D.new()
 	outer_bolt.width = 3.0
 	outer_bolt.default_color = Color(0.2, 1.8, 3.0, 1.0)

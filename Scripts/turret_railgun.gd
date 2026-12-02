@@ -4,10 +4,12 @@ extends Node2D
 @onready var range_shape: CollisionShape2D = $range_Area2D/CollisionShape2D
 
 var target: Node2D = null
-@export var damage_amount: int = 20
-@export var cost: int = 1000
-@export var bullet_scene: PackedScene = preload("res://Scenes/Shell_railgun.tscn") # Změň v Inspektoru na scénu s modrým paprskem
+@export var damage_amount: int = 105
+@export var cost: int = 500
+@export var bullet_scene: PackedScene = preload("res://Scenes/Shell_railgun.tscn")
 @export var bullet_speed: float = 1600.0
+
+var show_range: bool = false
 
 func _get_enemy_node(body: Node2D) -> Node2D:
 	if body == null:
@@ -19,20 +21,21 @@ func _get_enemy_node(body: Node2D) -> Node2D:
 	return null
 
 func _process(_delta: float) -> void:
-	if is_instance_valid(target):
+	if is_instance_valid(target) and not target.get("is_dead"):
 		$vez_turrety.look_at(target.global_position)
 	else:
 		find_target()
 
 func find_target() -> void:
 	var overlapping_bodies = $range_Area2D.get_overlapping_bodies()
-	
 	target = null
+	var highest_hp: int = 0
 	for body in overlapping_bodies:
 		var enemy = _get_enemy_node(body)
-		if enemy != null:
-			target = enemy
-			break
+		if enemy != null and not enemy.get("is_dead") and "current_hp" in enemy:
+			if enemy.current_hp > highest_hp:
+				highest_hp = enemy.current_hp
+				target = enemy
 			
 	if target != null:
 		if damage_timer.is_stopped():
@@ -40,13 +43,8 @@ func find_target() -> void:
 	else:
 		damage_timer.stop()
 
-func _on_range_area_2d_body_entered(body: Node2D) -> void:
-	var enemy = _get_enemy_node(body)
-	if enemy != null:
-		if target == null:
-			target = enemy
-			if damage_timer.is_stopped():
-				damage_timer.start()
+func _on_range_area_2d_body_entered(_body: Node2D) -> void:
+	find_target()
 
 func _on_range_area_2d_body_exited(body: Node2D) -> void:
 	var enemy = _get_enemy_node(body)
@@ -55,11 +53,16 @@ func _on_range_area_2d_body_exited(body: Node2D) -> void:
 		find_target()
 
 func _on_damage_timer_timeout() -> void:
+
 	if is_instance_valid(target):
+		$fire.play()
+
+	find_target()
+	if is_instance_valid(target) and not target.get("is_dead"):
+
 		# --- Vystřelení vizuálního paprsku ---
 		if bullet_scene != null:
 			var bullet = bullet_scene.instantiate()
-			# Pokud máš pod $vez_turrety uzel Muzzle, změň na $vez_turrety/Muzzle.global_position
 			bullet.global_position = $vez_turrety/Marker2D.global_position
 			bullet.target_pos = target.global_position
 			bullet.speed = bullet_speed
@@ -73,10 +76,6 @@ func _on_damage_timer_timeout() -> void:
 			target.current_hp -= damage_amount
 			if target.current_hp <= 0:
 				target.queue_free()
-	else:
-		find_target()
-
-var show_range: bool = false
 
 func toggle_range() -> void:
 	show_range = not show_range
