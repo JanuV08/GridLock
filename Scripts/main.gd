@@ -37,6 +37,14 @@ func _ready() -> void:
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
 	Global.gold = starting_gold + (Global.level - 1) * 75
+	Global.cannonDMG = 3
+	Global.cannonSpeed = 0.55
+
+	Global.teslaDMG = 14
+	Global.teslaSpeed = 0.95
+
+	Global.railDMG = 105
+	Global.railSpeed = 2.6
 	
 	$waveButton.process_mode = Node.PROCESS_MODE_ALWAYS
 	$waveButton.disabled = false

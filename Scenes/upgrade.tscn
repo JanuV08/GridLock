@@ -1,0 +1,464 @@
+[gd_scene format=3 uid="uid://c7kddraj0sng4"]
+
+[ext_resource type="Script" uid="uid://dukcomkja0gjf" path="res://Scripts/upgrade.gd" id="1_l3hin"]
+[ext_resource type="Texture2D" uid="uid://c7wi5v7igft0j" path="res://assets/GUI/Icons/canon_icon.png" id="1_uudjn"]
+[ext_resource type="Shader" uid="uid://gcq8y13phgum" path="res://Scenes/main_menu_blur.gdshader" id="2_3cn7b"]
+[ext_resource type="Texture2D" uid="uid://d24sr446uxugl" path="res://assets/GUI/mainMenu/main-menu-start-button-idle.png" id="2_nxtxw"]
+[ext_resource type="FontFile" uid="uid://ch5qx16xhvfbv" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="3_2j2lw"]
+[ext_resource type="Texture2D" uid="uid://xyobckoy7kc5" path="res://assets/GUI/Icons/tesla_icon.png" id="4_l3hin"]
+[ext_resource type="Texture2D" uid="uid://b1524y7a10gd2" path="res://assets/GUI/Icons/railgun_icon.png" id="5_3cn7b"]
+[ext_resource type="Texture2D" uid="uid://lhugbwfpc2vk" path="res://assets/GUI/mainMenu/main-menu-quit-button-idle.png" id="5_gmttu"]
+[ext_resource type="Texture2D" uid="uid://yx5ur07ynx2d" path="res://assets/GUI/dropMenu/upgrade-button-icon.png" id="9_3cn7b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2j2lw"]
+shader = ExtResource("2_3cn7b")
+shader_parameter/blur_amount = 2.5
+
+[node name="upgrade" type="Node2D" unique_id=103043148]
+script = ExtResource("1_l3hin")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1647514824]
+offset_left = 392.0
+offset_right = 554.0
+offset_bottom = 40.0
+texture_normal = ExtResource("9_3cn7b")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=472260788]
+material = SubResource("ShaderMaterial_2j2lw")
+offset_top = 40.0
+offset_right = 877.0
+offset_bottom = 239.0
+color = Color(0, 0, 0, 1)
+
+[node name="Cannon" type="Control" parent="ColorRect" unique_id=2074945216]
+anchors_preset = 0
+offset_right = 284.0
+offset_bottom = 198.0
+
+[node name="What" type="Label" parent="ColorRect/Cannon" unique_id=478576401]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 25.0
+offset_right = 262.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 36
+text = "CANNON"
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect/Cannon" unique_id=1075002721]
+position = Vector2(41, 44)
+scale = Vector2(0.037109375, 0.037109375)
+texture = ExtResource("1_uudjn")
+
+[node name="CannonDmgBtn" type="TextureButton" parent="ColorRect/Cannon" unique_id=538767710]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 95.0
+offset_right = 170.0
+offset_bottom = 140.0
+texture_normal = ExtResource("2_nxtxw")
+texture_hover = ExtResource("5_gmttu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ColorRect/Cannon/CannonDmgBtn" unique_id=812777200]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 13
+text = "UPGRADE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="ColorRect/Cannon" unique_id=120740156]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 96.0
+offset_right = 263.0
+offset_bottom = 119.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "Cost: 200"
+
+[node name="Upgrade" type="Label" parent="ColorRect/Cannon" unique_id=942803156]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 118.0
+offset_right = 263.0
+offset_bottom = 141.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "+2 DMG"
+
+[node name="Count" type="Label" parent="ColorRect/Cannon" unique_id=1654284050]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 99.0
+offset_right = 72.0
+offset_bottom = 136.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 32
+text = "0/3"
+
+[node name="CannonSpeedBtn" type="TextureButton" parent="ColorRect/Cannon" unique_id=119540888]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 147.0
+offset_right = 170.0
+offset_bottom = 192.0
+texture_normal = ExtResource("2_nxtxw")
+texture_hover = ExtResource("5_gmttu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label2" type="Label" parent="ColorRect/Cannon/CannonSpeedBtn" unique_id=57480474]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 13
+text = "UPGRADE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Upgrade2" type="Label" parent="ColorRect/Cannon" unique_id=1755871675]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 171.0
+offset_right = 262.0
+offset_bottom = 194.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "-0.1 SEC"
+
+[node name="Cost2" type="Label" parent="ColorRect/Cannon" unique_id=1665070275]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 148.0
+offset_right = 262.0
+offset_bottom = 171.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "Cost: 200"
+
+[node name="Count2" type="Label" parent="ColorRect/Cannon" unique_id=1985249852]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 152.0
+offset_right = 73.0
+offset_bottom = 189.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 32
+text = "0/3"
+
+[node name="Tesla" type="Control" parent="ColorRect" unique_id=2047048288]
+anchors_preset = 0
+offset_left = 286.0
+offset_right = 570.0
+offset_bottom = 198.0
+
+[node name="What" type="Label" parent="ColorRect/Tesla" unique_id=1677753417]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 25.0
+offset_right = 262.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 36
+text = "TESLA"
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect/Tesla" unique_id=1988489382]
+position = Vector2(41, 44)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_l3hin")
+
+[node name="TeslaDmgBtn" type="TextureButton" parent="ColorRect/Tesla" unique_id=61279756]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 95.0
+offset_right = 170.0
+offset_bottom = 140.0
+texture_normal = ExtResource("2_nxtxw")
+texture_hover = ExtResource("5_gmttu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ColorRect/Tesla/TeslaDmgBtn" unique_id=1243220361]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 13
+text = "UPGRADE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="ColorRect/Tesla" unique_id=616906668]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 96.0
+offset_right = 263.0
+offset_bottom = 119.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "Cost: 200"
+
+[node name="Upgrade" type="Label" parent="ColorRect/Tesla" unique_id=455703100]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 118.0
+offset_right = 263.0
+offset_bottom = 141.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "+2 DMG"
+
+[node name="Count" type="Label" parent="ColorRect/Tesla" unique_id=618293954]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 99.0
+offset_right = 72.0
+offset_bottom = 136.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 32
+text = "0/3"
+
+[node name="TeslaSpeedBtn" type="TextureButton" parent="ColorRect/Tesla" unique_id=1202445318]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 147.0
+offset_right = 170.0
+offset_bottom = 192.0
+texture_normal = ExtResource("2_nxtxw")
+texture_hover = ExtResource("5_gmttu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label2" type="Label" parent="ColorRect/Tesla/TeslaSpeedBtn" unique_id=83983519]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 13
+text = "UPGRADE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Upgrade2" type="Label" parent="ColorRect/Tesla" unique_id=1448380017]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 171.0
+offset_right = 262.0
+offset_bottom = 194.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "-0.05 SEC"
+
+[node name="Cost2" type="Label" parent="ColorRect/Tesla" unique_id=67292263]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 148.0
+offset_right = 262.0
+offset_bottom = 171.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "Cost: 200"
+
+[node name="Count2" type="Label" parent="ColorRect/Tesla" unique_id=1980049678]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 152.0
+offset_right = 73.0
+offset_bottom = 189.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 32
+text = "0/3"
+
+[node name="Rail" type="Control" parent="ColorRect" unique_id=581808456]
+anchors_preset = 0
+offset_left = 584.0
+offset_top = 1.0
+offset_right = 868.0
+offset_bottom = 199.0
+
+[node name="What" type="Label" parent="ColorRect/Rail" unique_id=890805595]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 25.0
+offset_right = 262.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 36
+text = "RAILGUN"
+
+[node name="Sprite2D" type="Sprite2D" parent="ColorRect/Rail" unique_id=349768248]
+position = Vector2(41, 44)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("5_3cn7b")
+
+[node name="RailDmgBtn" type="TextureButton" parent="ColorRect/Rail" unique_id=920284074]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 95.0
+offset_right = 170.0
+offset_bottom = 140.0
+texture_normal = ExtResource("2_nxtxw")
+texture_hover = ExtResource("5_gmttu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="ColorRect/Rail/RailDmgBtn" unique_id=185071022]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 13
+text = "UPGRADE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="ColorRect/Rail" unique_id=544044429]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 96.0
+offset_right = 263.0
+offset_bottom = 119.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "Cost: 200"
+
+[node name="Upgrade" type="Label" parent="ColorRect/Rail" unique_id=1819690025]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 118.0
+offset_right = 263.0
+offset_bottom = 141.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "+2 DMG"
+
+[node name="Count" type="Label" parent="ColorRect/Rail" unique_id=2087559028]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 99.0
+offset_right = 72.0
+offset_bottom = 136.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 32
+text = "0/3"
+
+[node name="RailSpeedBtn" type="TextureButton" parent="ColorRect/Rail" unique_id=1966926030]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 147.0
+offset_right = 170.0
+offset_bottom = 192.0
+texture_normal = ExtResource("2_nxtxw")
+texture_hover = ExtResource("5_gmttu")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label2" type="Label" parent="ColorRect/Rail/RailSpeedBtn" unique_id=782040215]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 13
+text = "UPGRADE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Upgrade2" type="Label" parent="ColorRect/Rail" unique_id=812093135]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 171.0
+offset_right = 262.0
+offset_bottom = 194.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "-0.05 SEC"
+
+[node name="Cost2" type="Label" parent="ColorRect/Rail" unique_id=648874704]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 148.0
+offset_right = 262.0
+offset_bottom = 171.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 20
+text = "Cost: 200"
+
+[node name="Count2" type="Label" parent="ColorRect/Rail" unique_id=131509431]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 152.0
+offset_right = 73.0
+offset_bottom = 189.0
+theme_override_fonts/font = ExtResource("3_2j2lw")
+theme_override_font_sizes/font_size = 32
+text = "0/3"
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="ColorRect/Cannon/CannonDmgBtn" to="." method="_on_cannon_dmg_btn_pressed"]
+[connection signal="pressed" from="ColorRect/Cannon/CannonSpeedBtn" to="." method="_on_cannon_speed_btn_pressed"]
+[connection signal="pressed" from="ColorRect/Tesla/TeslaDmgBtn" to="." method="_on_tesla_dmg_btn_pressed"]
+[connection signal="pressed" from="ColorRect/Tesla/TeslaSpeedBtn" to="." method="_on_tesla_speed_btn_pressed"]
+[connection signal="pressed" from="ColorRect/Rail/RailDmgBtn" to="." method="_on_rail_dmg_btn_pressed"]
+[connection signal="pressed" from="ColorRect/Rail/RailSpeedBtn" to="." method="_on_rail_speed_btn_pressed"]

@@ -17,3 +17,9 @@ func play_click() -> void:
 
 func play_build() -> void:
 	$BuildSound.play()
+
+func play_death() -> void:
+	$DeathSound.play()
+	
+func play_error() -> void:
+	$ErrorSound.play()

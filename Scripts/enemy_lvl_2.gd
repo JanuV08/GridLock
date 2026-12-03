@@ -34,7 +34,6 @@ func _process(_delta: float) -> void:
 func take_damage(amount: int) -> void:
 	if is_dead:
 		return
-		
 	current_hp -= amount
 	$CharacterBody2D/hit.play()
 
@@ -52,6 +51,7 @@ func take_damage(amount: int) -> void:
 	)
 
 func die() -> void:
+	Music.play_death()
 	is_dead = true
 	Global.enemyCount -= 1
 	Global.enemiesKilled += 1

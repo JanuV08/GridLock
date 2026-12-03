@@ -5,8 +5,11 @@ extends Node2D
 
 
 var enemies_in_range: Array = []
-var damage_amount: int = 3
+var damage_amount = Global.teslaDMG
 @export var cost: int = 220
+
+func _process(delta: float) -> void:
+	$DamageTimer.wait_time = Global.teslaSpeed
 
 func _get_enemy_node(body: Node2D) -> Node2D:
 	if body == null:
@@ -52,15 +55,13 @@ func _on_damage_timer_timeout() -> void:
 		damage_timer.stop()
 		return
 		
-	for enemy in enemies_in_range:
+	for enemy in enemies_in_range.duplicate():
 		if is_instance_valid(enemy):
 			_spawn_lightning(enemy.global_position)
 			if enemy.has_method("take_damage"):
-				enemy.take_damage(damage_amount)
+				enemy.take_damage(Global.teslaDMG)
 			elif "current_hp" in enemy:
-				enemy.current_hp -= damage_amount
-				if enemy.current_hp <= 0:
-					enemy.queue_free()
+				enemy.current_hp -= Global.teslaDMG
 
 func _spawn_lightning(target_pos: Vector2) -> void:
 	$fire.play()

@@ -20,7 +20,7 @@ func _on_button_1_pressed():
 		Global.gold -= Global.turretLVL1_cost
 		Music.play_build()
 	else:
-		print("Nein")
+		Music.play_error()
 	hide()
 
 func _on_button_2_pressed():
@@ -31,7 +31,7 @@ func _on_button_2_pressed():
 		Global.gold -= Global.turretLVL2_cost
 		Music.play_build()
 	else:
-		print("Nein")
+		Music.play_error()
 	hide()
 
 func _on_button_3_pressed():
@@ -41,7 +41,7 @@ func _on_button_3_pressed():
 		Global.gold -= Global.turretLVL3_cost
 		Music.play_build()
 	else:
-		print("Nein")
+		Music.play_error()
 	hide()
 
 # Místo $TextureRect.visible = false schováme celé TurretMenu pomocí hide()

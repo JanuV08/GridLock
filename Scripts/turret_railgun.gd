@@ -4,12 +4,13 @@ extends Node2D
 @onready var range_shape: CollisionShape2D = $range_Area2D/CollisionShape2D
 
 var target: Node2D = null
-@export var damage_amount: int = 105
+@export var damage_amount = Global.railDMG
 @export var cost: int = 500
 @export var bullet_scene: PackedScene = preload("res://Scenes/Shell_railgun.tscn")
 @export var bullet_speed: float = 1600.0
 
 var show_range: bool = false
+
 
 func _get_enemy_node(body: Node2D) -> Node2D:
 	if body == null:
@@ -21,6 +22,7 @@ func _get_enemy_node(body: Node2D) -> Node2D:
 	return null
 
 func _process(_delta: float) -> void:
+	$DamageTimer.wait_time = Global.railSpeed
 	if is_instance_valid(target) and not target.get("is_dead"):
 		$vez_turrety.look_at(target.global_position)
 	else:
@@ -71,11 +73,9 @@ func _on_damage_timer_timeout() -> void:
 		# ------------------------------------
 		
 		if target.has_method("take_damage"):
-			target.take_damage(damage_amount)
+			target.take_damage(Global.railDMG)
 		elif "current_hp" in target:
-			target.current_hp -= damage_amount
-			if target.current_hp <= 0:
-				target.queue_free()
+			target.current_hp -= Global.railDMG
 
 func toggle_range() -> void:
 	show_range = not show_range

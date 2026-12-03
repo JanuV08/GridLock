@@ -72,6 +72,7 @@ func _on_quit_btn_mouse_exited() -> void:
 
 func _on_quit_btn_pressed() -> void:
 	Music.play_click()
+	Global.save_game()
 	get_tree().quit()
 
 

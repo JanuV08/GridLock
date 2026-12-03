@@ -19,6 +19,15 @@ var turretLVL2_cost: int = 220
 var turretLVL3_cost: int = 500
 var volume: float = 1.0
 
+var cannonDMG: int = 3
+var cannonSpeed: float = 0.55
+
+var teslaDMG: int = 14
+var teslaSpeed: float = 0.95
+
+var railDMG: int = 105
+var railSpeed: float = 2.6
+
 const SAVE_PATH = "user://save.cfg"
 
 var unlocked_level: int = 1

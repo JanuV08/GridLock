@@ -47,3 +47,4 @@ func _input(event: InputEvent) -> void:
 
 func _on_reset_progress_button_pressed() -> void:
 	Global.reset_progress()
+	Music.play_click()
