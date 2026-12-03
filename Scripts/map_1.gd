@@ -72,6 +72,8 @@ func reset(lvl,enemyCount,hp) -> void:
 	Global.enemiesKilled = 0
 	Global.health = hp
 	Global.gold = 250
+	Global.wave_leaked = false
+	Global.flawless_streak = 0
 	
 func _on_back_btn_pressed() -> void:
 	

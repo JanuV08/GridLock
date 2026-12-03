@@ -7,6 +7,7 @@ func _process(_delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	var enemy = body if "enemy_type" in body else body.get_parent()
 	if enemy and "enemy_type" in enemy:
+		Global.wave_leaked = true
 		Global.enemyCount-=1
 		Global.enemiesKilled+=1
 		body.call_deferred("queue_free")

@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://c2edt1vtldka5" path="res://assets/fonts/midnight-letters.italic.ttf" id="7_pafey"]
 [ext_resource type="Texture2D" uid="uid://6lm2qv72j1s7" path="res://assets/GUI/gameUI/enemies_left_icon.png" id="8_xcuso"]
 [ext_resource type="Texture2D" uid="uid://cxksrnasgpnwa" path="res://assets/GUI/gameUI/gold_icon.png" id="9_7icxx"]
+[ext_resource type="Script" path="res://Scripts/main_ui.gd" id="10_mainui"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e4l54"]
 shader = ExtResource("2_pumb7")
@@ -15,6 +16,7 @@ shader_parameter/blur_amount = 2.5
 [node name="main_ui" type="Control" unique_id=1035306693]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("10_mainui")
 
 [node name="labelHP" type="Label" parent="." unique_id=444356417]
 layout_mode = 0

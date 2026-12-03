@@ -30,15 +30,12 @@ func _process(_delta: float) -> void:
 			Global.unlocked_level = maxi(Global.unlocked_level, Global.level + 1)
 			Global.save_game()
 			
+			var star_count: int = 1
 			if Global.health == 5:
-				$TextureRect/star_1.texture = star_done
-				$TextureRect/star_2.texture = star_done
-				$TextureRect/star_3.texture = star_done
+				star_count = 3
 			elif Global.health >= 3:
-				$TextureRect/star_1.texture = star_done
-				$TextureRect/star_2.texture = star_done
-			else:
-				$TextureRect/star_1.texture = star_done
+				star_count = 2
+			_animate_stars(star_count)
 				
 			$TextureRect/Label.text = "SECTOR CLEARED"
 			$TextureRect/nextBtn/Label.text = "NEXT"
@@ -62,12 +59,30 @@ func _set_level_completed(lvl: int, completed: bool) -> void:
 		4: Global.lvl4Completed = completed
 		5: Global.lvl5Completed = completed
 
+func _animate_stars(star_count: int) -> void:
+	var stars: Array[Sprite2D] = [$TextureRect/star_1, $TextureRect/star_2, $TextureRect/star_3]
+	for i in range(mini(star_count, stars.size())):
+		await get_tree().create_timer(0.22, true).timeout
+		if not visible:
+			return
+		var star := stars[i]
+		var base_scale: Vector2 = star.scale
+		star.texture = star_done
+		star.scale = base_scale * 0.2
+		var t := star.create_tween()
+		t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		t.tween_property(star, "scale", base_scale * 1.3, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(star, "scale", base_scale, 0.10)
+		Music.play_click_pitched(1.0 + i * 0.15)
+
 func _reset_global_stats() -> void:
 	Global.health = 5
 	Global.enemyCount = 0
 	Global.enemiesKilled = 0
 	Global.enemiesSpawned = 0
 	Global.gold = 250 # Startovní zlato podle vybalancované ekonomiky
+	Global.wave_leaked = false
+	Global.flawless_streak = 0
 
 func _on_next_btn_pressed() -> void:
 	Music.play_click()

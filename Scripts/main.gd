@@ -21,6 +21,10 @@ var wave_running: bool = false
 var is_paused: bool = false
 var is_spawning: bool = false
 
+var _mapa_base_pos: Vector2 = Vector2.ZERO
+var _shake_tween: Tween = null
+var _last_music_health: int = 5
+
 func _ready() -> void:
 	Music.stop_music()
 	Music.play_music(preload("res://assets/Sounds/game_loop.wav"))
@@ -32,11 +36,21 @@ func _ready() -> void:
 			lvl_node.queue_free()
 	
 	current_wave = 1
-	Global.gold = starting_gold
 	Global.enemyCount = 0
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
+	Global.wave_leaked = false
+	Global.flawless_streak = 0
 	Global.gold = starting_gold + (Global.level - 1) * 75
+	_last_music_health = Global.health
+
+	var mapa = _get_active_level_root().get_node_or_null("mapa")
+	if mapa:
+		_mapa_base_pos = mapa.position
+
+	$main_ui.sync_initial_state()
+	$main_ui.update_wave_counter(current_wave, MAX_WAVES)
+	Music.set_combat_intensity(false, Global.health)
 	
 	$waveButton.process_mode = Node.PROCESS_MODE_ALWAYS
 	$waveButton.disabled = false
@@ -48,19 +62,43 @@ func _get_active_level_root() -> Node:
 	return lvl_node if lvl_node != null else self
 
 func _process(_delta: float) -> void:
-	$main_ui/ColorRect/enemiesLeftIcon/enemiesLeft.text = "1".repeat(max(0, wave_total_enemies - Global.enemiesKilled))
+	$main_ui/ColorRect/enemiesLeftIcon/enemiesLeft.text = "1".repeat(maxi(0, wave_total_enemies - Global.enemiesKilled))
 	$main_ui/ColorRect/gold.text = str(Global.gold)
 	$main_ui/ColorRect/HealthBar/HP.text = str(Global.health) + " / 5"
-	$main_ui/ColorRect/HealthBar.value = Global.health
+
+	if wave_running and not is_paused and Global.health != _last_music_health:
+		_last_music_health = Global.health
+		Music.set_combat_intensity(true, Global.health)
 
 	# Kontrola konce aktuální vlny
 	if wave_running and not is_spawning and Global.enemyCount <= 0:
 		wave_running = false
 		is_paused = false
 		get_tree().paused = false
+		wave_total_enemies = 0
+		Global.enemiesKilled = 0
+
+		var wave_bonus: int = 25 + current_wave * 10
+		var flawless_bonus: int = 0
+		if not Global.wave_leaked:
+			Global.flawless_streak += 1
+			flawless_bonus = 20 * mini(Global.flawless_streak, 3)
+		else:
+			Global.flawless_streak = 0
+		var interest: int = mini(roundi(Global.gold * 0.10), 50)
+		var total_bonus: int = wave_bonus + flawless_bonus + interest
+		Global.gold += total_bonus
+
+		var subtitle := "Bounty +%dg  |  Interest +%dg" % [wave_bonus, interest]
+		if flawless_bonus > 0:
+			subtitle += "  |  FLAWLESS x%d (+%dg)" % [Global.flawless_streak, flawless_bonus]
+		$main_ui.show_wave_banner("WAVE %d CLEARED!  +%dg" % [current_wave, total_bonus], subtitle, Color(1.0, 0.85, 0.2))
+		Music.play_wave_clear()
+		Music.set_combat_intensity(false, Global.health)
 		
 		if current_wave < MAX_WAVES:
 			current_wave += 1
+			$main_ui.update_wave_counter(current_wave, MAX_WAVES)
 			_update_wave_button()
 		else:
 			$waveButton.disabled = true
@@ -86,7 +124,7 @@ func znic(budova) -> void:
 	if not budova.visible or budova.scale != Vector2.ONE:
 		return
 
-	$mapa/vybuchSound.play()
+	Music.play_building_explosion()
 	var vybuch = VYBUCH.instantiate()
 	vybuch.global_position = budova.global_position
 	vybuch.z_index = 10
@@ -104,14 +142,20 @@ func znic(budova) -> void:
 	tween.parallel().tween_property(budova, "modulate", Color(1, 1, 1, 0), 0.25)
 	tween.tween_callback(func(): budova.visible = false)
 
+	shake_screen(8.0, 0.20)
+
+func shake_screen(intensity: float = 4.0, duration: float = 0.12) -> void:
 	var mapa = _get_active_level_root().get_node_or_null("mapa")
-	if mapa:
-		var mapa_tween = create_tween()
-		var start_pos = mapa.position
-		mapa_tween.tween_property(mapa, "position", start_pos + Vector2(8, -6), 0.05)
-		mapa_tween.tween_property(mapa, "position", start_pos + Vector2(-8, 6), 0.05)
-		mapa_tween.tween_property(mapa, "position", start_pos + Vector2(5, 4), 0.05)
-		mapa_tween.tween_property(mapa, "position", start_pos, 0.05)
+	if not mapa:
+		return
+	if _shake_tween and _shake_tween.is_valid():
+		_shake_tween.kill()
+	var step_time: float = duration / 4.0
+	_shake_tween = create_tween()
+	_shake_tween.tween_property(mapa, "position", _mapa_base_pos + Vector2(intensity, -intensity * 0.75), step_time)
+	_shake_tween.tween_property(mapa, "position", _mapa_base_pos + Vector2(-intensity, intensity * 0.75), step_time)
+	_shake_tween.tween_property(mapa, "position", _mapa_base_pos + Vector2(intensity * 0.6, intensity * 0.5), step_time)
+	_shake_tween.tween_property(mapa, "position", _mapa_base_pos, step_time)
 
 func wait(time: float) -> void:
 	await get_tree().create_timer(time, false).timeout
@@ -140,6 +184,11 @@ func spawn_group(enemy_scene: PackedScene, count: int, delay: float = 0.6) -> vo
 
 func spawn_wave(wave: int) -> void:
 	is_spawning = true
+	Global.wave_leaked = false
+	Music.play_round_start()
+	Music.set_combat_intensity(true, Global.health)
+	$main_ui.update_wave_counter(wave, MAX_WAVES)
+	$main_ui.show_wave_banner("WAVE %d / %d" % [wave, MAX_WAVES], "INCOMING!", Color(0.25, 0.72, 1.0))
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
 	
@@ -196,9 +245,11 @@ func spawn_wave(wave: int) -> void:
 			]
 	
 	# Spočítáme přesný celkový počet nepřátel pro UI ($enemiesLeft) ještě před startem
-	wave_total_enemies = 0
+	var new_wave_count: int = 0
 	for batch in sequence:
-		wave_total_enemies += roundi(batch[1] * mult)
+		new_wave_count += roundi(batch[1] * mult)
+	wave_total_enemies = new_wave_count
+	Global.enemiesKilled = 0
 		
 	# Postupně odspawnujeme jednotlivé promíchané skupinky
 	for batch in sequence:
@@ -220,6 +271,7 @@ func _on_button_pressed() -> void:
 	else:
 		is_paused = not is_paused
 		get_tree().paused = is_paused
+		Music.set_combat_intensity(not is_paused, Global.health)
 		_update_wave_button()
 
 func _update_wave_button() -> void:
