@@ -22,7 +22,7 @@ centered = false
 offset = Vector2(-16, -16)
 
 [node name="Marker2D" type="Marker2D" parent="vez_turrety" unique_id=136591722]
-position = Vector2(-19.850267, 3.372835e-07)
+position = Vector2(39, 0)
 
 [node name="range_Area2D" type="Area2D" parent="." unique_id=156589357]
 

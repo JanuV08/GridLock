@@ -55,18 +55,15 @@ func _on_range_area_2d_body_exited(body: Node2D) -> void:
 		find_target()
 
 func _on_damage_timer_timeout() -> void:
-
-	if is_instance_valid(target):
-		$fire.play()
-
 	find_target()
 	if is_instance_valid(target) and not target.get("is_dead"):
-
-		# --- Vystřelení vizuálního paprsku ---
+		$fire.play()
 		if bullet_scene != null:
 			var bullet = bullet_scene.instantiate()
 			bullet.global_position = $vez_turrety/Marker2D.global_position
+			bullet.target = target
 			bullet.target_pos = target.global_position
+			bullet.damage_amount = damage_amount
 			bullet.speed = bullet_speed
 			bullet.look_at(target.global_position)
 			get_tree().current_scene.add_child(bullet)
