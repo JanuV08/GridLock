@@ -10,6 +10,10 @@ var btn_unlocked = preload("res://assets/GUI/levelSelect/level-select-idle.png")
 @onready var lvl4Btn: TextureButton = $lvl4Btn
 @onready var lvl5Btn: TextureButton = $lvl5Btn
 
+const SHADOW_CYAN := Color("00e5ff")
+const SHADOW_PINK := Color("ff007a")
+const SHADOW_GOLD := Color("ffbb00")
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
@@ -65,6 +69,21 @@ func _ready() -> void:
 		$lvl5Btn/Label.text = ""
 		$lvl5Btn.disabled = true
 		
+
+	for btn in [lvl1Btn, lvl2Btn, lvl3Btn, lvl4Btn, lvl5Btn]:
+		var lbl: Label = btn.get_node("Label")
+		var is_completed: bool = (btn.texture_normal == btn_completed)
+		var base_shadow: Color = SHADOW_GOLD if is_completed else SHADOW_CYAN
+		
+		lbl.add_theme_color_override("font_shadow_color", base_shadow)
+		
+		btn.mouse_entered.connect(func():
+			if not btn.disabled:
+				lbl.add_theme_color_override("font_shadow_color", SHADOW_PINK)
+		)
+		btn.mouse_exited.connect(func():
+			lbl.add_theme_color_override("font_shadow_color", base_shadow)
+		)
 
 func reset(lvl,enemyCount,hp) -> void:
 	Global.level = lvl

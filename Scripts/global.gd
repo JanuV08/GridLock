@@ -43,41 +43,19 @@ func save_game() -> void:
 
 func load_game() -> void:
 	var config := ConfigFile.new()
-	# Pokud soubor ještě neexistuje (hráč hru zapnul poprvé), nechají se výchozí hodnoty
 	if config.load(SAVE_PATH) != OK:
 		return
 	
 	unlocked_level = config.get_value("progress", "unlocked_level", 1)
 	volume = config.get_value("settings", "volume", 1.0)
-	match unlocked_level:
-		0:
-			lvl1Completed = false
-			lvl2Completed = false
-			lvl3Completed = false
-			lvl4Completed = false
-			lvl5Completed = false
-		1: 
-			lvl1Completed = true
-		2: 
-			lvl1Completed = true
-			lvl2Completed = true
-		3: 
-			lvl1Completed = true
-			lvl2Completed = true
-			lvl3Completed = true
-		4: 
-			lvl1Completed = true
-			lvl2Completed = true
-			lvl3Completed = true
-			lvl4Completed = true
-		5: 
-			lvl1Completed = true
-			lvl2Completed = true
-			lvl3Completed = true
-			lvl4Completed = true
-			lvl5Completed = true
+	
+	lvl1Completed = unlocked_level >= 2
+	lvl2Completed = unlocked_level >= 3
+	lvl3Completed = unlocked_level >= 4
+	lvl4Completed = unlocked_level >= 5
+	lvl5Completed = unlocked_level >= 6
 
-func reset_progress() ->void:
-	unlocked_level = 0
+func reset_progress() -> void:
+	unlocked_level = 1
 	save_game()
 	load_game()

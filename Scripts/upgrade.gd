@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 var cannondmg = 0
 var cannonspeed = 0
@@ -9,6 +9,9 @@ var railspeed = 0
 
 func _ready() -> void:
 	$ColorRect.hide()
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	$ColorRect.hide()
+	_setup_button_hover_shadows()
 
 func _on_texture_button_pressed() -> void:
 	Music.play_click()
@@ -36,15 +39,15 @@ func _on_cannon_dmg_btn_pressed() -> void:
 				Global.gold -= 200
 				cannondmg = 1
 				Global.cannonDMG += 2
-				$ColorRect/Cannon/Cost.text = "Cost: 300"
-				$ColorRect/Cannon/Count.text = "1 /3"
+				$ColorRect/Cannon/Cost.text = "300"
+				$ColorRect/Cannon/Count.text = " 1/3"
 			else: Music.play_error()
 		1:
 			if Global.gold >= 300:
 				Global.gold -= 300
 				cannondmg = 2
 				Global.cannonDMG += 2
-				$ColorRect/Cannon/Cost.text = "Cost: 400"
+				$ColorRect/Cannon/Cost.text = "400"
 				$ColorRect/Cannon/Count.text = "2/3"
 			else: Music.play_error()
 		2:
@@ -67,15 +70,15 @@ func _on_cannon_speed_btn_pressed() -> void:
 				Global.gold -= 200
 				cannonspeed = 1
 				Global.cannonSpeed -= 0.10
-				$ColorRect/Cannon/Cost2.text = "Cost: 300"
-				$ColorRect/Cannon/Count2.text = "1 /3"
+				$ColorRect/Cannon/Cost2.text = "300"
+				$ColorRect/Cannon/Count2.text = " 1/3"
 			else: Music.play_error()
 		1:
 			if Global.gold >= 300:
 				Global.gold -= 300
 				cannonspeed = 2
 				Global.cannonSpeed -= 0.10
-				$ColorRect/Cannon/Cost2.text = "Cost: 400"
+				$ColorRect/Cannon/Cost2.text = "400"
 				$ColorRect/Cannon/Count2.text = "2/3"
 			else: Music.play_error()
 		2:
@@ -98,15 +101,15 @@ func _on_tesla_dmg_btn_pressed() -> void:
 				Global.gold -= 200
 				tesladmg = 1
 				Global.teslaDMG += 2
-				$ColorRect/Tesla/Cost.text = "Cost: 300"
-				$ColorRect/Tesla/Count.text = "1 /3"
+				$ColorRect/Tesla/Cost.text = "300"
+				$ColorRect/Tesla/Count.text = " 1/3"
 			else: Music.play_error()
 		1:
 			if Global.gold >= 300:
 				Global.gold -= 300
 				tesladmg = 2
 				Global.teslaDMG += 2
-				$ColorRect/Tesla/Cost.text = "Cost: 400"
+				$ColorRect/Tesla/Cost.text = "400"
 				$ColorRect/Tesla/Count.text = "2/3"
 			else: Music.play_error()
 		2:
@@ -128,7 +131,7 @@ func _on_tesla_speed_btn_pressed() -> void:
 				Global.gold -= 200
 				teslaspeed = 1
 				Global.teslaSpeed -= 0.05
-				$ColorRect/Tesla/Cost2.text = "Cost: 300"
+				$ColorRect/Tesla/Cost2.text = "300"
 				$ColorRect/Tesla/Count2.text = "1 /3"
 			else: Music.play_error()
 		1:
@@ -136,7 +139,7 @@ func _on_tesla_speed_btn_pressed() -> void:
 				Global.gold -= 300
 				teslaspeed = 2
 				Global.teslaSpeed -= 0.05
-				$ColorRect/Tesla/Cost2.text = "Cost: 400"
+				$ColorRect/Tesla/Cost2.text = "400"
 				$ColorRect/Tesla/Count2.text = "2/3"
 			else: Music.play_error()
 		2:
@@ -159,7 +162,7 @@ func _on_rail_dmg_btn_pressed() -> void:
 				Global.gold -= 200
 				raildmg = 1
 				Global.railDMG += 2
-				$ColorRect/Rail/Cost.text = "Cost: 300"
+				$ColorRect/Rail/Cost.text = "300"
 				$ColorRect/Rail/Count.text = "1 /3"
 			else: Music.play_error()
 		1:
@@ -167,7 +170,7 @@ func _on_rail_dmg_btn_pressed() -> void:
 				Global.gold -= 300
 				raildmg = 2
 				Global.railDMG += 2
-				$ColorRect/Rail/Cost.text = "Cost: 400"
+				$ColorRect/Rail/Cost.text = "400"
 				$ColorRect/Rail/Count.text = "2/3"
 			else: Music.play_error()
 		2:
@@ -191,7 +194,7 @@ func _on_rail_speed_btn_pressed() -> void:
 				Global.gold -= 200
 				railspeed = 1
 				Global.railSpeed -= 0.5
-				$ColorRect/Rail/Cost2.text = "Cost: 300"
+				$ColorRect/Rail/Cost2.text = "300"
 				$ColorRect/Rail/Count2.text = "1 /3"
 			else: Music.play_error()
 		1:
@@ -199,7 +202,7 @@ func _on_rail_speed_btn_pressed() -> void:
 				Global.gold -= 300
 				railspeed = 2
 				Global.railSpeed -= 0.5
-				$ColorRect/Rail/Cost2.text = "Cost: 400"
+				$ColorRect/Rail/Cost2.text = "400"
 				$ColorRect/Rail/Count2.text = "2/3"
 			else: Music.play_error()
 		2:
@@ -211,3 +214,41 @@ func _on_rail_speed_btn_pressed() -> void:
 				$ColorRect/Rail/Count2.text = "3/3"
 				$ColorRect/Rail/RailSpeedBtn.disabled = true
 			else: Music.play_error()
+
+
+#hover
+
+const SHADOW_CYAN := Color("00e5ff")
+const SHADOW_PINK := Color("ff007a")
+
+
+func _setup_button_hover_shadows() -> void:
+	var buttons: Array[TextureButton] = [
+		$ColorRect/Cannon/CannonDmgBtn,
+		$ColorRect/Cannon/CannonSpeedBtn,
+		$ColorRect/Tesla/TeslaDmgBtn,
+		$ColorRect/Tesla/TeslaSpeedBtn,
+		$ColorRect/Rail/RailDmgBtn,
+		$ColorRect/Rail/RailSpeedBtn
+	]
+
+	for btn in buttons:
+		var lbl := _get_button_label(btn)
+		if lbl == null:
+			continue
+
+		lbl.add_theme_color_override("font_shadow_color", SHADOW_CYAN)
+
+		btn.mouse_entered.connect(func():
+			if not btn.disabled:
+				lbl.add_theme_color_override("font_shadow_color", SHADOW_PINK)
+		)
+		btn.mouse_exited.connect(func():
+			lbl.add_theme_color_override("font_shadow_color", SHADOW_CYAN)
+		)
+
+func _get_button_label(btn: Control) -> Label:
+	for child in btn.get_children():
+		if child is Label:
+			return child
+	return null

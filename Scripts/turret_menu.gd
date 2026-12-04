@@ -12,6 +12,12 @@ func _ready():
 	cannon_btn.pivot_offset = cannon_btn.size / 2
 	tesla_btn.pivot_offset = tesla_btn.size / 2
 	railgun_btn.pivot_offset = railgun_btn.size / 2
+	
+func _process(delta: float) -> void:
+	$TextureRect/TextureButton/DPS.text = "DPS: " + str(roundi(Global.cannonDMG/Global.cannonSpeed))
+	$TextureRect/TextureButton2/DPS.text = "DPS: " + str(roundi(Global.teslaDMG/Global.teslaSpeed))
+	$TextureRect/TextureButton3/DPS.text ="DPS: " + str(roundi(Global.railDMG/Global.railSpeed))
+	
 
 func _on_button_1_pressed():
 	Music.play_click()
