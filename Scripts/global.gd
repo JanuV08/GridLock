@@ -32,6 +32,10 @@ const SAVE_PATH = "user://save.cfg"
 
 var unlocked_level: int = 1
 
+var level_stars: Array = [0,0,0,0,0]
+
+var max_health: int = 5
+
 func _ready() -> void:
 	load_game()
 
@@ -39,6 +43,7 @@ func save_game() -> void:
 	var config := ConfigFile.new()
 	config.set_value("progress", "unlocked_level", unlocked_level)
 	config.set_value("settings", "volume", volume)
+	config.set_value("progress", "level_stars", level_stars)
 	config.save(SAVE_PATH)
 
 func load_game() -> void:
@@ -54,8 +59,27 @@ func load_game() -> void:
 	lvl3Completed = unlocked_level >= 4
 	lvl4Completed = unlocked_level >= 5
 	lvl5Completed = unlocked_level >= 6
+	
+	var loaded_stars = config.get_value("progress", "level_stars", [0, 0, 0, 0, 0])
+	if loaded_stars is Array and loaded_stars.size() == 5:
+		level_stars = loaded_stars
 
 func reset_progress() -> void:
 	unlocked_level = 1
+	level_stars = [0, 0, 0, 0, 0]
 	save_game()
 	load_game()
+
+func set_level_stars(lvl: int, stars: int) -> void:
+	var idx := lvl - 1
+	if idx >= 0 and idx < level_stars.size():
+		level_stars[idx] = maxi(level_stars[idx], stars)
+		
+func get_level_max_health(lvl: int)->int:
+	match lvl:
+		1: return 5
+		2: return 4
+		3: return 3
+		4: return 2
+		5: return 1
+		_: return 5

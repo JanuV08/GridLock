@@ -1,6 +1,7 @@
 extends Control
 
 var star_done = preload("res://assets/GUI/endMenu/end_menu_star_completed.png")
+var star_empty = preload("res://assets/GUI/endMenu/end_menu_star_uncompleted.png")
 var spusteno: bool = false
 
 # Počet levelů ve hře (zatím máte 1 level s 8 vlnami; až přidáte další mapy, zvedněte číslo)
@@ -20,6 +21,7 @@ func _process(_delta: float) -> void:
 	if visible and not spusteno:
 		spusteno = true
 		Music.stop_music()
+		await get_tree().create_timer(0.2).timeout
 		get_tree().paused = true
 		
 		if Global.health > 0:
@@ -27,18 +29,27 @@ func _process(_delta: float) -> void:
 			$levelWon.play()
 			Global.levelWon = true
 			_set_level_completed(Global.level, true)
-			Global.unlocked_level = maxi(Global.unlocked_level, Global.level + 1)
-			Global.save_game()
 			
-			if Global.health == 5:
+			$TextureRect/star_1.texture = star_empty
+			$TextureRect/star_2.texture = star_empty
+			$TextureRect/star_3.texture = star_empty
+			
+			var earned_stars := 1
+			if Global.health >= Global.max_health:
+				earned_stars = 3
 				$TextureRect/star_1.texture = star_done
 				$TextureRect/star_2.texture = star_done
 				$TextureRect/star_3.texture = star_done
-			elif Global.health >= 3:
+			elif Global.health >= ceili(Global.max_health / 2.0):
+				earned_stars = 2
 				$TextureRect/star_1.texture = star_done
 				$TextureRect/star_2.texture = star_done
 			else:
 				$TextureRect/star_1.texture = star_done
+			
+			Global.set_level_stars(Global.level, earned_stars)
+			Global.unlocked_level = maxi(Global.unlocked_level, Global.level + 1)
+			Global.save_game()
 				
 			$TextureRect/Label.text = "SECTOR CLEARED"
 			$TextureRect/nextBtn/Label.text = "NEXT"
@@ -63,14 +74,15 @@ func _set_level_completed(lvl: int, completed: bool) -> void:
 		5: Global.lvl5Completed = completed
 
 func _reset_global_stats() -> void:
-	Global.health = 5
+	Global.max_health = Global.get_level_max_health(Global.level)
+	Global.health = Global.max_health
 	Global.enemyCount = 0
 	Global.enemiesKilled = 0
 	Global.enemiesSpawned = 0
 	Global.gold = 250 # Startovní zlato podle vybalancované ekonomiky
-
+	
 func _on_next_btn_pressed() -> void:
-	Music.play_click()
+	Music.play_click() 
 	if Global.levelWon:
 		Global.level += 1
 	else:

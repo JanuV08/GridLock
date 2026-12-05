@@ -4,6 +4,9 @@ var btn_locked = preload("res://assets/GUI/levelSelect/level-select-locked.png")
 var btn_completed = preload("res://assets/GUI/levelSelect/level-select-completed.png")
 var btn_unlocked = preload("res://assets/GUI/levelSelect/level-select-idle.png")
 
+var star_done = preload("res://assets/GUI/endMenu/end_menu_star_completed.png")
+var star_empty = preload("res://assets/GUI/endMenu/end_menu_star_uncompleted.png")
+
 @onready var lvl1Btn: TextureButton = $lvl1Btn
 @onready var lvl2Btn: TextureButton = $lvl2Btn
 @onready var lvl3Btn: TextureButton = $lvl3Btn
@@ -70,12 +73,24 @@ func _ready() -> void:
 		$lvl5Btn.disabled = true
 		
 
-	for btn in [lvl1Btn, lvl2Btn, lvl3Btn, lvl4Btn, lvl5Btn]:
+	var buttons: Array[TextureButton] = [lvl1Btn, lvl2Btn, lvl3Btn, lvl4Btn, lvl5Btn]
+	for i in range(buttons.size()):
+		var btn := buttons[i]
 		var lbl: Label = btn.get_node("Label")
+		var stars_box: HBoxContainer = btn.get_node("Stars")
 		var is_completed: bool = (btn.texture_normal == btn_completed)
 		var base_shadow: Color = SHADOW_GOLD if is_completed else SHADOW_CYAN
 		
 		lbl.add_theme_color_override("font_shadow_color", base_shadow)
+		
+		if btn.disabled:
+			stars_box.visible = false
+		else:
+			stars_box.visible = true
+			var earned: int = Global.level_stars[i]
+			for s in range(3):
+				var star_rect: TextureRect = stars_box.get_child(s)
+				star_rect.texture = star_done if s < earned else star_empty
 		
 		btn.mouse_entered.connect(func():
 			if not btn.disabled:
@@ -90,6 +105,7 @@ func reset(lvl,enemyCount,hp) -> void:
 	Global.enemiesSpawned = enemyCount
 	Global.enemiesKilled = 0
 	Global.health = hp
+	Global.max_health = hp
 	Global.gold = 250
 	
 func _on_back_btn_pressed() -> void:

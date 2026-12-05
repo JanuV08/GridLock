@@ -68,9 +68,9 @@ position = Vector2(1579, 512)
 
 [node name="main_ui" parent="." unique_id=1035306693 instance=ExtResource("7_hptm8")]
 offset_left = -613.0
-offset_top = 17.0
+offset_top = 14.0
 offset_right = -613.0
-offset_bottom = 17.0
+offset_bottom = 14.0
 
 [node name="end_menu" parent="." unique_id=1196709590 instance=ExtResource("16_k12tt")]
 visible = false
@@ -88,10 +88,10 @@ offset_bottom = 540.0
 [node name="waveButton" type="TextureButton" parent="." unique_id=1848443157]
 process_mode = 3
 z_index = 1
-offset_left = 750.0
-offset_top = 913.0
-offset_right = 864.0
-offset_bottom = 1027.0
+offset_left = 748.0
+offset_top = 891.0
+offset_right = 862.0
+offset_bottom = 1005.0
 texture_normal = ExtResource("6_fdnlq")
 texture_hover = ExtResource("7_wsu2k")
 ignore_texture_size = true
