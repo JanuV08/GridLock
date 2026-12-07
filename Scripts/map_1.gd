@@ -37,36 +37,11 @@ func _ready() -> void:
 		btn.pivot_offset = btn.size / 2
 	
 	endlessBtn.pivot_offset = endlessBtn.size / 2
-	
 	$Label2.text = "BEST WAVE: " + str(Global.best_endless_wave)
-	#lvl 1
-	if Global.lvl1Completed == true:
-		$lvl1Btn.texture_normal = btn_completed
-		
-	#lvl 2 
-	if Global.lvl1Completed == true:
-		$lvl2Btn.texture_normal = btn_unlocked
-	if Global.lvl2Completed == true:
-		$lvl2Btn.texture_normal = btn_completed
-	if Global.lvl2Completed == false and Global.lvl1Completed == false: 
-		$lvl2Btn.texture_normal = btn_locked
-		$lvl2Btn/Label.text = ""
-		$lvl2Btn.disabled = true
-		
-	#lvl 3
-	if Global.lvl2Completed == true:
-		$lvl3Btn.texture_normal = btn_unlocked
-	if Global.lvl3Completed == true:
-		$lvl3Btn.texture_normal = btn_completed
-	if Global.lvl3Completed == false and Global.lvl2Completed == false: 
-		$lvl3Btn.texture_normal = btn_locked
-		$lvl3Btn/Label.text = ""
-		$lvl3Btn.disabled = true
 	
 	# lvl 1
 	if Global.lvl1Completed:
 		$lvl1Btn.texture_normal = btn_completed
-		
 	# lvl 2
 	_setup_level_button($lvl2Btn, Global.lvl1Completed, Global.lvl2Completed)
 	# lvl 3
@@ -112,16 +87,6 @@ func _ready() -> void:
 			lbl.add_theme_color_override("font_shadow_color", base_shadow)
 		)
 	
-
-func _setup_level_button(btn: TextureButton, prev_completed: bool, is_completed: bool) -> void:
-	if prev_completed:
-		btn.texture_normal = btn_unlocked
-	if is_completed:
-		btn.texture_normal = btn_completed
-	if not is_completed and not prev_completed:
-		btn.texture_normal = btn_locked
-		btn.get_node("Label").text = ""
-		btn.disabled = true
 
 func reset(lvl: int, enemyCount: int, _hp: int = 5) -> void:
 	Global.level = lvl

@@ -113,7 +113,7 @@ func set_level_stars(lvl: int, stars: int) -> void:
 	if idx >= 0 and idx < level_stars.size():
 		level_stars[idx] = maxi(level_stars[idx], stars)
 		
-func get_level_max_health(lvl: int) -> int:
+func get_level_max_health(_lvl: int) -> int:
 	return 5
 		
 func update_endless_record(reached_wave: int) -> bool:
