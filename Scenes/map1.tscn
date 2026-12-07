@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://dsi6vurhcs0aa" path="res://assets/GUI/levelSelect/level-select-idle.png" id="4_tnejx"]
 [ext_resource type="Texture2D" uid="uid://4uk60i0h83oe" path="res://assets/GUI/levelSelect/level-select-hover.png" id="5_si05j"]
 [ext_resource type="FontFile" uid="uid://ch5qx16xhvfbv" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="7_tnejx"]
+[ext_resource type="Texture2D" uid="uid://d24sr446uxugl" path="res://assets/GUI/mainMenu/main-menu-start-button-idle.png" id="9_jemul"]
+[ext_resource type="Texture2D" uid="uid://lhugbwfpc2vk" path="res://assets/GUI/mainMenu/main-menu-quit-button-idle.png" id="10_si05j"]
 [ext_resource type="Texture2D" uid="uid://omvl51mbbp8f" path="res://assets/GUI/gameUI/back_button-idle.png" id="10_tnejx"]
 [ext_resource type="Texture2D" uid="uid://crb2vqcwl83p7" path="res://assets/GUI/gameUI/back_button-hover.png" id="11_vcux0"]
 
@@ -339,6 +341,44 @@ texture_hover = ExtResource("11_vcux0")
 ignore_texture_size = true
 stretch_mode = 0
 
+[node name="endlessBtn" type="TextureButton" parent="." unique_id=2076042280]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 769.0
+offset_right = 1088.0
+offset_bottom = 897.0
+texture_normal = ExtResource("9_jemul")
+texture_hover = ExtResource("10_si05j")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="endlessBtn" unique_id=957064491]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("7_tnejx")
+theme_override_font_sizes/font_size = 36
+text = "ENDLESS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1046734041]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 896.0
+offset_right = 1088.0
+offset_bottom = 960.0
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("7_tnejx")
+theme_override_font_sizes/font_size = 32
+text = "BEST WAVE: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="mouse_entered" from="lvl1Btn" to="." method="_on_lvl_1_btn_mouse_entered"]
 [connection signal="mouse_exited" from="lvl1Btn" to="." method="_on_lvl_1_btn_mouse_exited"]
 [connection signal="pressed" from="lvl1Btn" to="." method="_on_lvl_1_btn_pressed"]
@@ -355,3 +395,6 @@ stretch_mode = 0
 [connection signal="mouse_exited" from="lvl5Btn" to="." method="_on_lvl_5_btn_mouse_exited"]
 [connection signal="pressed" from="lvl5Btn" to="." method="_on_lvl_5_btn_pressed"]
 [connection signal="pressed" from="backBtn" to="." method="_on_back_btn_pressed"]
+[connection signal="mouse_entered" from="endlessBtn" to="." method="_on_endless_btn_mouse_entered"]
+[connection signal="mouse_exited" from="endlessBtn" to="." method="_on_endless_btn_mouse_exited"]
+[connection signal="pressed" from="endlessBtn" to="." method="_on_endless_btn_pressed"]

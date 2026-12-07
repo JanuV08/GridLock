@@ -12,6 +12,7 @@ var star_empty = preload("res://assets/GUI/endMenu/end_menu_star_uncompleted.png
 @onready var lvl3Btn: TextureButton = $lvl3Btn
 @onready var lvl4Btn: TextureButton = $lvl4Btn
 @onready var lvl5Btn: TextureButton = $lvl5Btn
+@onready var endlessBtn: TextureButton = $endlessBtn
 
 const SHADOW_CYAN := Color("00e5ff")
 const SHADOW_PINK := Color("ff007a")
@@ -28,6 +29,9 @@ func _ready() -> void:
 	lvl4Btn.pivot_offset = lvl4Btn.size / 2
 	lvl5Btn.pivot_offset = lvl5Btn.size / 2
 	
+	endlessBtn.pivot_offset = endlessBtn.size / 2
+	
+	$Label2.text = "BEST WAVE: " + str(Global.best_endless_wave)
 	#lvl 1
 	if Global.lvl1Completed == true:
 		$lvl1Btn.texture_normal = btn_completed
@@ -99,7 +103,7 @@ func _ready() -> void:
 		btn.mouse_exited.connect(func():
 			lbl.add_theme_color_override("font_shadow_color", base_shadow)
 		)
-
+	
 func reset(lvl,enemyCount,hp) -> void:
 	Global.level = lvl
 	Global.enemiesSpawned = enemyCount
@@ -165,3 +169,25 @@ func _on_lvl_5_btn_mouse_entered() -> void:
 func _on_lvl_5_btn_mouse_exited() -> void:
 	lvl5Btn.scale = Vector2(1.0,1.0)
 	
+
+
+func _on_endless_btn_pressed() -> void:
+	Music.play_click()
+	Global.is_endless = true
+	Global.level = 1 # Nebo číslo mapy vyhrazené pro Endless (např. Level1)
+	Global.health = 5
+	Global.max_health = 5
+	Global.gold = 250
+	Global.enemiesSpawned = 0
+	Global.enemiesKilled = 0
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
+
+func _on_endless_btn_mouse_entered() -> void:
+	endlessBtn.scale = Vector2(1.1,1.1)
+	$endlessBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_PINK)
+
+
+func _on_endless_btn_mouse_exited() -> void:
+	endlessBtn.scale = Vector2(1.0,1.0)
+	$endlessBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_CYAN)

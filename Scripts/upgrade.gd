@@ -252,3 +252,11 @@ func _get_button_label(btn: Control) -> Label:
 		if child is Label:
 			return child
 	return null
+
+
+func _on_texture_button_mouse_entered() -> void:
+	$TextureButton/Label.add_theme_color_override("font_shadow_color", SHADOW_PINK)
+
+
+func _on_texture_button_mouse_exited() -> void:
+	$TextureButton/Label.add_theme_color_override("font_shadow_color", SHADOW_CYAN)
