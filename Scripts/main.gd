@@ -11,9 +11,12 @@ var path_script: Script = preload("res://Scripts/path_follow_2d.gd")
 @export var pause_idle: Texture2D = preload("res://assets/GUI/gameUI/game_pause_idle.png")
 @export var pause_hover: Texture2D = preload("res://assets/GUI/gameUI/game_pause_hover.png")
 
+@export_group("Balanc Levelů")
 @export var starting_gold: int = 250
+@export var gold_per_level: int = 25
+@export var hp_scale_per_level: float = 0.13
+@export var count_scale_per_level: float = 0.10
 
-const MAX_WAVES: int = 8
 var current_wave: int = 1
 var wave_total_enemies: int = 0
 
@@ -21,36 +24,34 @@ var wave_running: bool = false
 var is_paused: bool = false
 var is_spawning: bool = false
 
+# LVL 1 = 3 vlny, LVL 2 = 4 ... LVL 6 až 10 = 8 vln
+func get_max_waves() -> int:
+	return clampi(2 + Global.level, 3, 8)
+
 func _ready() -> void:
 	Music.stop_music()
 	Music.play_music(preload("res://assets/Sounds/game_loop.wav"))
 	
-	# Odstraníme z paměti všechny levely kromě aktuálně hraného (Global.level)
-	for i in range(1, 6):
+	# Odstraníme z paměti všechny levely kromě aktuálně hraného (Level1..Level10)
+	for i in range(1, 11):
 		var lvl_node = get_node_or_null("Level" + str(i))
 		if lvl_node and i != Global.level:
 			lvl_node.queue_free()
 	
 	current_wave = 1
-	Global.gold = starting_gold
 	Global.enemyCount = 0
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
-	Global.gold = starting_gold + (Global.level - 1) * 75
-	Global.cannonDMG = 3
-	Global.cannonSpeed = 0.55
-
-	Global.teslaDMG = 14
-	Global.teslaSpeed = 0.95
-
-	Global.railDMG = 105
-	Global.railSpeed = 2.6
+	Global.gold = starting_gold + (Global.level - 1) * gold_per_level
+	Global.reset_turret_stats()
 	
 	$waveButton.process_mode = Node.PROCESS_MODE_ALWAYS
 	$waveButton.disabled = false
 	_update_wave_button()
+	
+	Global.max_health = 5
+	Global.health = 5
 
-# Vrátí uzel aktuálního levelu (Level1..Level5), nebo samotný main jako zálohu
 func _get_active_level_root() -> Node:
 	var lvl_node = get_node_or_null("Level" + str(Global.level))
 	return lvl_node if lvl_node != null else self
@@ -58,7 +59,8 @@ func _get_active_level_root() -> Node:
 func _process(_delta: float) -> void:
 	$main_ui/ColorRect/enemiesLeftIcon/enemiesLeft.text = "1".repeat(max(0, wave_total_enemies - Global.enemiesKilled))
 	$main_ui/ColorRect/gold.text = str(Global.gold)
-	$main_ui/ColorRect/HealthBar/HP.text = str(Global.health) + " / 5"
+	$main_ui/ColorRect/HealthBar.max_value = Global.max_health
+	$main_ui/ColorRect/HealthBar/HP.text = str(Global.health) + " / " + str(Global.max_health)
 	$main_ui/ColorRect/HealthBar.value = Global.health
 
 	# Kontrola konce aktuální vlny
@@ -67,7 +69,7 @@ func _process(_delta: float) -> void:
 		is_paused = false
 		get_tree().paused = false
 		
-		if current_wave < MAX_WAVES:
+		if current_wave < get_max_waves():
 			current_wave += 1
 			_update_wave_button()
 		else:
@@ -76,7 +78,7 @@ func _process(_delta: float) -> void:
 			if has_node("end_menu") and Global.health > 0:
 				$end_menu.visible = true
 
-	# Restart celé scény main.tscn pro NEXT i RETRY (načte další Global.level)
+	# Restart celé scény main.tscn pro NEXT i RETRY
 	if Global.nextBtnPressed == true:
 		$end_menu.visible = false
 		Global.nextBtnPressed = false
@@ -134,8 +136,7 @@ func spawn(lvl: PackedScene) -> void:
 	new_path_follow.set_script(path_script)
 	
 	var new_enemy = lvl.instantiate()
-	# V Levelu 1 je násobič 1.0x, v Levelu 2 1.15x, v Levelu 5 1.60x
-	var hp_mult: float = 1.0 + (Global.level - 1) * 0.10
+	var hp_mult: float = 1.0 + (Global.level - 1) * hp_scale_per_level
 	new_enemy.max_hp = roundi(new_enemy.max_hp * hp_mult)
 	
 	new_path_follow.add_child(new_enemy)
@@ -151,8 +152,7 @@ func spawn_wave(wave: int) -> void:
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
 	
-	var mult: float = 1.0 + (Global.level - 1) * 0.15
-	# Formát položky: [scéna_nepřítele, počet_kusů, rozestup_v_sekundách]
+	var mult: float = 1.0 + (Global.level - 1) * count_scale_per_level
 	var sequence: Array = []
 	
 	match wave:
@@ -203,12 +203,10 @@ func spawn_wave(wave: int) -> void:
 				[LVL1, 4, 0.5], [LVL3, 1, 0.9]
 			]
 	
-	# Spočítáme přesný celkový počet nepřátel pro UI ($enemiesLeft) ještě před startem
 	wave_total_enemies = 0
 	for batch in sequence:
 		wave_total_enemies += roundi(batch[1] * mult)
 		
-	# Postupně odspawnujeme jednotlivé promíchané skupinky
 	for batch in sequence:
 		var count: int = roundi(batch[1] * mult)
 		if count > 0:
@@ -218,7 +216,7 @@ func spawn_wave(wave: int) -> void:
 
 func _on_button_pressed() -> void:
 	if not wave_running:
-		if current_wave > MAX_WAVES:
+		if current_wave > get_max_waves():
 			return
 		wave_running = true
 		is_paused = false
