@@ -103,6 +103,57 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="lvl6Btn" type="TextureButton" parent="." unique_id=1688869984]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 640.0
+offset_right = 384.0
+offset_bottom = 768.0
+texture_normal = ExtResource("4_tnejx")
+texture_hover = ExtResource("5_si05j")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="lvl6Btn" unique_id=1603407614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("7_tnejx")
+theme_override_font_sizes/font_size = 48
+text = "06"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="lvl6Btn" unique_id=1056602428]
+layout_mode = 0
+offset_top = 112.0
+offset_right = 128.0
+offset_bottom = 176.0
+mouse_filter = 2
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="lvl6Btn/Stars" unique_id=1154384785]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="lvl6Btn/Stars" unique_id=1125904378]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="lvl6Btn/Stars" unique_id=1089020063]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="lvl2Btn" type="TextureButton" parent="." unique_id=934986800]
 layout_mode = 0
 offset_left = 576.0
@@ -151,6 +202,57 @@ theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
 theme_override_fonts/font = ExtResource("7_tnejx")
 theme_override_font_sizes/font_size = 48
 text = "02"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lvl7Btn" type="TextureButton" parent="." unique_id=1443118672]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 641.0
+offset_right = 704.0
+offset_bottom = 769.0
+texture_normal = ExtResource("4_tnejx")
+texture_hover = ExtResource("5_si05j")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Stars" type="HBoxContainer" parent="lvl7Btn" unique_id=1035028861]
+layout_mode = 0
+offset_top = 112.0
+offset_right = 128.0
+offset_bottom = 176.0
+mouse_filter = 2
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="lvl7Btn/Stars" unique_id=1776082423]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="lvl7Btn/Stars" unique_id=1067784654]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="lvl7Btn/Stars" unique_id=1519324519]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="lvl7Btn" unique_id=136105466]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("7_tnejx")
+theme_override_font_sizes/font_size = 48
+text = "07"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -207,6 +309,64 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Star3" type="TextureRect" parent="lvl3Btn/Stars" unique_id=393334995]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="lvl8Btn" type="TextureButton" parent="." unique_id=730165604]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = 102.0
+offset_right = 64.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_tnejx")
+texture_hover = ExtResource("5_si05j")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="lvl8Btn" unique_id=1751458163]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("7_tnejx")
+theme_override_font_sizes/font_size = 48
+text = "08"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="lvl8Btn" unique_id=460080672]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 128.0
+offset_bottom = 192.0
+mouse_filter = 2
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="lvl8Btn/Stars" unique_id=1299917337]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="lvl8Btn/Stars" unique_id=1381832695]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="lvl8Btn/Stars" unique_id=1438474302]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 expand_mode = 1
@@ -270,6 +430,64 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="lvl9Btn" type="TextureButton" parent="." unique_id=1991300829]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 254.0
+offset_top = 100.0
+offset_right = 382.0
+offset_bottom = 228.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_tnejx")
+texture_hover = ExtResource("5_si05j")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="lvl9Btn" unique_id=421175114]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("7_tnejx")
+theme_override_font_sizes/font_size = 48
+text = "09"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="lvl9Btn" unique_id=2109801278]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 128.0
+offset_bottom = 192.0
+mouse_filter = 2
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="lvl9Btn/Stars" unique_id=585010728]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="lvl9Btn/Stars" unique_id=1294889197]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="lvl9Btn/Stars" unique_id=1730400309]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="lvl5Btn" type="TextureButton" parent="." unique_id=1272724439]
 layout_mode = 1
 anchors_preset = 8
@@ -328,6 +546,64 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="lvl10Btn" type="TextureButton" parent="." unique_id=1149580348]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 588.0
+offset_top = 103.0
+offset_right = 716.0
+offset_bottom = 231.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("4_tnejx")
+texture_hover = ExtResource("5_si05j")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="lvl10Btn" unique_id=2091686770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("7_tnejx")
+theme_override_font_sizes/font_size = 48
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="lvl10Btn" unique_id=1237501888]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 128.0
+offset_bottom = 192.0
+mouse_filter = 2
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="lvl10Btn/Stars" unique_id=1750964386]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="lvl10Btn/Stars" unique_id=204275811]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="lvl10Btn/Stars" unique_id=1270721520]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="backBtn" type="TextureButton" parent="." unique_id=1288367130]
 layout_mode = 0
 offset_left = 16.0
@@ -342,16 +618,31 @@ stretch_mode = 0
 [connection signal="mouse_entered" from="lvl1Btn" to="." method="_on_lvl_1_btn_mouse_entered"]
 [connection signal="mouse_exited" from="lvl1Btn" to="." method="_on_lvl_1_btn_mouse_exited"]
 [connection signal="pressed" from="lvl1Btn" to="." method="_on_lvl_1_btn_pressed"]
+[connection signal="mouse_entered" from="lvl6Btn" to="." method="_on_lvl_6_btn_mouse_entered"]
+[connection signal="mouse_exited" from="lvl6Btn" to="." method="_on_lvl_6_btn_mouse_exited"]
+[connection signal="pressed" from="lvl6Btn" to="." method="_on_lvl_6_btn_pressed"]
 [connection signal="mouse_entered" from="lvl2Btn" to="." method="_on_lvl_2_btn_mouse_entered"]
 [connection signal="mouse_exited" from="lvl2Btn" to="." method="_on_lvl_2_btn_mouse_exited"]
 [connection signal="pressed" from="lvl2Btn" to="." method="_on_lvl_2_btn_pressed"]
+[connection signal="mouse_entered" from="lvl7Btn" to="." method="_on_lvl_7_btn_mouse_entered"]
+[connection signal="mouse_exited" from="lvl7Btn" to="." method="_on_lvl_7_btn_mouse_exited"]
+[connection signal="pressed" from="lvl7Btn" to="." method="_on_lvl_7_btn_pressed"]
 [connection signal="mouse_entered" from="lvl3Btn" to="." method="_on_lvl_3_btn_mouse_entered"]
 [connection signal="mouse_exited" from="lvl3Btn" to="." method="_on_lvl_3_btn_mouse_exited"]
 [connection signal="pressed" from="lvl3Btn" to="." method="_on_lvl_3_btn_pressed"]
+[connection signal="mouse_entered" from="lvl8Btn" to="." method="_on_lvl_8_btn_mouse_entered"]
+[connection signal="mouse_exited" from="lvl8Btn" to="." method="_on_lvl_8_btn_mouse_exited"]
+[connection signal="pressed" from="lvl8Btn" to="." method="_on_lvl_8_btn_pressed"]
 [connection signal="mouse_entered" from="lvl4Btn" to="." method="_on_lvl_4_btn_mouse_entered"]
 [connection signal="mouse_exited" from="lvl4Btn" to="." method="_on_lvl_4_btn_mouse_exited"]
 [connection signal="pressed" from="lvl4Btn" to="." method="_on_lvl_4_btn_pressed"]
+[connection signal="mouse_entered" from="lvl9Btn" to="." method="_on_lvl_9_btn_mouse_entered"]
+[connection signal="mouse_exited" from="lvl9Btn" to="." method="_on_lvl_9_btn_mouse_exited"]
+[connection signal="pressed" from="lvl9Btn" to="." method="_on_lvl_9_btn_pressed"]
 [connection signal="mouse_entered" from="lvl5Btn" to="." method="_on_lvl_5_btn_mouse_entered"]
 [connection signal="mouse_exited" from="lvl5Btn" to="." method="_on_lvl_5_btn_mouse_exited"]
 [connection signal="pressed" from="lvl5Btn" to="." method="_on_lvl_5_btn_pressed"]
+[connection signal="mouse_entered" from="lvl10Btn" to="." method="_on_lvl_10_btn_mouse_entered"]
+[connection signal="mouse_exited" from="lvl10Btn" to="." method="_on_lvl_10_btn_mouse_exited"]
+[connection signal="pressed" from="lvl10Btn" to="." method="_on_lvl_10_btn_pressed"]
 [connection signal="pressed" from="backBtn" to="." method="_on_back_btn_pressed"]

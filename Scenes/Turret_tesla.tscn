@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://cnc1ehmwgq0fl" path="res://assets/Sounds/nove_zvuky/shoot_tesla.wav" id="4_k4vo1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_he84e"]
-radius = 160.0
+radius = 175.0
 
 [node name="tesla" type="Node2D" unique_id=1786636331]
 script = ExtResource("1_oohm5")

@@ -63,16 +63,16 @@ func _on_damage_timer_timeout() -> void:
 			bullet.global_position = $vez_turrety/Marker2D.global_position
 			bullet.target = target
 			bullet.target_pos = target.global_position
-			bullet.damage_amount = damage_amount
+			bullet.damage_amount = Global.railDMG
 			bullet.speed = bullet_speed
 			bullet.look_at(target.global_position)
 			get_tree().current_scene.add_child(bullet)
-		# ------------------------------------
+		else:
+			if target.has_method("take_damage"):
+				target.take_damage(Global.railDMG)
+			elif "current_hp" in target:
+				target.current_hp -= Global.railDMG
 		
-		if target.has_method("take_damage"):
-			target.take_damage(Global.railDMG)
-		elif "current_hp" in target:
-			target.current_hp -= Global.railDMG
 
 func toggle_range() -> void:
 	show_range = not show_range

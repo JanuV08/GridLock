@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://c42bbdp6ct16m" path="res://assets/Sounds/nove_zvuky/shoot_cannon.wav" id="4_fp1i7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_he84e"]
-radius = 310.0
+radius = 275.0
 
 [node name="cannon" type="Node2D" unique_id=1074404112]
 script = ExtResource("1_iasbv")
@@ -28,6 +28,7 @@ position = Vector2(-19.850267, 3.372835e-07)
 [node name="range_Area2D" type="Area2D" parent="." unique_id=156589357]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="range_Area2D" unique_id=670972010]
+position = Vector2(-20, 0)
 shape = SubResource("CircleShape2D_he84e")
 
 [node name="DamageTimer" type="Timer" parent="." unique_id=1524885056]

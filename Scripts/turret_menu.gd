@@ -13,7 +13,7 @@ func _ready():
 	tesla_btn.pivot_offset = tesla_btn.size / 2
 	railgun_btn.pivot_offset = railgun_btn.size / 2
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	$TextureRect/TextureButton/DPS.text = "DPS: " + str(roundi(Global.cannonDMG/Global.cannonSpeed))
 	$TextureRect/TextureButton2/DPS.text = "DPS: " + str(roundi(Global.teslaDMG/Global.teslaSpeed))
 	$TextureRect/TextureButton3/DPS.text ="DPS: " + str(roundi(Global.railDMG/Global.railSpeed))
