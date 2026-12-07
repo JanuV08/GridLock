@@ -4,20 +4,16 @@ var star_done = preload("res://assets/GUI/endMenu/end_menu_star_completed.png")
 var star_empty = preload("res://assets/GUI/endMenu/end_menu_star_uncompleted.png")
 var spusteno: bool = false
 
-# Počet levelů ve hře (zatím máte 1 level s 8 vlnami; až přidáte další mapy, zvedněte číslo)
-const TOTAL_LEVELS: int = 5
+const TOTAL_LEVELS: int = 10
 
 func _ready() -> void:
-	# Pojistka, aby tlačítka Retry a Menu fungovala i po zapauzování hry
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 
 func _process(_delta: float) -> void:
-	# 1. Okamžitá prohra, jakmile dojdou životy základny (nemusí se čekat na konec vlny)
 	if Global.health <= 0 and not spusteno:
 		visible = true
 
-	# 2. Spustí se jen jednou ve chvíli, kdy se menu zobrazí (výhra z main.gd nebo prohra výše)
 	if visible and not spusteno:
 		spusteno = true
 		Music.stop_music()
@@ -25,7 +21,6 @@ func _process(_delta: float) -> void:
 		get_tree().paused = true
 		
 		if Global.health > 0:
-			# --- VÝHRA (všech 8 vln poraženo) ---
 			$levelWon.play()
 			Global.levelWon = true
 			_set_level_completed(Global.level, true)
@@ -54,11 +49,9 @@ func _process(_delta: float) -> void:
 			$TextureRect/Label.text = "SECTOR CLEARED"
 			$TextureRect/nextBtn/Label.text = "NEXT"
 			
-			# Pokud je tohle poslední (jediný) level, skryjeme tlačítko NEXT a necháme jen MENU
 			if Global.level >= TOTAL_LEVELS:
 				$TextureRect/nextBtn.visible = false
 		else:
-			# --- PROHRA ---
 			$levelLost.play()
 			Global.levelWon = false
 			$TextureRect/nextBtn.visible = true
@@ -88,6 +81,11 @@ func _set_level_completed(lvl: int, completed: bool) -> void:
 		3: Global.lvl3Completed = completed
 		4: Global.lvl4Completed = completed
 		5: Global.lvl5Completed = completed
+		6: Global.lvl6Completed = completed
+		7: Global.lvl7Completed = completed
+		8: Global.lvl8Completed = completed
+		9: Global.lvl9Completed = completed
+		10: Global.lvl10Completed = completed
 
 func _reset_global_stats() -> void:
 	Global.max_health = Global.get_level_max_health(Global.level)
@@ -95,7 +93,8 @@ func _reset_global_stats() -> void:
 	Global.enemyCount = 0
 	Global.enemiesKilled = 0
 	Global.enemiesSpawned = 0
-	Global.gold = 250 # Startovní zlato podle vybalancované ekonomiky
+	Global.gold = 250 + (Global.level - 1) * 50
+	Global.reset_turret_stats()
 	
 func _on_next_btn_pressed() -> void:
 	Music.play_click() 

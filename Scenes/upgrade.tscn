@@ -164,7 +164,7 @@ theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
 theme_override_fonts/font = ExtResource("3_2j2lw")
 theme_override_font_sizes/font_size = 20
-text = "200"
+text = "180"
 
 [node name="Sprite2D" type="Sprite2D" parent="ColorRect/Cannon/Cost" unique_id=1418316424]
 position = Vector2(54, 11.5)
@@ -253,7 +253,7 @@ theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
 theme_override_fonts/font = ExtResource("3_2j2lw")
 theme_override_font_sizes/font_size = 20
-text = "200"
+text = "160"
 
 [node name="Sprite2D" type="Sprite2D" parent="ColorRect/Cannon/Cost2" unique_id=1799242435]
 position = Vector2(54, 11.5)
@@ -357,7 +357,7 @@ theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
 theme_override_fonts/font = ExtResource("3_2j2lw")
 theme_override_font_sizes/font_size = 20
-text = "200"
+text = "220"
 
 [node name="Sprite2D" type="Sprite2D" parent="ColorRect/Tesla/Cost" unique_id=1091453404]
 position = Vector2(54, 11.5)
@@ -548,7 +548,7 @@ theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
 theme_override_fonts/font = ExtResource("3_2j2lw")
 theme_override_font_sizes/font_size = 20
-text = "200"
+text = "260"
 
 [node name="Sprite2D" type="Sprite2D" parent="ColorRect/Rail/Cost" unique_id=1182320148]
 position = Vector2(54, 11.5)
@@ -637,7 +637,7 @@ theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
 theme_override_fonts/font = ExtResource("3_2j2lw")
 theme_override_font_sizes/font_size = 20
-text = "200"
+text = "240"
 
 [node name="Sprite2D" type="Sprite2D" parent="ColorRect/Rail/Cost2" unique_id=946698752]
 position = Vector2(54, 11.5)

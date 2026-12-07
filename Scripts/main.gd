@@ -18,7 +18,6 @@ var path_script: Script = preload("res://Scripts/path_follow_2d.gd")
 @export var count_scale_per_level: float = 0.10
 
 
-const MAX_WAVES: int = 8
 var current_wave: int = 1
 var wave_total_enemies: int = 0
 
@@ -33,13 +32,14 @@ func _ready() -> void:
 	Music.stop_music()
 	Music.play_music(preload("res://assets/Sounds/game_loop.wav"))
 	
-	# Odstraníme z paměti všechny levely kromě aktuálně hraného (Global.level)
-	for i in range(1, 6):
+	# Odstraníme z paměti všechny levely kromě aktuálně hraného (Level1..Level10)
+	for i in range(1, 11):
 		var lvl_node = get_node_or_null("Level" + str(i))
 		if lvl_node and i != Global.level:
 			lvl_node.queue_free()
 	
 	Global.gold = starting_gold if Global.is_endless else starting_gold + (Global.level - 1) * 75
+	current_wave = 1
 	Global.enemyCount = 0
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
@@ -49,8 +49,10 @@ func _ready() -> void:
 	$waveButton.process_mode = Node.PROCESS_MODE_ALWAYS
 	$waveButton.disabled = false
 	_update_wave_button()
+	
+	Global.max_health = 5
+	Global.health = 5
 
-# Vrátí uzel aktuálního levelu (Level1..Level5), nebo samotný main jako zálohu
 func _get_active_level_root() -> Node:
 	var lvl_node = get_node_or_null("Level" + str(Global.level))
 	return lvl_node if lvl_node != null else self
@@ -212,12 +214,10 @@ func spawn_wave(wave: int) -> void:
 		_:
 			sequence = _generate_endless_sequence(wave)
 	
-	# Spočítáme přesný celkový počet nepřátel pro UI ($enemiesLeft) ještě před startem
 	wave_total_enemies = 0
 	for batch in sequence:
 		wave_total_enemies += roundi(batch[1] * mult)
 		
-	# Postupně odspawnujeme jednotlivé promíchané skupinky
 	for batch in sequence:
 		var count: int = roundi(batch[1] * mult)
 		if count > 0:

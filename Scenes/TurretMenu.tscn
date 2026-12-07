@@ -121,7 +121,7 @@ offset_bottom = 99.666664
 theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_fonts/font = SubResource("FontVariation_2hd0a")
 theme_override_font_sizes/font_size = 13
-text = "200"
+text = "220"
 
 [node name="Sprite2D" type="Sprite2D" parent="TextureRect/TextureButton2/Label2" unique_id=1772627901]
 position = Vector2(33.800003, 9.333333)
@@ -176,7 +176,7 @@ offset_bottom = 99.666664
 theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_fonts/font = SubResource("FontVariation_2hd0a")
 theme_override_font_sizes/font_size = 13
-text = "550"
+text = "500"
 
 [node name="Sprite2D" type="Sprite2D" parent="TextureRect/TextureButton3/COST" unique_id=1773294197]
 position = Vector2(38.600002, 9.333328)
