@@ -11,7 +11,12 @@ var path_script: Script = preload("res://Scripts/path_follow_2d.gd")
 @export var pause_idle: Texture2D = preload("res://assets/GUI/gameUI/game_pause_idle.png")
 @export var pause_hover: Texture2D = preload("res://assets/GUI/gameUI/game_pause_hover.png")
 
+@export_group("Balanc Levelů")
 @export var starting_gold: int = 250
+@export var gold_per_level: int = 25
+@export var hp_scale_per_level: float = 0.13
+@export var count_scale_per_level: float = 0.10
+
 
 const MAX_WAVES: int = 8
 var current_wave: int = 1
@@ -21,6 +26,9 @@ var wave_running: bool = false
 var is_paused: bool = false
 var is_spawning: bool = false
 
+func get_max_waves() -> int:
+	return clampi(2 + Global.level, 3, 8)
+	
 func _ready() -> void:
 	Music.stop_music()
 	Music.play_music(preload("res://assets/Sounds/game_loop.wav"))
@@ -31,21 +39,12 @@ func _ready() -> void:
 		if lvl_node and i != Global.level:
 			lvl_node.queue_free()
 	
-	current_wave = 1
-	Global.wave = current_wave
+	Global.gold = starting_gold if Global.is_endless else starting_gold + (Global.level - 1) * 75
 	Global.enemyCount = 0
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
-	Global.gold = starting_gold if Global.is_endless else starting_gold + (Global.level - 1) * 75
-	
-	Global.cannonDMG = 3
-	Global.cannonSpeed = 0.55
-
-	Global.teslaDMG = 14
-	Global.teslaSpeed = 0.95
-
-	Global.railDMG = 105
-	Global.railSpeed = 2.6
+	Global.gold = starting_gold + (Global.level - 1) * gold_per_level
+	Global.reset_turret_stats()
 	
 	$waveButton.process_mode = Node.PROCESS_MODE_ALWAYS
 	$waveButton.disabled = false
@@ -65,7 +64,7 @@ func _process(_delta: float) -> void:
 		is_paused = false
 		get_tree().paused = false
 		
-		if Global.is_endless or current_wave < MAX_WAVES:
+		if Global.is_endless or current_wave < get_max_waves():
 			current_wave += 1
 			Global.wave = current_wave
 			_update_wave_button()
@@ -138,7 +137,7 @@ func spawn(lvl: PackedScene) -> void:
 	new_path_follow.set_script(path_script)
 	
 	var new_enemy = lvl.instantiate()
-	var hp_mult: float = 1.0 if Global.is_endless else (1.0 + (Global.level - 1) * 0.10)
+	var hp_mult: float = 1.0 if Global.is_endless else (1.0 + (Global.level - 1) * hp_scale_per_level)
 	if Global.is_endless and current_wave > 8:
 		# Od 9. vlny rostou HP nepřátel o +14 % každou vlnu
 		hp_mult *= pow(1.14, current_wave - 8)
@@ -159,7 +158,7 @@ func spawn_wave(wave: int) -> void:
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
 	
-	var mult: float = 1.0 if Global.is_endless else (1.0 + (Global.level - 1) * 0.15)
+	var mult: float = 1.0 if Global.is_endless else (1.0 + (Global.level - 1) * count_scale_per_level)
 	# Formát položky: [scéna_nepřítele, počet_kusů, rozestup_v_sekundách]
 	var sequence: Array = []
 	
@@ -253,7 +252,7 @@ func _generate_endless_sequence(wave: int) -> Array:
 
 func _on_button_pressed() -> void:
 	if not wave_running:
-		if not Global.is_endless and current_wave > MAX_WAVES:
+		if not Global.is_endless and current_wave > get_max_waves():
 			return
 		wave_running = true
 		is_paused = false

@@ -71,7 +71,7 @@ func load_game() -> void:
 
 func reset_progress() -> void:
 	unlocked_level = 1
-	level_stars = [0, 0, 0, 0, 0]
+	level_stars = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 	best_endless_wave = 0
 	save_game()
 	load_game()
@@ -81,14 +81,8 @@ func set_level_stars(lvl: int, stars: int) -> void:
 	if idx >= 0 and idx < level_stars.size():
 		level_stars[idx] = maxi(level_stars[idx], stars)
 		
-func get_level_max_health(lvl: int)->int:
-	match lvl:
-		1: return 5
-		2: return 4
-		3: return 3
-		4: return 2
-		5: return 1
-		_: return 5
+func get_level_max_health(lvl: int) -> int:
+	return 5
 		
 func update_endless_record(reached_wave: int) -> bool:
 	if reached_wave > best_endless_wave:
