@@ -20,6 +20,7 @@ var path_script: Script = preload("res://Scripts/path_follow_2d.gd")
 
 var current_wave: int = 1
 var wave_total_enemies: int = 0
+var MAX_WAVES = 8
 
 var wave_running: bool = false
 var is_paused: bool = false
@@ -94,7 +95,7 @@ func _process(_delta: float) -> void:
 		
 		if Global.is_endless or current_wave < get_max_waves():
 			current_wave += 1
-			$main_ui.update_wave_counter(current_wave, MAX_WAVES)
+			$main_ui.update_wave_counter(current_wave,MAX_WAVES)
 			Global.wave = current_wave
 			_update_wave_button()
 		else:
@@ -190,7 +191,10 @@ func spawn_wave(wave: int) -> void:
 	Music.play_round_start()
 	Music.set_combat_intensity(true, Global.health)
 	$main_ui.update_wave_counter(wave, MAX_WAVES)
-	$main_ui.show_wave_banner("WAVE %d / %d" % [wave, MAX_WAVES], "INCOMING!", Color(0.25, 0.72, 1.0))
+	if Global.is_endless:
+		$main_ui.show_wave_banner("WAVE %d " % [wave], "INCOMING!", Color(0.25, 0.72, 1.0))
+	else:
+		$main_ui.show_wave_banner("WAVE %d / %d" % [wave, MAX_WAVES], "INCOMING!", Color(0.25, 0.72, 1.0))
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
 	

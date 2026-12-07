@@ -115,3 +115,9 @@ func set_combat_intensity(active: bool, health: int = 5) -> void:
 	_music_tween.set_parallel(true)
 	_music_tween.tween_property(player, "volume_db", target_vol, 0.45)
 	_music_tween.tween_property(player, "pitch_scale", target_pitch, 0.45)
+
+func play_death(enemy_type: String = "lvl1") -> void:
+	play_enemy_death(enemy_type)
+
+func play_error() -> void:
+	play_ui_error()

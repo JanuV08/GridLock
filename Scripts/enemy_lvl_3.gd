@@ -66,7 +66,7 @@ func take_damage(amount: int) -> void:
 	)
 
 func die() -> void:
-	Music.play_death()
+	Music.play_enemy_death(enemy_type)
 	is_dead = true
 	Global.enemyCount -= 1
 	Global.enemiesKilled += 1

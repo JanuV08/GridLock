@@ -56,7 +56,6 @@ func _on_damage_timer_timeout() -> void:
 		return
 		
 	var hit_any: bool = false
-	for enemy in enemies_in_range:
 	for enemy in enemies_in_range.duplicate():
 		if is_instance_valid(enemy):
 			hit_any = true

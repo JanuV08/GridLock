@@ -27,6 +27,12 @@ var _banner_title: Label
 var _banner_sub: Label
 
 func _ready() -> void:
+	Engine.time_scale = 1.0
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+	if has_node("ColorRect/GameSpeed"):
+		$ColorRect/GameSpeed.pivot_offset = $ColorRect/GameSpeed.size / 2.0
+
 	if has_node("labelHP"):
 		$labelHP.visible = false
 
@@ -98,9 +104,16 @@ func _build_screen_overlay() -> void:
 func sync_initial_state() -> void:
 	_prev_gold = Global.gold
 	_prev_health = Global.health
+	gold_label.text = str(Global.gold)
+	health_bar.max_value = Global.max_health
 	health_bar.value = Global.health
+	$ColorRect/HealthBar/HP.text = str(Global.health) + " / " + str(Global.max_health)
 
 func _process(_delta: float) -> void:
+	gold_label.text = str(Global.gold)
+	health_bar.max_value = Global.max_health
+	$ColorRect/HealthBar/HP.text = str(Global.health) + " / " + str(Global.max_health)
+
 	if _prev_gold != Global.gold:
 		var gained := Global.gold > _prev_gold
 		_prev_gold = Global.gold
@@ -116,6 +129,7 @@ func _animate_gold(gained: bool) -> void:
 		_gold_tween.kill()
 	gold_label.pivot_offset = gold_label.size / 2.0
 	_gold_tween = create_tween()
+	_gold_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_gold_tween.set_parallel(true)
 	if gained:
 		gold_label.scale = _gold_base_scale * 1.25
@@ -153,7 +167,11 @@ func _animate_health(lost: bool) -> void:
 
 func update_wave_counter(wave: int, max_waves: int) -> void:
 	if is_instance_valid(_wave_counter_label):
-		_wave_counter_label.text = "WAVE %d / %d" % [mini(wave, max_waves), max_waves]
+		if Global.is_endless:
+			_wave_counter_label.text = "WAVE %d" % [wave]
+		else:
+			_wave_counter_label.text = "WAVE %d / %d" % [mini(wave, max_waves), max_waves]
+	
 
 func show_wave_banner(title: String, subtitle: String = "", accent: Color = Color(0.25, 0.72, 1.0)) -> void:
 	if not is_instance_valid(_banner_box):
@@ -176,25 +194,13 @@ func show_wave_banner(title: String, subtitle: String = "", accent: Color = Colo
 	_banner_tween.tween_property(_banner_box, "modulate:a", 1.0, 0.20)
 	_banner_tween.chain().tween_interval(1.45)
 	_banner_tween.chain().tween_property(_banner_box, "modulate:a", 0.0, 0.35)
-func _ready() -> void:
-	Engine.time_scale = 1
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	$ColorRect/GameSpeed.pivot_offset = $ColorRect/GameSpeed.size / 2
-
-func _process(_delta) -> void:
-	$labelHP.text = "Health: " + str(Global.health) + "\nEnemies left: " + str(Global.enemyCount) + "\nCurrent level: " + str(Global.level) + "\nGold: " + str(Global.gold)
-	$ColorRect/gold.text = str(Global.gold)
-	$ColorRect/HealthBar.max_value = Global.max_health
-	$ColorRect/HealthBar/HP.text = str(Global.health) + " / " + str(Global.max_health)
-	$ColorRect/HealthBar.value = Global.health
-
 
 func _on_game_speed_value_changed(value: float) -> void:
 	Engine.time_scale = value
 	$ColorRect/Label.text = str(roundi(value)) + "X"
 
 func _on_game_speed_mouse_entered() -> void:
-	$ColorRect/GameSpeed.scale = Vector2(1.1,1.1)
+	$ColorRect/GameSpeed.scale = Vector2(1.1, 1.1)
 
 func _on_game_speed_mouse_exited() -> void:
-	$ColorRect/GameSpeed.scale = Vector2(1.0,1.0)
+	$ColorRect/GameSpeed.scale = Vector2(1.0, 1.0)
