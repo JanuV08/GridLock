@@ -23,8 +23,6 @@ func _process(delta: float) -> void:
 			if target.current_hp <= 0:
 				target.queue_free()
 		_spawn_impact_sparks(target_pos)
-		if damage_amount >= 100:
-			Global.spawn_floating_text(target_pos + Vector2(0, -14), str(damage_amount) + "!", Color(0.3, 0.95, 1.0), 22)
 		queue_free()
 
 func _spawn_impact_sparks(pos: Vector2) -> void:

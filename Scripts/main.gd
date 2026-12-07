@@ -39,8 +39,6 @@ func _ready() -> void:
 	Global.enemyCount = 0
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
-	Global.wave_leaked = false
-	Global.flawless_streak = 0
 	Global.gold = starting_gold + (Global.level - 1) * 75
 	_last_music_health = Global.health
 
@@ -78,21 +76,7 @@ func _process(_delta: float) -> void:
 		wave_total_enemies = 0
 		Global.enemiesKilled = 0
 
-		var wave_bonus: int = 25 + current_wave * 10
-		var flawless_bonus: int = 0
-		if not Global.wave_leaked:
-			Global.flawless_streak += 1
-			flawless_bonus = 20 * mini(Global.flawless_streak, 3)
-		else:
-			Global.flawless_streak = 0
-		var interest: int = mini(roundi(Global.gold * 0.10), 50)
-		var total_bonus: int = wave_bonus + flawless_bonus + interest
-		Global.gold += total_bonus
-
-		var subtitle := "Bounty +%dg  |  Interest +%dg" % [wave_bonus, interest]
-		if flawless_bonus > 0:
-			subtitle += "  |  FLAWLESS x%d (+%dg)" % [Global.flawless_streak, flawless_bonus]
-		$main_ui.show_wave_banner("WAVE %d CLEARED!  +%dg" % [current_wave, total_bonus], subtitle, Color(1.0, 0.85, 0.2))
+		$main_ui.show_wave_banner("WAVE %d CLEARED!" % current_wave, "", Color(1.0, 0.85, 0.2))
 		Music.play_wave_clear()
 		Music.set_combat_intensity(false, Global.health)
 		
@@ -184,7 +168,6 @@ func spawn_group(enemy_scene: PackedScene, count: int, delay: float = 0.6) -> vo
 
 func spawn_wave(wave: int) -> void:
 	is_spawning = true
-	Global.wave_leaked = false
 	Music.play_round_start()
 	Music.set_combat_intensity(true, Global.health)
 	$main_ui.update_wave_counter(wave, MAX_WAVES)

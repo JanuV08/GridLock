@@ -18,8 +18,6 @@ var turretLVL1_cost: int = 100
 var turretLVL2_cost: int = 220
 var turretLVL3_cost: int = 500
 var volume: float = 1.0
-var wave_leaked: bool = false
-var flawless_streak: int = 0
 
 const FLOATING_FONT: Font = preload("res://assets/fonts/MidnightLetters-Regular.ttf")
 

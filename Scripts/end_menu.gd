@@ -81,8 +81,6 @@ func _reset_global_stats() -> void:
 	Global.enemiesKilled = 0
 	Global.enemiesSpawned = 0
 	Global.gold = 250 # Startovní zlato podle vybalancované ekonomiky
-	Global.wave_leaked = false
-	Global.flawless_streak = 0
 
 func _on_next_btn_pressed() -> void:
 	Music.play_click()
