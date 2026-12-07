@@ -11,9 +11,13 @@ var path_script: Script = preload("res://Scripts/path_follow_2d.gd")
 @export var pause_idle: Texture2D = preload("res://assets/GUI/gameUI/game_pause_idle.png")
 @export var pause_hover: Texture2D = preload("res://assets/GUI/gameUI/game_pause_hover.png")
 
+@export_group("Balanc Levelů")
 @export var starting_gold: int = 250
+@export var gold_per_level: int = 25
+@export var hp_scale_per_level: float = 0.13
+@export var count_scale_per_level: float = 0.10
 
-const MAX_WAVES: int = 8
+
 var current_wave: int = 1
 var wave_total_enemies: int = 0
 
@@ -25,16 +29,20 @@ var _mapa_base_pos: Vector2 = Vector2.ZERO
 var _shake_tween: Tween = null
 var _last_music_health: int = 5
 
+func get_max_waves() -> int:
+	return clampi(2 + Global.level, 3, 8)
+	
 func _ready() -> void:
 	Music.stop_music()
 	Music.play_music(preload("res://assets/Sounds/game_loop.wav"))
 	
-	# Odstraníme z paměti všechny levely kromě aktuálně hraného (Global.level)
-	for i in range(1, 6):
+	# Odstraníme z paměti všechny levely kromě aktuálně hraného (Level1..Level10)
+	for i in range(1, 11):
 		var lvl_node = get_node_or_null("Level" + str(i))
 		if lvl_node and i != Global.level:
 			lvl_node.queue_free()
 	
+	Global.gold = starting_gold if Global.is_endless else starting_gold + (Global.level - 1) * 75
 	current_wave = 1
 	Global.enemyCount = 0
 	Global.enemiesSpawned = 0
@@ -49,12 +57,16 @@ func _ready() -> void:
 	$main_ui.sync_initial_state()
 	$main_ui.update_wave_counter(current_wave, MAX_WAVES)
 	Music.set_combat_intensity(false, Global.health)
+	Global.gold = starting_gold + (Global.level - 1) * gold_per_level
+	Global.reset_turret_stats()
 	
 	$waveButton.process_mode = Node.PROCESS_MODE_ALWAYS
 	$waveButton.disabled = false
 	_update_wave_button()
+	
+	Global.max_health = 5
+	Global.health = 5
 
-# Vrátí uzel aktuálního levelu (Level1..Level5), nebo samotný main jako zálohu
 func _get_active_level_root() -> Node:
 	var lvl_node = get_node_or_null("Level" + str(Global.level))
 	return lvl_node if lvl_node != null else self
@@ -80,9 +92,10 @@ func _process(_delta: float) -> void:
 		Music.play_wave_clear()
 		Music.set_combat_intensity(false, Global.health)
 		
-		if current_wave < MAX_WAVES:
+		if Global.is_endless or current_wave < get_max_waves():
 			current_wave += 1
 			$main_ui.update_wave_counter(current_wave, MAX_WAVES)
+			Global.wave = current_wave
 			_update_wave_button()
 		else:
 			$waveButton.disabled = true
@@ -90,7 +103,7 @@ func _process(_delta: float) -> void:
 			if has_node("end_menu") and Global.health > 0:
 				$end_menu.visible = true
 
-	# Restart celé scény main.tscn pro NEXT i RETRY (načte další Global.level)
+	# Restart celé scény main.tscn pro NEXT i RETRY
 	if Global.nextBtnPressed == true:
 		$end_menu.visible = false
 		Global.nextBtnPressed = false
@@ -145,17 +158,21 @@ func wait(time: float) -> void:
 	await get_tree().create_timer(time, false).timeout
 
 func spawn(lvl: PackedScene) -> void:
-	Global.enemyCount += 1
-	Global.enemiesSpawned += 1
 	var path2d = _get_active_level_root().get_node_or_null("Path2D")
 	if not path2d or not lvl:
 		return
+		
+	Global.enemyCount += 1
+	Global.enemiesSpawned += 1
+	
 	var new_path_follow = PathFollow2D.new()
 	new_path_follow.set_script(path_script)
 	
 	var new_enemy = lvl.instantiate()
-	# V Levelu 1 je násobič 1.0x, v Levelu 2 1.15x, v Levelu 5 1.60x
-	var hp_mult: float = 1.0 + (Global.level - 1) * 0.10
+	var hp_mult: float = 1.0 if Global.is_endless else (1.0 + (Global.level - 1) * hp_scale_per_level)
+	if Global.is_endless and current_wave > 8:
+		# Od 9. vlny rostou HP nepřátel o +14 % každou vlnu
+		hp_mult *= pow(1.14, current_wave - 8)
 	new_enemy.max_hp = roundi(new_enemy.max_hp * hp_mult)
 	
 	new_path_follow.add_child(new_enemy)
@@ -163,6 +180,8 @@ func spawn(lvl: PackedScene) -> void:
 
 func spawn_group(enemy_scene: PackedScene, count: int, delay: float = 0.6) -> void:
 	for i in range(count):
+		if not is_inside_tree():
+			return
 		spawn(enemy_scene)
 		await wait(delay)
 
@@ -175,7 +194,7 @@ func spawn_wave(wave: int) -> void:
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
 	
-	var mult: float = 1.0 + (Global.level - 1) * 0.15
+	var mult: float = 1.0 if Global.is_endless else (1.0 + (Global.level - 1) * count_scale_per_level)
 	# Formát položky: [scéna_nepřítele, počet_kusů, rozestup_v_sekundách]
 	var sequence: Array = []
 	
@@ -226,15 +245,17 @@ func spawn_wave(wave: int) -> void:
 				[LVL1, 4, 0.5], [LVL2, 2, 0.65], [LVL3, 1, 0.9],
 				[LVL1, 4, 0.5], [LVL3, 1, 0.9]
 			]
+		_:
+			sequence = _generate_endless_sequence(wave)
 	
 	# Spočítáme přesný celkový počet nepřátel pro UI ($enemiesLeft) ještě před startem
 	var new_wave_count: int = 0
+	wave_total_enemies = 0
 	for batch in sequence:
 		new_wave_count += roundi(batch[1] * mult)
 	wave_total_enemies = new_wave_count
 	Global.enemiesKilled = 0
 		
-	# Postupně odspawnujeme jednotlivé promíchané skupinky
 	for batch in sequence:
 		var count: int = roundi(batch[1] * mult)
 		if count > 0:
@@ -242,9 +263,34 @@ func spawn_wave(wave: int) -> void:
 			
 	is_spawning = false
 
+func _generate_endless_sequence(wave: int) -> Array:
+	var seq: Array = []
+	var extra_waves: int = wave - 8
+	
+	var batches: int = clampi(3 + int(extra_waves / 3.0), 3, 6)
+	var base_delay: float = maxf(0.25, 0.55 - extra_waves * 0.015)
+	
+	var total_lvl1: int = clampi(14 - extra_waves, 0, 14)
+	var total_lvl2: int = clampi(6 + extra_waves, 6, 22)
+	var total_lvl3: int = clampi(2 + int(extra_waves * 0.7), 2, 18)
+	
+	for b in range(batches):
+		var c1: int = int(ceil(float(total_lvl1) / batches))
+		var c2: int = int(ceil(float(total_lvl2) / batches))
+		var c3: int = int(ceil(float(total_lvl3) / batches))
+		
+		if c1 > 0:
+			seq.append([LVL1, c1, base_delay])
+		if c2 > 0:
+			seq.append([LVL2, c2, base_delay * 1.2])
+		if c3 > 0:
+			seq.append([LVL3, c3, base_delay * 1.5])
+			
+	return seq
+
 func _on_button_pressed() -> void:
 	if not wave_running:
-		if current_wave > MAX_WAVES:
+		if not Global.is_endless and current_wave > get_max_waves():
 			return
 		wave_running = true
 		is_paused = false

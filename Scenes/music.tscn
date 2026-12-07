@@ -2,8 +2,10 @@
 
 [ext_resource type="AudioStream" uid="uid://bmydahl58yp2a" path="res://assets/Sounds/game_loop_chill.wav" id="1_fbmny"]
 [ext_resource type="Script" uid="uid://gxj2xbjwnrbg" path="res://Scripts/music.gd" id="1_qxpp0"]
-[ext_resource type="AudioStream" uid="uid://dkb1c220omkdf" path="res://assets/Sounds/nove_zvuky/button_click.wav" id="3_476t3"]
+[ext_resource type="AudioStream" uid="uid://boh8cbc70aoil" path="res://assets/Sounds/nove_zvuky/button_click.wav" id="3_476t3"]
 [ext_resource type="AudioStream" uid="uid://f5nmdxnwxmqg" path="res://assets/Sounds/nove_zvuky/turret_place.wav" id="4_vi5kw"]
+[ext_resource type="AudioStream" uid="uid://br6ftm2ymxg54" path="res://assets/Sounds/nove_zvuky/robot_destroy_03.wav" id="5_timup"]
+[ext_resource type="AudioStream" uid="uid://c376cxo7j7xjs" path="res://assets/Sounds/nove_zvuky/ui_error_01.wav" id="6_8dy0s"]
 
 [node name="Music" type="Node2D" unique_id=1130140921]
 script = ExtResource("1_qxpp0")
@@ -17,3 +19,9 @@ max_polyphony = 8
 
 [node name="BuildSound" type="AudioStreamPlayer" parent="." unique_id=1269332359]
 stream = ExtResource("4_vi5kw")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=1664444444]
+stream = ExtResource("5_timup")
+
+[node name="ErrorSound" type="AudioStreamPlayer" parent="." unique_id=1417639403]
+stream = ExtResource("6_8dy0s")

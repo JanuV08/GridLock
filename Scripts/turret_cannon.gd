@@ -4,7 +4,7 @@ extends Node2D
 @onready var range_shape: CollisionShape2D = $range_Area2D/CollisionShape2D
 
 var target: Node2D = null
-@export var damage_amount: int = 14
+@export var damage_amount = Global.cannonDMG
 @export var cost: int = 100
 @export var bullet_scene: PackedScene = preload("res://Scenes/Shell_canon.tscn")
 
@@ -25,6 +25,7 @@ func _get_enemy_node(body: Node2D) -> Node2D:
 	return null
 
 func _process(_delta: float) -> void:
+	$DamageTimer.wait_time = Global.cannonSpeed
 	if is_instance_valid(target) and not target.get("is_dead"):
 		$vez_turrety.look_at(target.global_position)
 		$vez_turrety.rotation += deg_to_rad(180)
@@ -73,9 +74,15 @@ func _on_damage_timer_timeout() -> void:
 			bullet.global_position = $vez_turrety/Marker2D.global_position
 			bullet.target = target
 			bullet.target_pos = target.global_position
-			bullet.damage_amount = damage_amount
+			bullet.damage_amount = Global.cannonDMG
 			bullet.look_at(target.global_position)
 			get_tree().current_scene.add_child(bullet)
+		else:
+			if target.has_method("take_damage"):
+				target.take_damage(Global.cannonDMG)
+			elif "current_hp" in target:
+				target.current_hp -= Global.cannonDMG
+		
 
 func _play_recoil(target_pos: Vector2) -> void:
 	if _recoil_tween and _recoil_tween.is_valid():

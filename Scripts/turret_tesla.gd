@@ -5,8 +5,11 @@ extends Node2D
 
 
 var enemies_in_range: Array = []
-var damage_amount: int = 3
+var damage_amount = Global.teslaDMG
 @export var cost: int = 220
+
+func _process(_delta: float) -> void:
+	$DamageTimer.wait_time = Global.teslaSpeed
 
 func _get_enemy_node(body: Node2D) -> Node2D:
 	if body == null:
@@ -54,15 +57,14 @@ func _on_damage_timer_timeout() -> void:
 		
 	var hit_any: bool = false
 	for enemy in enemies_in_range:
+	for enemy in enemies_in_range.duplicate():
 		if is_instance_valid(enemy):
 			hit_any = true
 			_spawn_lightning(enemy.global_position)
 			if enemy.has_method("take_damage"):
-				enemy.take_damage(damage_amount)
+				enemy.take_damage(Global.teslaDMG)
 			elif "current_hp" in enemy:
-				enemy.current_hp -= damage_amount
-				if enemy.current_hp <= 0:
-					enemy.queue_free()
+				enemy.current_hp -= Global.teslaDMG
 
 	if hit_any:
 		$fire.pitch_scale = clampf(0.92 + enemies_in_range.size() * 0.05, 0.92, 1.35) + randf_range(-0.03, 0.03)
@@ -116,11 +118,9 @@ func _draw() -> void:
 	
 	var circle := range_shape.shape as CircleShape2D
 	if circle:
-		# Poloprůhledná azurová výplň + ostrý neonový obrys
 		draw_circle(Vector2.ZERO, circle.radius, Color(0.0, 0.9, 1.0, 0.12))
 		draw_arc(Vector2.ZERO, circle.radius, 0, TAU, 64, Color(0.0, 0.9, 1.0, 0.85), 2.0)
 
-# Automatické skrytí dosahu při kliknutí kamkoliv mimo tuto věž (nebo na jinou věž)
 func _unhandled_input(event: InputEvent) -> void:
 	if show_range and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if global_position.distance_to(get_global_mouse_position()) > 32.0:

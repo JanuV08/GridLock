@@ -82,6 +82,12 @@ func _shake_button(btn: TextureButton) -> void:
 	t.tween_property(btn, "position:x", base_x - 4.0, 0.035)
 	t.tween_property(btn, "position:x", base_x, 0.035)
 	t.parallel().tween_property(btn, "modulate", Color(0.6, 0.6, 0.65, 0.85), 0.14)
+	
+func _process(_delta: float) -> void:
+	$TextureRect/TextureButton/DPS.text = "DPS: " + str(roundi(Global.cannonDMG/Global.cannonSpeed))
+	$TextureRect/TextureButton2/DPS.text = "DPS: " + str(roundi(Global.teslaDMG/Global.teslaSpeed))
+	$TextureRect/TextureButton3/DPS.text ="DPS: " + str(roundi(Global.railDMG/Global.railSpeed))
+	
 
 func _on_button_1_pressed():
 	if Global.gold >= Global.turretLVL1_cost:
@@ -92,6 +98,8 @@ func _on_button_1_pressed():
 		hide()
 	else:
 		_shake_button(cannon_btn)
+		Music.play_error()
+	hide()
 
 func _on_button_2_pressed():
 	if Global.gold >= Global.turretLVL2_cost:
@@ -102,6 +110,8 @@ func _on_button_2_pressed():
 		hide()
 	else:
 		_shake_button(tesla_btn)
+		Music.play_error()
+	hide()
 
 func _on_button_3_pressed():
 	if Global.gold >= Global.turretLVL3_cost:
@@ -112,6 +122,8 @@ func _on_button_3_pressed():
 		hide()
 	else:
 		_shake_button(railgun_btn)
+		Music.play_error()
+	hide()
 
 # Místo $TextureRect.visible = false schováme celé TurretMenu pomocí hide()
 func _on_texture_rect_mouse_exited() -> void:

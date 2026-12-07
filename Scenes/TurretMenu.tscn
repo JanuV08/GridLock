@@ -47,11 +47,12 @@ texture_normal = ExtResource("3_p3dkr")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="TextureRect/TextureButton" unique_id=319614464]
+[node name="what" type="Label" parent="TextureRect/TextureButton" unique_id=319614464]
 layout_mode = 0
 offset_top = 61.666656
 offset_right = 77.0
 offset_bottom = 82.66666
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
 theme_override_fonts/font = SubResource("FontVariation_2hd0a")
 theme_override_font_sizes/font_size = 18
 text = "Cannon"
@@ -60,17 +61,29 @@ text = "Cannon"
 layout_mode = 0
 offset_left = 3.333335
 offset_top = 83.33333
-offset_right = 84.333336
-offset_bottom = 118.33333
+offset_right = 25.333336
+offset_bottom = 99.33333
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_fonts/font = SubResource("FontVariation_8850y")
 theme_override_font_sizes/font_size = 13
-text = "Cost: 100
-DPS: ????"
+text = "100"
 
 [node name="Sprite2D" type="Sprite2D" parent="TextureRect/TextureButton/Label2" unique_id=836600265]
-position = Vector2(78.933334, 7.8000026)
+position = Vector2(29.666664, 8.000001)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_8850y")
+
+[node name="DPS" type="Label" parent="TextureRect/TextureButton" unique_id=1846216873]
+layout_mode = 0
+offset_left = 3.333335
+offset_top = 99.99999
+offset_right = 72.333336
+offset_bottom = 122.99999
+theme_override_colors/font_color = Color(1, 0, 0.49803922, 1)
+theme_override_colors/font_shadow_color = Color(0.2901961, 0, 0.2, 1)
+theme_override_fonts/font = ExtResource("4_0vub3")
+theme_override_font_sizes/font_size = 13
+text = "DPS: ????"
 
 [node name="TextureButton2" type="TextureButton" parent="TextureRect" unique_id=6398421]
 layout_mode = 1
@@ -88,12 +101,13 @@ texture_normal = ExtResource("4_p3dkr")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="TextureRect/TextureButton2" unique_id=1112002746]
+[node name="what" type="Label" parent="TextureRect/TextureButton2" unique_id=1112002746]
 layout_mode = 0
 offset_left = -0.80000305
 offset_top = 62.666687
 offset_right = 57.199997
 offset_bottom = 85.66669
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
 theme_override_fonts/font = SubResource("FontVariation_2hd0a")
 theme_override_font_sizes/font_size = 18
 text = "Tesla"
@@ -102,17 +116,29 @@ text = "Tesla"
 layout_mode = 0
 offset_left = 0.86666334
 offset_top = 83.666664
-offset_right = 81.86666
-offset_bottom = 118.666664
+offset_right = 27.866663
+offset_bottom = 99.666664
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_fonts/font = SubResource("FontVariation_2hd0a")
 theme_override_font_sizes/font_size = 13
-text = "Cost: 200
-DPS: ????"
+text = "220"
 
 [node name="Sprite2D" type="Sprite2D" parent="TextureRect/TextureButton2/Label2" unique_id=1772627901]
-position = Vector2(83.06667, 9.133335)
+position = Vector2(33.800003, 9.333333)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_8850y")
+
+[node name="DPS" type="Label" parent="TextureRect/TextureButton2" unique_id=943791498]
+layout_mode = 0
+offset_left = 1.6666666
+offset_top = 100.0
+offset_right = 70.666664
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(1, 0, 0.49803922, 1)
+theme_override_colors/font_shadow_color = Color(0.2901961, 0, 0.2, 1)
+theme_override_fonts/font = ExtResource("4_0vub3")
+theme_override_font_sizes/font_size = 13
+text = "DPS: ????"
 
 [node name="TextureButton3" type="TextureButton" parent="TextureRect" unique_id=1498376992]
 layout_mode = 1
@@ -130,31 +156,43 @@ texture_normal = ExtResource("5_0vub3")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="TextureRect/TextureButton3" unique_id=1323412106]
+[node name="what" type="Label" parent="TextureRect/TextureButton3" unique_id=1323412106]
 layout_mode = 0
 offset_left = -0.6000061
 offset_top = 63.666656
 offset_right = 85.399994
 offset_bottom = 86.66666
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
 theme_override_fonts/font = SubResource("FontVariation_2hd0a")
 theme_override_font_sizes/font_size = 18
 text = "Railgun"
 
-[node name="Label2" type="Label" parent="TextureRect/TextureButton3" unique_id=504524843]
+[node name="COST" type="Label" parent="TextureRect/TextureButton3" unique_id=504524843]
 layout_mode = 0
 offset_left = 1.0666755
 offset_top = 83.666664
-offset_right = 82.06667
-offset_bottom = 132.66666
+offset_right = 28.066675
+offset_bottom = 99.666664
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_fonts/font = SubResource("FontVariation_2hd0a")
 theme_override_font_sizes/font_size = 13
-text = "Cost: 550
-DPS: ????"
+text = "500"
 
-[node name="Sprite2D" type="Sprite2D" parent="TextureRect/TextureButton3/Label2" unique_id=1773294197]
-position = Vector2(87.86667, 9.13333)
+[node name="Sprite2D" type="Sprite2D" parent="TextureRect/TextureButton3/COST" unique_id=1773294197]
+position = Vector2(38.600002, 9.333328)
 scale = Vector2(0.5, 0.53125)
 texture = ExtResource("5_8850y")
+
+[node name="DPS" type="Label" parent="TextureRect/TextureButton3" unique_id=1864669029]
+layout_mode = 0
+offset_top = 96.666664
+offset_right = 73.0
+offset_bottom = 119.666664
+theme_override_colors/font_color = Color(1, 0, 0.49803922, 1)
+theme_override_colors/font_shadow_color = Color(0.2901961, 0, 0.2, 1)
+theme_override_fonts/font = ExtResource("4_0vub3")
+theme_override_font_sizes/font_size = 13
+text = "DPS: ????"
 
 [connection signal="mouse_exited" from="TextureRect" to="." method="_on_texture_rect_mouse_exited"]
 [connection signal="mouse_entered" from="TextureRect/TextureButton" to="." method="_on_texture_button_mouse_entered"]
