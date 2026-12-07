@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ye8yxabrp5nl" path="res://assets/GUI/dropMenu/settings-slider-grabber.png" id="8_pumb7"]
 [ext_resource type="Texture2D" uid="uid://6lm2qv72j1s7" path="res://assets/GUI/gameUI/enemies_left_icon.png" id="8_xcuso"]
 [ext_resource type="Texture2D" uid="uid://cxksrnasgpnwa" path="res://assets/GUI/gameUI/gold_icon.png" id="9_7icxx"]
+[ext_resource type="Script" path="res://Scripts/main_ui.gd" id="10_mainui"]
 [ext_resource type="Texture2D" uid="uid://bv2f8sfkhqv2c" path="res://assets/GUI/dropMenu/settings-slider-tick.png" id="9_h8hf5"]
 [ext_resource type="Texture2D" uid="uid://de2j6jedwvj66" path="res://assets/GUI/dropMenu/settings-slider-tick-completed.png" id="10_kk5cu"]
 [ext_resource type="FontFile" uid="uid://ch5qx16xhvfbv" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="11_b8m8p"]

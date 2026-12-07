@@ -25,6 +25,12 @@ func _process(_delta: float) -> void:
 			Global.levelWon = true
 			_set_level_completed(Global.level, true)
 			
+			var star_count: int = 1
+			if Global.health == 5:
+				star_count = 3
+			elif Global.health >= 3:
+				star_count = 2
+			_animate_stars(star_count)
 			$TextureRect/star_1.texture = star_empty
 			$TextureRect/star_2.texture = star_empty
 			$TextureRect/star_3.texture = star_empty
@@ -86,6 +92,22 @@ func _set_level_completed(lvl: int, completed: bool) -> void:
 		8: Global.lvl8Completed = completed
 		9: Global.lvl9Completed = completed
 		10: Global.lvl10Completed = completed
+
+func _animate_stars(star_count: int) -> void:
+	var stars: Array[Sprite2D] = [$TextureRect/star_1, $TextureRect/star_2, $TextureRect/star_3]
+	for i in range(mini(star_count, stars.size())):
+		await get_tree().create_timer(0.22, true).timeout
+		if not visible:
+			return
+		var star := stars[i]
+		var base_scale: Vector2 = star.scale
+		star.texture = star_done
+		star.scale = base_scale * 0.2
+		var t := star.create_tween()
+		t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		t.tween_property(star, "scale", base_scale * 1.3, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(star, "scale", base_scale, 0.10)
+		Music.play_click_pitched(1.0 + i * 0.15)
 
 func _reset_global_stats() -> void:
 	Global.max_health = Global.get_level_max_health(Global.level)

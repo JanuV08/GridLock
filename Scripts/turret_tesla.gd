@@ -55,16 +55,23 @@ func _on_damage_timer_timeout() -> void:
 		damage_timer.stop()
 		return
 		
+	var hit_any: bool = false
+	for enemy in enemies_in_range:
 	for enemy in enemies_in_range.duplicate():
 		if is_instance_valid(enemy):
+			hit_any = true
 			_spawn_lightning(enemy.global_position)
 			if enemy.has_method("take_damage"):
 				enemy.take_damage(Global.teslaDMG)
 			elif "current_hp" in enemy:
 				enemy.current_hp -= Global.teslaDMG
 
+	if hit_any:
+		$fire.pitch_scale = clampf(0.92 + enemies_in_range.size() * 0.05, 0.92, 1.35) + randf_range(-0.03, 0.03)
+		$fire.volume_db = randf_range(-1.5, 1.0)
+		$fire.play()
+
 func _spawn_lightning(target_pos: Vector2) -> void:
-	$fire.play()
 	var outer_bolt = Line2D.new()
 	outer_bolt.width = 3.0
 	outer_bolt.default_color = Color(0.2, 1.8, 3.0, 1.0)

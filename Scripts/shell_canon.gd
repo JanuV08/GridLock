@@ -22,4 +22,27 @@ func _process(delta: float) -> void:
 			target.current_hp -= damage_amount
 			if target.current_hp <= 0:
 				target.queue_free()
+		_spawn_impact_sparks(target_pos)
 		queue_free()
+
+func _spawn_impact_sparks(pos: Vector2) -> void:
+	var scene_root := get_tree().current_scene
+	if scene_root == null:
+		return
+	var p := CPUParticles2D.new()
+	p.global_position = pos
+	p.z_index = 14
+	p.one_shot = true
+	p.emitting = true
+	p.amount = 8
+	p.lifetime = 0.18
+	p.explosiveness = 1.0
+	p.spread = 180.0
+	p.gravity = Vector2.ZERO
+	p.initial_velocity_min = 60.0
+	p.initial_velocity_max = 140.0
+	p.scale_amount_min = 2.0
+	p.scale_amount_max = 3.5
+	p.color = Color(2.2, 1.3, 0.3, 1.0)
+	scene_root.add_child(p)
+	p.finished.connect(p.queue_free)

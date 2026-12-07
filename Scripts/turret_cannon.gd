@@ -9,6 +9,11 @@ var target: Node2D = null
 @export var bullet_scene: PackedScene = preload("res://Scenes/Shell_canon.tscn")
 
 var show_range: bool = false
+var _base_vez_pos: Vector2 = Vector2.ZERO
+var _recoil_tween: Tween = null
+
+func _ready() -> void:
+	_base_vez_pos = $vez_turrety.position
 
 func _get_enemy_node(body: Node2D) -> Node2D:
 	if body == null:
@@ -59,7 +64,11 @@ func _on_range_area_2d_body_exited(body: Node2D) -> void:
 func _on_damage_timer_timeout() -> void:
 	find_target()
 	if is_instance_valid(target) and not target.get("is_dead"):
+		$fire.pitch_scale = randf_range(0.92, 1.08)
+		$fire.volume_db = randf_range(-1.5, 1.5)
 		$fire.play()
+		_play_recoil(target.global_position)
+		_spawn_muzzle_flash($vez_turrety/Marker2D.global_position, target.global_position)
 		if bullet_scene != null:
 			var bullet = bullet_scene.instantiate()
 			bullet.global_position = $vez_turrety/Marker2D.global_position
@@ -74,6 +83,31 @@ func _on_damage_timer_timeout() -> void:
 			elif "current_hp" in target:
 				target.current_hp -= Global.cannonDMG
 		
+
+func _play_recoil(target_pos: Vector2) -> void:
+	if _recoil_tween and _recoil_tween.is_valid():
+		_recoil_tween.kill()
+	var dir: Vector2 = (target_pos - global_position).normalized()
+	_recoil_tween = create_tween()
+	_recoil_tween.tween_property($vez_turrety, "position", _base_vez_pos - dir * 5.0, 0.04)
+	_recoil_tween.tween_property($vez_turrety, "position", _base_vez_pos, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+func _spawn_muzzle_flash(muzzle_pos: Vector2, target_pos: Vector2) -> void:
+	var scene_root := get_tree().current_scene
+	if scene_root == null:
+		return
+	var flash := Polygon2D.new()
+	flash.polygon = PackedVector2Array([Vector2(10, 0), Vector2(0, 4), Vector2(-4, 0), Vector2(0, -4)])
+	flash.color = Color(2.5, 1.8, 0.5, 1.0)
+	flash.global_position = muzzle_pos
+	flash.rotation = (target_pos - muzzle_pos).angle()
+	flash.z_index = 14
+	scene_root.add_child(flash)
+	var t := flash.create_tween()
+	t.set_parallel(true)
+	t.tween_property(flash, "scale", Vector2(0.1, 0.1), 0.07)
+	t.tween_property(flash, "modulate:a", 0.0, 0.07)
+	t.chain().tween_callback(flash.queue_free)
 
 func toggle_range() -> void:
 	show_range = not show_range
