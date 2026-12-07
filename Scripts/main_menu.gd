@@ -27,6 +27,7 @@ const ABORT_HORIZON = Color("#ffa3d7")
 var bg_tween: Tween
 
 func _ready() -> void:
+	Engine.time_scale = 1
 	Music.play_music(preload("res://assets/Sounds/game_loop_chill.wav"))
 	playBtn.pivot_offset = playBtn.size / 2
 	quitBtn.pivot_offset = quitBtn.size / 2

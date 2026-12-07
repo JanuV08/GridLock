@@ -43,6 +43,7 @@ func _input(event: InputEvent) -> void:
 		var is_inside := Rect2(Vector2.ZERO, panel.size).has_point(panel.get_local_mouse_position())
 		if not is_inside:
 			visible = false
+			Global.save_game()
 
 
 func _on_reset_progress_button_pressed() -> void:

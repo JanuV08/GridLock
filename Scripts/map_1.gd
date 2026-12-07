@@ -17,6 +17,7 @@ var star_empty = preload("res://assets/GUI/endMenu/end_menu_star_uncompleted.png
 @onready var lvl8Btn: TextureButton = $lvl8Btn
 @onready var lvl9Btn: TextureButton = $lvl9Btn
 @onready var lvl10Btn: TextureButton = $lvl10Btn
+@onready var endlessBtn: TextureButton = $endlessBtn
 
 const SHADOW_CYAN := Color("00e5ff")
 const SHADOW_PINK := Color("ff007a")
@@ -34,6 +35,33 @@ func _ready() -> void:
 	
 	for btn in buttons:
 		btn.pivot_offset = btn.size / 2
+	
+	endlessBtn.pivot_offset = endlessBtn.size / 2
+	
+	$Label2.text = "BEST WAVE: " + str(Global.best_endless_wave)
+	#lvl 1
+	if Global.lvl1Completed == true:
+		$lvl1Btn.texture_normal = btn_completed
+		
+	#lvl 2 
+	if Global.lvl1Completed == true:
+		$lvl2Btn.texture_normal = btn_unlocked
+	if Global.lvl2Completed == true:
+		$lvl2Btn.texture_normal = btn_completed
+	if Global.lvl2Completed == false and Global.lvl1Completed == false: 
+		$lvl2Btn.texture_normal = btn_locked
+		$lvl2Btn/Label.text = ""
+		$lvl2Btn.disabled = true
+		
+	#lvl 3
+	if Global.lvl2Completed == true:
+		$lvl3Btn.texture_normal = btn_unlocked
+	if Global.lvl3Completed == true:
+		$lvl3Btn.texture_normal = btn_completed
+	if Global.lvl3Completed == false and Global.lvl2Completed == false: 
+		$lvl3Btn.texture_normal = btn_locked
+		$lvl3Btn/Label.text = ""
+		$lvl3Btn.disabled = true
 	
 	# lvl 1
 	if Global.lvl1Completed:
@@ -83,6 +111,7 @@ func _ready() -> void:
 		btn.mouse_exited.connect(func():
 			lbl.add_theme_color_override("font_shadow_color", base_shadow)
 		)
+	
 
 func _setup_level_button(btn: TextureButton, prev_completed: bool, is_completed: bool) -> void:
 	if prev_completed:
@@ -102,6 +131,16 @@ func reset(lvl: int, enemyCount: int, _hp: int = 5) -> void:
 	Global.max_health = 5
 	Global.gold = 250 + (lvl - 1) * 50
 	
+func _setup_level_button(btn: TextureButton, prev_completed: bool, is_completed: bool) -> void:
+	if prev_completed:
+		btn.texture_normal = btn_unlocked
+	if is_completed:
+		btn.texture_normal = btn_completed
+	if not is_completed and not prev_completed:
+		btn.texture_normal = btn_locked
+		btn.get_node("Label").text = ""
+		btn.disabled = true
+
 func _on_back_btn_pressed() -> void:
 	Music.play_click()
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
@@ -205,3 +244,26 @@ func _on_lvl_10_btn_mouse_entered() -> void:
 	lvl10Btn.scale = Vector2(1.1, 1.1)
 func _on_lvl_10_btn_mouse_exited() -> void:
 	lvl10Btn.scale = Vector2(1.0, 1.0)
+	
+
+
+func _on_endless_btn_pressed() -> void:
+	Music.play_click()
+	Global.is_endless = true
+	Global.level = 1 # Nebo číslo mapy vyhrazené pro Endless (např. Level1)
+	Global.health = 5
+	Global.max_health = 5
+	Global.gold = 250
+	Global.enemiesSpawned = 0
+	Global.enemiesKilled = 0
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
+
+
+func _on_endless_btn_mouse_entered() -> void:
+	endlessBtn.scale = Vector2(1.1,1.1)
+	$endlessBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_PINK)
+
+
+func _on_endless_btn_mouse_exited() -> void:
+	endlessBtn.scale = Vector2(1.0,1.0)
+	$endlessBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_CYAN)

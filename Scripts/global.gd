@@ -52,6 +52,9 @@ const TOTAL_LEVELS: int = 10
 var unlocked_level: int = 1
 var level_stars: Array = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
+var is_endless: bool = false
+var best_endless_wave: int = 0
+
 func _ready() -> void:
 	reset_turret_stats()
 	load_game()
@@ -69,6 +72,7 @@ func save_game() -> void:
 	config.set_value("progress", "unlocked_level", unlocked_level)
 	config.set_value("settings", "volume", volume)
 	config.set_value("progress", "level_stars", level_stars)
+	config.set_value("progress", "best_endless_wave", best_endless_wave)
 	config.save(SAVE_PATH)
 
 func load_game() -> void:
@@ -78,6 +82,7 @@ func load_game() -> void:
 	
 	unlocked_level = config.get_value("progress", "unlocked_level", 1)
 	volume = config.get_value("settings", "volume", 1.0)
+	best_endless_wave = config.get_value("progress", "best_endless_wave", 0)
 	
 	lvl1Completed = unlocked_level >= 2
 	lvl2Completed = unlocked_level >= 3
@@ -99,6 +104,7 @@ func load_game() -> void:
 func reset_progress() -> void:
 	unlocked_level = 1
 	level_stars = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+	best_endless_wave = 0
 	save_game()
 	load_game()
 
@@ -109,3 +115,10 @@ func set_level_stars(lvl: int, stars: int) -> void:
 		
 func get_level_max_health(lvl: int) -> int:
 	return 5
+		
+func update_endless_record(reached_wave: int) -> bool:
+	if reached_wave > best_endless_wave:
+		best_endless_wave = reached_wave
+		save_game()
+		return true
+	return false

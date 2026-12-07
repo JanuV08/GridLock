@@ -17,6 +17,7 @@ var path_script: Script = preload("res://Scripts/path_follow_2d.gd")
 @export var hp_scale_per_level: float = 0.13
 @export var count_scale_per_level: float = 0.10
 
+
 var current_wave: int = 1
 var wave_total_enemies: int = 0
 
@@ -24,10 +25,9 @@ var wave_running: bool = false
 var is_paused: bool = false
 var is_spawning: bool = false
 
-# LVL 1 = 3 vlny, LVL 2 = 4 ... LVL 6 až 10 = 8 vln
 func get_max_waves() -> int:
 	return clampi(2 + Global.level, 3, 8)
-
+	
 func _ready() -> void:
 	Music.stop_music()
 	Music.play_music(preload("res://assets/Sounds/game_loop.wav"))
@@ -38,6 +38,7 @@ func _ready() -> void:
 		if lvl_node and i != Global.level:
 			lvl_node.queue_free()
 	
+	Global.gold = starting_gold if Global.is_endless else starting_gold + (Global.level - 1) * 75
 	current_wave = 1
 	Global.enemyCount = 0
 	Global.enemiesSpawned = 0
@@ -58,10 +59,6 @@ func _get_active_level_root() -> Node:
 
 func _process(_delta: float) -> void:
 	$main_ui/ColorRect/enemiesLeftIcon/enemiesLeft.text = "1".repeat(max(0, wave_total_enemies - Global.enemiesKilled))
-	$main_ui/ColorRect/gold.text = str(Global.gold)
-	$main_ui/ColorRect/HealthBar.max_value = Global.max_health
-	$main_ui/ColorRect/HealthBar/HP.text = str(Global.health) + " / " + str(Global.max_health)
-	$main_ui/ColorRect/HealthBar.value = Global.health
 
 	# Kontrola konce aktuální vlny
 	if wave_running and not is_spawning and Global.enemyCount <= 0:
@@ -69,8 +66,9 @@ func _process(_delta: float) -> void:
 		is_paused = false
 		get_tree().paused = false
 		
-		if current_wave < get_max_waves():
+		if Global.is_endless or current_wave < get_max_waves():
 			current_wave += 1
+			Global.wave = current_wave
 			_update_wave_button()
 		else:
 			$waveButton.disabled = true
@@ -96,7 +94,10 @@ func znic(budova) -> void:
 	if not budova.visible or budova.scale != Vector2.ONE:
 		return
 
-	$mapa/vybuchSound.play()
+	var vybuch_sound = _get_active_level_root().get_node_or_null("mapa/vybuchSound")
+	if vybuch_sound:
+		vybuch_sound.play()
+		
 	var vybuch = VYBUCH.instantiate()
 	vybuch.global_position = budova.global_position
 	vybuch.z_index = 10
@@ -127,16 +128,21 @@ func wait(time: float) -> void:
 	await get_tree().create_timer(time, false).timeout
 
 func spawn(lvl: PackedScene) -> void:
-	Global.enemyCount += 1
-	Global.enemiesSpawned += 1
 	var path2d = _get_active_level_root().get_node_or_null("Path2D")
 	if not path2d or not lvl:
 		return
+		
+	Global.enemyCount += 1
+	Global.enemiesSpawned += 1
+	
 	var new_path_follow = PathFollow2D.new()
 	new_path_follow.set_script(path_script)
 	
 	var new_enemy = lvl.instantiate()
-	var hp_mult: float = 1.0 + (Global.level - 1) * hp_scale_per_level
+	var hp_mult: float = 1.0 if Global.is_endless else (1.0 + (Global.level - 1) * hp_scale_per_level)
+	if Global.is_endless and current_wave > 8:
+		# Od 9. vlny rostou HP nepřátel o +14 % každou vlnu
+		hp_mult *= pow(1.14, current_wave - 8)
 	new_enemy.max_hp = roundi(new_enemy.max_hp * hp_mult)
 	
 	new_path_follow.add_child(new_enemy)
@@ -144,6 +150,8 @@ func spawn(lvl: PackedScene) -> void:
 
 func spawn_group(enemy_scene: PackedScene, count: int, delay: float = 0.6) -> void:
 	for i in range(count):
+		if not is_inside_tree():
+			return
 		spawn(enemy_scene)
 		await wait(delay)
 
@@ -152,7 +160,8 @@ func spawn_wave(wave: int) -> void:
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
 	
-	var mult: float = 1.0 + (Global.level - 1) * count_scale_per_level
+	var mult: float = 1.0 if Global.is_endless else (1.0 + (Global.level - 1) * count_scale_per_level)
+	# Formát položky: [scéna_nepřítele, počet_kusů, rozestup_v_sekundách]
 	var sequence: Array = []
 	
 	match wave:
@@ -202,6 +211,8 @@ func spawn_wave(wave: int) -> void:
 				[LVL1, 4, 0.5], [LVL2, 2, 0.65], [LVL3, 1, 0.9],
 				[LVL1, 4, 0.5], [LVL3, 1, 0.9]
 			]
+		_:
+			sequence = _generate_endless_sequence(wave)
 	
 	wave_total_enemies = 0
 	for batch in sequence:
@@ -214,9 +225,34 @@ func spawn_wave(wave: int) -> void:
 			
 	is_spawning = false
 
+func _generate_endless_sequence(wave: int) -> Array:
+	var seq: Array = []
+	var extra_waves: int = wave - 8
+	
+	var batches: int = clampi(3 + int(extra_waves / 3.0), 3, 6)
+	var base_delay: float = maxf(0.25, 0.55 - extra_waves * 0.015)
+	
+	var total_lvl1: int = clampi(14 - extra_waves, 0, 14)
+	var total_lvl2: int = clampi(6 + extra_waves, 6, 22)
+	var total_lvl3: int = clampi(2 + int(extra_waves * 0.7), 2, 18)
+	
+	for b in range(batches):
+		var c1: int = int(ceil(float(total_lvl1) / batches))
+		var c2: int = int(ceil(float(total_lvl2) / batches))
+		var c3: int = int(ceil(float(total_lvl3) / batches))
+		
+		if c1 > 0:
+			seq.append([LVL1, c1, base_delay])
+		if c2 > 0:
+			seq.append([LVL2, c2, base_delay * 1.2])
+		if c3 > 0:
+			seq.append([LVL3, c3, base_delay * 1.5])
+			
+	return seq
+
 func _on_button_pressed() -> void:
 	if not wave_running:
-		if current_wave > get_max_waves():
+		if not Global.is_endless and current_wave > get_max_waves():
 			return
 		wave_running = true
 		is_paused = false

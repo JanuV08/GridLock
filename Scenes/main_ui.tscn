@@ -112,15 +112,17 @@ texture = ExtResource("8_xcuso")
 
 [node name="enemiesLeft" type="Label" parent="ColorRect/enemiesLeftIcon" unique_id=1555870649]
 z_index = 5
+custom_maximum_size = Vector2(67, -1)
 anchors_preset = -1
 offset_left = 7.6190658
-offset_top = -3.4285793
-offset_right = 79.619064
-offset_bottom = 5.758919
+offset_top = -10.666675
+offset_right = 74.619064
+offset_bottom = 9.904767
 theme_override_colors/font_shadow_color = Color(0.2901961, 0, 0.2, 1)
 theme_override_fonts/font = ExtResource("7_pafey")
 theme_override_font_sizes/font_size = 8
-text = "1111111111111111111111111111111111"
+text = "111111111111111111111111111111111111111111111111111111111111111111"
+autowrap_mode = 1
 
 [node name="goldIcon" type="Sprite2D" parent="ColorRect" unique_id=348460564]
 z_index = 5

@@ -54,9 +54,25 @@ func _process(_delta: float) -> void:
 		else:
 			$levelLost.play()
 			Global.levelWon = false
-			$TextureRect/Label.text = "DEFENSES BREACHED"
 			$TextureRect/nextBtn.visible = true
 			$TextureRect/nextBtn/Label.text = "RETRY"
+			
+			if Global.is_endless:
+				# Skryjeme hvězdy, v Endlessu se nehrají
+				$TextureRect/star_1.visible = false
+				$TextureRect/star_2.visible = false
+				$TextureRect/star_3.visible = false
+				
+				var is_new_record: bool = Global.update_endless_record(Global.wave)
+				if is_new_record:
+					$TextureRect/Label.text = "NEW RECORD: WAVE " + str(Global.wave)
+				else:
+					$TextureRect/Label.text = "WAVE " + str(Global.wave) + " (BEST: " + str(Global.best_endless_wave) + ")"
+			else:
+				$TextureRect/star_1.visible = true
+				$TextureRect/star_2.visible = true
+				$TextureRect/star_3.visible = true
+				$TextureRect/Label.text = "DEFENSES BREACHED"
 
 func _set_level_completed(lvl: int, completed: bool) -> void:
 	match lvl:
