@@ -83,16 +83,6 @@ func play_enemy_death(enemy_type: String = "lvl1") -> void:
 		_death_player.pitch_scale = clampf(1.0 + _kill_streak * 0.06, 1.0, 1.45)
 	_death_player.play()
 
-func play_round_start() -> void:
-	_sfx_player.stream = ROUND_START_SOUND
-	_sfx_player.pitch_scale = 1.0
-	_sfx_player.play()
-
-func play_wave_clear() -> void:
-	_sfx_player.stream = ROUND_START_SOUND
-	_sfx_player.pitch_scale = 1.25
-	_sfx_player.play()
-
 func play_ui_error() -> void:
 	_sfx_player.stream = UI_ERROR_SOUND
 	_sfx_player.pitch_scale = randf_range(0.95, 1.05)

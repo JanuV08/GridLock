@@ -90,7 +90,6 @@ func _process(_delta: float) -> void:
 		Global.enemiesKilled = 0
 
 		$main_ui.show_wave_banner("WAVE %d CLEARED!" % current_wave, "", Color(1.0, 0.85, 0.2))
-		Music.play_wave_clear()
 		Music.set_combat_intensity(false, Global.health)
 		
 		if Global.is_endless or current_wave < get_max_waves():
@@ -188,7 +187,6 @@ func spawn_group(enemy_scene: PackedScene, count: int, delay: float = 0.6) -> vo
 
 func spawn_wave(wave: int) -> void:
 	is_spawning = true
-	Music.play_round_start()
 	Music.set_combat_intensity(true, Global.health)
 	$main_ui.update_wave_counter(wave, MAX_WAVES)
 	if Global.is_endless:
@@ -296,12 +294,14 @@ func _on_button_pressed() -> void:
 	if not wave_running:
 		if not Global.is_endless and current_wave > get_max_waves():
 			return
+		Music.play_click()
 		wave_running = true
 		is_paused = false
 		get_tree().paused = false
 		_update_wave_button()
 		spawn_wave(current_wave)
 	else:
+		Music.play_click()
 		is_paused = not is_paused
 		get_tree().paused = is_paused
 		Music.set_combat_intensity(not is_paused, Global.health)
@@ -309,10 +309,8 @@ func _on_button_pressed() -> void:
 
 func _update_wave_button() -> void:
 	if not wave_running or is_paused:
-		Music.play_click()
 		$waveButton.texture_normal = play_idle
 		$waveButton.texture_hover = play_hover
 	else:
-		Music.play_click()
 		$waveButton.texture_normal = pause_idle
 		$waveButton.texture_hover = pause_hover
