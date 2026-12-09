@@ -124,9 +124,9 @@ theme_override_font_sizes/font_size = 36
 
 [node name="HSlider" parent="settings/TextureRect" index="1" unique_id=995130524]
 offset_left = -100.0
-offset_top = -9.0
+offset_top = -37.0
 offset_right = 98.0
-offset_bottom = 7.0
+offset_bottom = -5.0
 
 [node name="Label" parent="settings/TextureRect/HSlider" index="0" unique_id=49196795]
 offset_left = 73.0
@@ -143,12 +143,19 @@ theme_override_font_sizes/font_size = 26
 
 [node name="mute_button" parent="settings/TextureRect" index="2" unique_id=796565579]
 offset_left = 311.0
-offset_top = 179.0
+offset_top = 159.0
 offset_right = 367.0
-offset_bottom = 235.0
+offset_bottom = 215.0
 
 [node name="ResetProgressButton" parent="settings/TextureRect" index="3" unique_id=8869029]
 visible = false
+
+[node name="FullscreenCheck" parent="settings/TextureRect" index="4" unique_id=1428407678]
+offset_left = 173.0
+offset_top = 259.0
+offset_right = 217.0
+offset_bottom = 299.0
+scale = Vector2(1.5, 1.5)
 
 [connection signal="pressed" from="TopBtn" to="." method="_on_top_btn_pressed"]
 [connection signal="mouse_entered" from="TextureRect/SettBtn" to="." method="_on_sett_btn_mouse_entered"]

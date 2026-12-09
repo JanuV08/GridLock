@@ -56,9 +56,33 @@ var level_stars: Array = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 var is_endless: bool = false
 var best_endless_wave: int = 0
 
+var want_fullscreen: bool = false
+
 func _ready() -> void:
 	reset_turret_stats()
 	load_game()
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("""
+			window.wantFullscreen = false;
+			const canvas = document.querySelector('canvas');
+			if (canvas && !window._fsHookAdded) {
+				window._fsHookAdded = true;
+				canvas.addEventListener('pointerdown', () => {
+					if (window.wantFullscreen && !document.fullscreenElement) {
+						canvas.requestFullscreen().catch(() => {});
+					}
+				});
+			}
+		""")
+
+func set_want_fullscreen(enabled: bool) -> void:
+	want_fullscreen = enabled
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.wantFullscreen = %s;" % ("true" if enabled else "false"))
+	if enabled:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 func reset_turret_stats() -> void:
 	cannonDMG = BASE_CANNON_DMG

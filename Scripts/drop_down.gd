@@ -10,14 +10,17 @@ func _ready() -> void:
 	
 	exit_btn.pivot_offset = exit_btn.size / 2
 	settings_btn.pivot_offset = settings_btn.size / 2
+	
+func _input(event: InputEvent) -> void:
+	if background.visible and event is InputEventMouseMotion:
+		var in_menu := Rect2(Vector2.ZERO, background.size).grow(10.0).has_point(background.get_local_mouse_position())
+		var in_top_btn := Rect2(Vector2.ZERO, top_btn.size).has_point(top_btn.get_local_mouse_position())
+		if not in_menu and not in_top_btn:
+			background.visible = false
 
 func _on_top_btn_pressed() -> void:
 	Music.play_click()
 	background.visible = !background.visible
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		background.visible = !background.visible
 
 func _on_exit_btn_mouse_entered() -> void:
 	exit_btn.scale = Vector2(1.1, 1.1)
