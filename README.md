@@ -6,13 +6,13 @@
 
 ## 👥 Tým a vedení projektu
 
-* **Project Manager:** Vojtěch Janů ([januv.08@spst.eu])
+* **Project Manager:** Vojtěch Janů
 
 ### Členové týmu
 
 | Jméno a příjmení | Role | E-mail |
 | :--- | :--- | :--- |
-| **Vojtěch Janů** | Programování] | januv.08@spst.eu |
+| **Vojtěch Janů** | Programátor | januv.08@spst.eu |
 | **Radek Macků** | Grafik | mackur.08@spst.eu |
 | **Michal Dolský** | Zvukař | dolskym.09@spst.eu |
 
