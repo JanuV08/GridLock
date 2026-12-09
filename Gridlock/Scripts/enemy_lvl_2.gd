@@ -1,4 +1,4 @@
-class_name Enemy
+class_name EnemyLVL2
 extends Node2D
 
 @onready var animated_sprite: AnimatedSprite2D = $CharacterBody2D/AnimatedSprite2D
@@ -10,12 +10,12 @@ var is_dead: bool = false
 var _base_sprite_scale: Vector2 = Vector2.ONE
 var _squash_tween: Tween = null
 
-@export var damage_to_base : int = 1
-@export var enemy_type: String = "lvl1"
+@export var damage_to_base : int = 2
+@export var enemy_type: String = "lvl2"
 
-@export var max_hp: int = 40
-@export var speed: float = 105.0
 var current_hp: int
+@export var max_hp: int = 190
+@export var speed: float = 75.0
 
 func _ready() -> void:
 	last_position = global_position
@@ -28,7 +28,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if is_dead or not is_instance_valid(animated_sprite):
 		return
-	
+
 	health_bar.value = current_hp
 	
 	var movement_vector: Vector2 = global_position - last_position
@@ -38,11 +38,10 @@ func _process(_delta: float) -> void:
 func take_damage(amount: int) -> void:
 	if is_dead:
 		return
-		
 	current_hp -= amount
 	$CharacterBody2D/hit.pitch_scale = randf_range(0.9, 1.12)
 	$CharacterBody2D/hit.play()
-	
+
 	if is_instance_valid(health_bar):
 		health_bar.value = current_hp
 		
@@ -56,7 +55,7 @@ func take_damage(amount: int) -> void:
 		animated_sprite.scale = Vector2(_base_sprite_scale.x * 1.18, _base_sprite_scale.y * 0.84)
 		_squash_tween = create_tween()
 		_squash_tween.tween_property(animated_sprite, "scale", _base_sprite_scale, 0.09).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	
+		
 	modulate = Color(3.0, 3.0, 3.0)
 	get_tree().create_timer(0.1).timeout.connect(func():
 		if is_instance_valid(self) and not is_dead:
@@ -68,23 +67,20 @@ func die() -> void:
 	is_dead = true
 	Global.enemyCount -= 1
 	Global.enemiesKilled += 1
-	Global.gold += 15
+	Global.gold += 30
 	Music.play_enemy_death(enemy_type)
-	Global.spawn_floating_text(global_position, "+15g")
+	Global.spawn_floating_text(global_position, "+30g")
 	
-	# Vypneme pohyb a kolizi, aby do něj už věže nestřílely
 	set_process(false)
 	if has_node("CharacterBody2D/CollisionShape2D"):
 		$CharacterBody2D/CollisionShape2D.set_deferred("disabled", true)
 	
-	# Schováme robota a healthbar
 	if is_instance_valid(animated_sprite):
 		animated_sprite.visible = false
 	if is_instance_valid(health_bar):
 		health_bar.visible = false
 	modulate = Color(1, 1, 1)
 	
-	# Odpálíme jiskry a po dohrání smažeme
 	if is_instance_valid(death_particles):
 		death_particles.emitting = true
 		await get_tree().create_timer(0.35).timeout

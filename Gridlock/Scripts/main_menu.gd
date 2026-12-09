@@ -14,12 +14,10 @@ const DEFAULT_TOP = Color("#2a0520")
 const DEFAULT_GRID = Color("#ff007f")
 const DEFAULT_HORIZON = Color("#40b8ff")
 
-# Paleta při najetí na INITIATE
 const INITIATE_TOP = Color(0.05, 0.75, 0.95)
 const INITIATE_GRID = Color(0.0, 0.95, 1.0)
 const INITIATE_HORIZON = Color(0.45, 0.95, 1.0)
 
-# Paleta při najetí na ABORT (ladí s jeho růžovým rámečkem)
 const ABORT_TOP = Color(0.55, 0.08, 0.28)
 const ABORT_GRID = Color(1.0, 0.08, 0.55)
 const ABORT_HORIZON = Color("#ffa3d7")

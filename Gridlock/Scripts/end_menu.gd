@@ -64,7 +64,6 @@ func _process(_delta: float) -> void:
 			$TextureRect/nextBtn/Label.text = "RETRY"
 			
 			if Global.is_endless:
-				# Skryjeme hvězdy, v Endlessu se nehrají
 				$TextureRect/star_1.visible = false
 				$TextureRect/star_2.visible = false
 				$TextureRect/star_3.visible = false

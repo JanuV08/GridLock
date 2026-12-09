@@ -42,7 +42,6 @@ func _ready() -> void:
 	add_child(_explosion_player)
 
 func play_music(nova_hudba: AudioStream) -> void:
-	# Pokud už stejná skladba hraje, nerestartuje se od začátku
 	if player.stream == nova_hudba and player.playing:
 		return
 	player.stream = nova_hudba

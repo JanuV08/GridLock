@@ -37,7 +37,6 @@ func _ready() -> void:
 	Music.stop_music()
 	Music.play_music(preload("res://assets/Sounds/game_loop.wav"))
 	
-	# Odstraníme z paměti všechny levely kromě aktuálně hraného (Level1..Level10)
 	for i in range(1, 11):
 		var lvl_node = get_node_or_null("Level" + str(i))
 		if lvl_node and i != Global.level:
@@ -81,7 +80,6 @@ func _process(_delta: float) -> void:
 		_last_music_health = Global.health
 		Music.set_combat_intensity(true, Global.health)
 
-	# Kontrola konce aktuální vlny
 	if wave_running and not is_spawning and Global.enemyCount <= 0:
 		wave_running = false
 		is_paused = false
@@ -103,7 +101,6 @@ func _process(_delta: float) -> void:
 			if has_node("end_menu") and Global.health > 0:
 				$end_menu.visible = true
 
-	# Restart celé scény main.tscn pro NEXT i RETRY
 	if Global.nextBtnPressed == true:
 		$end_menu.visible = false
 		Global.nextBtnPressed = false
@@ -171,7 +168,6 @@ func spawn(lvl: PackedScene) -> void:
 	var new_enemy = lvl.instantiate()
 	var hp_mult: float = 1.0 if Global.is_endless else (1.0 + (Global.level - 1) * hp_scale_per_level)
 	if Global.is_endless and current_wave > 8:
-		# Od 9. vlny rostou HP nepřátel o +14 % každou vlnu
 		hp_mult *= pow(1.14, current_wave - 8)
 	new_enemy.max_hp = roundi(new_enemy.max_hp * hp_mult)
 	
@@ -250,7 +246,6 @@ func spawn_wave(wave: int) -> void:
 		_:
 			sequence = _generate_endless_sequence(wave)
 	
-	# Spočítáme přesný celkový počet nepřátel pro UI ($enemiesLeft) ještě před startem
 	var new_wave_count: int = 0
 	wave_total_enemies = 0
 	for batch in sequence:

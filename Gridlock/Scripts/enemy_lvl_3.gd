@@ -1,21 +1,23 @@
-class_name EnemyLVL2
+class_name EnemyLVL3
 extends Node2D
 
 @onready var animated_sprite: AnimatedSprite2D = $CharacterBody2D/AnimatedSprite2D
 @onready var health_bar: ProgressBar = $CharacterBody2D/ProgressBar
 @onready var death_particles: CPUParticles2D = $CharacterBody2D/DeathParticles
 
+const VYBUCH_SCENE: PackedScene = preload("res://Scenes/vybuch_budovy.tscn")
+
 var last_position: Vector2 = Vector2.ZERO
 var is_dead: bool = false
 var _base_sprite_scale: Vector2 = Vector2.ONE
 var _squash_tween: Tween = null
 
-@export var damage_to_base : int = 2
-@export var enemy_type: String = "lvl2"
+@export var damage_to_base : int = 3
+@export var enemy_type: String = "lvl3"
 
+@export var max_hp: int = 750
 var current_hp: int
-@export var max_hp: int = 190
-@export var speed: float = 75.0
+@export var speed: float = 48.0
 
 func _ready() -> void:
 	last_position = global_position
@@ -38,10 +40,11 @@ func _process(_delta: float) -> void:
 func take_damage(amount: int) -> void:
 	if is_dead:
 		return
+		
 	current_hp -= amount
 	$CharacterBody2D/hit.pitch_scale = randf_range(0.9, 1.12)
 	$CharacterBody2D/hit.play()
-
+	
 	if is_instance_valid(health_bar):
 		health_bar.value = current_hp
 		
@@ -67,23 +70,35 @@ func die() -> void:
 	is_dead = true
 	Global.enemyCount -= 1
 	Global.enemiesKilled += 1
-	Global.gold += 30
+	Global.gold += 65
 	Music.play_enemy_death(enemy_type)
-	Global.spawn_floating_text(global_position, "+30g")
+	Global.spawn_floating_text(global_position, "+65g", Color(1.0, 0.88, 0.25), 28)
+
+	var scene_root := get_tree().current_scene
+	if scene_root:
+		var vybuch := VYBUCH_SCENE.instantiate()
+		vybuch.global_position = global_position
+		vybuch.scale = Vector2(0.55, 0.55)
+		vybuch.z_index = 12
+		scene_root.add_child(vybuch)
+		vybuch.emitting = true
+		for jiskry in vybuch.get_children():
+			if jiskry is CPUParticles2D:
+				jiskry.emitting = true
+		vybuch.finished.connect(vybuch.queue_free)
+		if scene_root.has_method("shake_screen"):
+			scene_root.shake_screen(6.0, 0.16)
 	
-	# Vypneme pohyb a kolizi, aby do něj už věže nestřílely
 	set_process(false)
 	if has_node("CharacterBody2D/CollisionShape2D"):
 		$CharacterBody2D/CollisionShape2D.set_deferred("disabled", true)
 	
-	# Schováme robota a healthbar
 	if is_instance_valid(animated_sprite):
 		animated_sprite.visible = false
 	if is_instance_valid(health_bar):
 		health_bar.visible = false
 	modulate = Color(1, 1, 1)
 	
-	# Odpálíme jiskry a po dohrání smažeme
 	if is_instance_valid(death_particles):
 		death_particles.emitting = true
 		await get_tree().create_timer(0.35).timeout

@@ -144,11 +144,9 @@ func _draw() -> void:
 	
 	var circle := range_shape.shape as CircleShape2D
 	if circle:
-		# Poloprůhledná azurová výplň + ostrý neonový obrys
 		draw_circle(Vector2.ZERO, circle.radius, Color(0.0, 0.9, 1.0, 0.12))
 		draw_arc(Vector2.ZERO, circle.radius, 0, TAU, 64, Color(0.0, 0.9, 1.0, 0.85), 2.0)
 
-# Automatické skrytí dosahu při kliknutí kamkoliv mimo tuto věž (nebo na jinou věž)
 func _unhandled_input(event: InputEvent) -> void:
 	if show_range and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if global_position.distance_to(get_global_mouse_position()) > 32.0:

@@ -215,7 +215,7 @@ func _on_lvl_10_btn_mouse_exited() -> void:
 func _on_endless_btn_pressed() -> void:
 	Music.play_click()
 	Global.is_endless = true
-	Global.level = 1 # Nebo číslo mapy vyhrazené pro Endless (např. Level1)
+	Global.level = 1 
 	Global.health = 5
 	Global.max_health = 5
 	Global.gold = 250
