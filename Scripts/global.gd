@@ -130,6 +130,8 @@ func spawn_floating_text(world_pos: Vector2, text_str: String, color: Color = Co
 	scene_root.add_child(lbl)
 
 	var tween := lbl.create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.set_ignore_time_scale(true)
 	tween.set_parallel(true)
 	tween.tween_property(lbl, "scale", Vector2.ONE, 0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(lbl, "position:y", lbl.position.y - 38.0, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

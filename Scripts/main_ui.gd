@@ -1,6 +1,7 @@
 extends Control
 
 const BANNER_FONT: Font = preload("res://assets/fonts/MidnightLetters-Regular.ttf")
+const BLUR_SHADER: Shader = preload("res://Scenes/main_menu_blur.gdshader")
 
 @onready var gold_label: Label = $ColorRect/gold
 @onready var gold_icon: Sprite2D = $ColorRect/goldIcon
@@ -21,6 +22,7 @@ var _banner_tween: Tween = null
 
 var _hud_layer: CanvasLayer
 var _vignette: ColorRect
+var _top_bar_panel: Control
 var _wave_counter_label: Label
 var _banner_box: VBoxContainer
 var _banner_title: Label
@@ -56,28 +58,57 @@ func _build_screen_overlay() -> void:
 	_vignette.color = Color(1.0, 0.05, 0.2, 0.0)
 	_hud_layer.add_child(_vignette)
 
+	_top_bar_panel = Control.new()
+	_top_bar_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_top_bar_panel.offset_left = -220.0
+	_top_bar_panel.offset_top = 10.0
+	_top_bar_panel.offset_right = 220.0
+	_top_bar_panel.offset_bottom = 58.0
+	_top_bar_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud_layer.add_child(_top_bar_panel)
+
+	var blur_bg := ColorRect.new()
+	blur_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	blur_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var blur_mat := ShaderMaterial.new()
+	blur_mat.shader = BLUR_SHADER
+	blur_mat.set_shader_parameter("blur_amount", 2.0)
+	blur_bg.material = blur_mat
+	_top_bar_panel.add_child(blur_bg)
+
+	var tint_bg := ColorRect.new()
+	tint_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tint_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tint_bg.color = Color(0.03, 0.06, 0.12, 0.50)
+	_top_bar_panel.add_child(tint_bg)
+
+	var border := ReferenceRect.new()
+	border.set_anchors_preset(Control.PRESET_FULL_RECT)
+	border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	border.border_color = Color(0.0, 0.8980392, 1.0, 1.0)
+	border.border_width = 1.5
+	border.editor_only = false
+	_top_bar_panel.add_child(border)
+
 	_wave_counter_label = Label.new()
-	_wave_counter_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_wave_counter_label.offset_left = -140.0
-	_wave_counter_label.offset_top = 14.0
-	_wave_counter_label.offset_right = 140.0
-	_wave_counter_label.offset_bottom = 52.0
+	_wave_counter_label.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_wave_counter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_wave_counter_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_wave_counter_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_wave_counter_label.add_theme_font_override("font", BANNER_FONT)
-	_wave_counter_label.add_theme_font_size_override("font_size", 26)
-	_wave_counter_label.add_theme_color_override("font_color", Color(0.25, 0.72, 1.0))
+	_wave_counter_label.add_theme_font_size_override("font_size", 24)
+	_wave_counter_label.add_theme_color_override("font_color", Color(0.25, 0.85, 1.0))
 	_wave_counter_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
-	_wave_counter_label.add_theme_constant_override("outline_size", 5)
-	_wave_counter_label.text = "WAVE 1 / 8"
-	_hud_layer.add_child(_wave_counter_label)
+	_wave_counter_label.add_theme_constant_override("outline_size", 4)
+	_wave_counter_label.text = "LEVEL 1  |  WAVE 1 / 3"
+	_top_bar_panel.add_child(_wave_counter_label)
 
 	_banner_box = VBoxContainer.new()
 	_banner_box.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_banner_box.offset_left = -420.0
-	_banner_box.offset_top = 64.0
+	_banner_box.offset_top = 74.0
 	_banner_box.offset_right = 420.0
-	_banner_box.offset_bottom = 175.0
+	_banner_box.offset_bottom = 185.0
 	_banner_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_banner_box.modulate.a = 0.0
 	_hud_layer.add_child(_banner_box)
@@ -168,9 +199,9 @@ func _animate_health(lost: bool) -> void:
 func update_wave_counter(wave: int, max_waves: int) -> void:
 	if is_instance_valid(_wave_counter_label):
 		if Global.is_endless:
-			_wave_counter_label.text = "WAVE %d" % [wave]
+			_wave_counter_label.text = "ENDLESS  |  WAVE %d" % [wave]
 		else:
-			_wave_counter_label.text = "WAVE %d / %d" % [mini(wave, max_waves), max_waves]
+			_wave_counter_label.text = "LEVEL %d  |  WAVE %d / %d" % [Global.level, mini(wave, max_waves), max_waves]
 	
 
 func show_wave_banner(title: String, subtitle: String = "", accent: Color = Color(0.25, 0.72, 1.0)) -> void:
@@ -184,13 +215,13 @@ func show_wave_banner(title: String, subtitle: String = "", accent: Color = Colo
 	_banner_sub.text = subtitle
 	_banner_sub.visible = not subtitle.is_empty()
 
-	_banner_box.offset_top = 34.0
+	_banner_box.offset_top = 44.0
 	_banner_box.modulate.a = 0.0
 
 	_banner_tween = create_tween()
 	_banner_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_banner_tween.set_parallel(true)
-	_banner_tween.tween_property(_banner_box, "offset_top", 64.0, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_banner_tween.tween_property(_banner_box, "offset_top", 74.0, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_banner_tween.tween_property(_banner_box, "modulate:a", 1.0, 0.20)
 	_banner_tween.chain().tween_interval(1.45)
 	_banner_tween.chain().tween_property(_banner_box, "modulate:a", 0.0, 0.35)

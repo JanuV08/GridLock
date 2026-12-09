@@ -56,7 +56,7 @@ func _ready() -> void:
 		_mapa_base_pos = mapa.position
 
 	$main_ui.sync_initial_state()
-	$main_ui.update_wave_counter(current_wave, MAX_WAVES)
+	$main_ui.update_wave_counter(current_wave, get_max_waves())
 	Music.set_combat_intensity(false, Global.health)
 	Global.gold = starting_gold + (Global.level - 1) * gold_per_level
 	Global.reset_turret_stats()
@@ -94,7 +94,7 @@ func _process(_delta: float) -> void:
 		
 		if Global.is_endless or current_wave < get_max_waves():
 			current_wave += 1
-			$main_ui.update_wave_counter(current_wave,MAX_WAVES)
+			$main_ui.update_wave_counter(current_wave, get_max_waves())
 			Global.wave = current_wave
 			_update_wave_button()
 		else:
@@ -188,11 +188,11 @@ func spawn_group(enemy_scene: PackedScene, count: int, delay: float = 0.6) -> vo
 func spawn_wave(wave: int) -> void:
 	is_spawning = true
 	Music.set_combat_intensity(true, Global.health)
-	$main_ui.update_wave_counter(wave, MAX_WAVES)
+	$main_ui.update_wave_counter(wave, get_max_waves())
 	if Global.is_endless:
 		$main_ui.show_wave_banner("WAVE %d " % [wave], "INCOMING!", Color(0.25, 0.72, 1.0))
 	else:
-		$main_ui.show_wave_banner("WAVE %d / %d" % [wave, MAX_WAVES], "INCOMING!", Color(0.25, 0.72, 1.0))
+		$main_ui.show_wave_banner("WAVE %d / %d" % [wave, get_max_waves()], "INCOMING!", Color(0.25, 0.72, 1.0))
 	Global.enemiesSpawned = 0
 	Global.enemiesKilled = 0
 	

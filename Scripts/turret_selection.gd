@@ -126,9 +126,13 @@ func spawn_turret(turret_type: int):
 		current_turret = turret
 
 		var t := turret.create_tween()
+		t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		t.set_ignore_time_scale(true)
 		t.tween_property(turret, "scale", Vector2(0.9, 0.9), 0.08)
 		t.tween_property(turret, "scale", Vector2.ONE, 0.10).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		var flash_t := turret.create_tween()
+		flash_t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		flash_t.set_ignore_time_scale(true)
 		flash_t.tween_property(turret, "modulate", Color.WHITE, 0.18)
 		
 	$AnimatedSprite2D.play("occupied")
