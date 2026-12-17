@@ -34,6 +34,10 @@ window/size/mode.web=0
 
 enemy=""
 
+[layer_names]
+
+2d_physics/layer_3="NoBuildZone"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

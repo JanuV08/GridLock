@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cbmh80b7pmaun"]
+
+[ext_resource type="PackedScene" uid="uid://brlgxlp1quekj" path="res://Scenes/TurretMenu.tscn" id="1_7rt5d"]
+[ext_resource type="Script" uid="uid://c0eddygselpne" path="res://Scripts/turret_placement.gd" id="1_opmkq"]
+[ext_resource type="Texture2D" uid="uid://f75rim8oli7i" path="res://assets/Turrets/turret_tesla.png" id="3_g81k1"]
+[ext_resource type="Texture2D" uid="uid://dd3k664t50mrr" path="res://assets/Turrets/railgun_turret.png" id="4_rhomi"]
+
+[node name="turret_placement" type="Node2D" unique_id=1963708784]
+script = ExtResource("1_opmkq")
+
+[node name="TurretMenu" parent="." unique_id=1637748730 instance=ExtResource("1_7rt5d")]
+offset_left = 744.0
+offset_top = 21.0
+offset_right = 744.0
+offset_bottom = 21.0
+textura_tesla = ExtResource("3_g81k1")
+textura_railgun = ExtResource("4_rhomi")
+blokovane_vrstvy = 4
+offset_kanon = Vector2(-8, 0)
+offset_railgun = Vector2(16, 0)
+
+[node name="TextureRect" parent="TurretMenu" index="0" unique_id=1460726813]
+scale = Vector2(1, 1)
+
+[node name="Sprite2D" parent="TurretMenu/TextureRect/TextureButton/Label2" parent_id_path=PackedInt32Array(1637748730, 537394363) index="0" unique_id=836600265]
+scale = Vector2(0.7, 0.7)
+
+[node name="Sprite2D" parent="TurretMenu/TextureRect/TextureButton2/Label2" parent_id_path=PackedInt32Array(1637748730, 840644474) index="0" unique_id=1772627901]
+scale = Vector2(0.7, 0.7)
+
+[node name="Sprite2D" parent="TurretMenu/TextureRect/TextureButton3/COST" parent_id_path=PackedInt32Array(1637748730, 504524843) index="0" unique_id=1773294197]
+scale = Vector2(0.7, 0.7)
+
+[editable path="TurretMenu"]

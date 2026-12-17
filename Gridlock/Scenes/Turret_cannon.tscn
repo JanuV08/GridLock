@@ -16,7 +16,6 @@ texture = ExtResource("2_fp1i7")
 
 [node name="vez_turrety" type="Sprite2D" parent="." unique_id=772436437]
 position = Vector2(-2.000915e-06, -0.041932166)
-rotation = 1.5707964
 scale = Vector2(4.122945, 4.122945)
 texture = ExtResource("3_8nenh")
 centered = false

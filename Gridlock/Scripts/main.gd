@@ -66,6 +66,7 @@ func _ready() -> void:
 	
 	Global.max_health = 5
 	Global.health = 5
+	Global.gold = 10000
 
 func _get_active_level_root() -> Node:
 	var lvl_node = get_node_or_null("Level" + str(Global.level))

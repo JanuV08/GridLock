@@ -12,7 +12,6 @@ var sell_button: Button = null
 @export var turret_railgun_scene: PackedScene = preload("res://Scenes/Turret_railgun.tscn")
 @export var selection_menu_scene: PackedScene = preload("res://Scenes/TurretMenu.tscn")
 
-
 var selection_menu_instance = null
 
 func _ready():
@@ -22,8 +21,6 @@ func _ready():
 		selection_menu_instance = selection_menu_scene.instantiate()
 		add_child(selection_menu_instance)
 		selection_menu_instance.turret_selected.connect(_on_turret_selected)
-		var is_railgun_only: bool = name.begins_with("Railgun") or get_parent().name.begins_with("Railgun")
-		selection_menu_instance.setup_for_slot(is_railgun_only)
 
 	_create_sell_button()
 

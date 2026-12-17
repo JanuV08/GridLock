@@ -122,8 +122,13 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO, circle.radius, Color(0.0, 0.9, 1.0, 0.12))
 		draw_arc(Vector2.ZERO, circle.radius, 0, TAU, 64, Color(0.0, 0.9, 1.0, 0.85), 2.0)
 
+@export var click_radius: float = 32.0
+
 func _unhandled_input(event: InputEvent) -> void:
-	if show_range and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if global_position.distance_to(get_global_mouse_position()) > 32.0:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var dist := global_position.distance_to(get_global_mouse_position())
+		if dist <= click_radius:
+			toggle_range()
+		elif show_range:
 			show_range = false
 			queue_redraw()
