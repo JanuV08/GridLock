@@ -4,6 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://d0kwbcwmqfw8g" path="res://assets/Turrets/turret_bottom.png" id="2_oohm5"]
 [ext_resource type="Texture2D" uid="uid://f75rim8oli7i" path="res://assets/Turrets/turret_tesla.png" id="3_k4vo1"]
 [ext_resource type="AudioStream" uid="uid://cnc1ehmwgq0fl" path="res://assets/Sounds/nove_zvuky/shoot_tesla.wav" id="4_k4vo1"]
+[ext_resource type="Texture2D" uid="uid://lhugbwfpc2vk" path="res://assets/GUI/mainMenu/main-menu-quit-button-idle.png" id="5_g2uav"]
+[ext_resource type="FontFile" uid="uid://rr5b05y5dj4" path="res://assets/fonts/MidnightLetters-Italic.ttf" id="6_famyn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n8fhi"]
+radius = 16.747482
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_he84e"]
 radius = 175.0
@@ -20,6 +25,15 @@ rotation = 1.5707964
 scale = Vector2(3.2249181, 3.2249181)
 texture = ExtResource("3_k4vo1")
 
+[node name="NoBuildZone" type="Area2D" parent="vez_turrety" unique_id=608641328]
+scale = Vector2(0.99999994, 0.99999994)
+collision_layer = 4
+collision_mask = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="vez_turrety/NoBuildZone" unique_id=198660739]
+shape = SubResource("CircleShape2D_n8fhi")
+
 [node name="attackRange" type="Area2D" parent="." unique_id=1331218745]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attackRange" unique_id=1827355055]
@@ -31,6 +45,30 @@ wait_time = 0.55
 [node name="fire" type="AudioStreamPlayer" parent="." unique_id=621135741]
 stream = ExtResource("4_k4vo1")
 
+[node name="sell_Btn" type="TextureButton" parent="." unique_id=1947683086]
+visible = false
+z_index = 10
+offset_left = -63.0
+offset_top = 58.0
+offset_right = 65.0
+offset_bottom = 122.0
+texture_normal = ExtResource("5_g2uav")
+
+[node name="Label" type="Label" parent="sell_Btn" unique_id=582040707]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(1, 0, 0.49803922, 1)
+theme_override_fonts/font = ExtResource("6_famyn")
+theme_override_font_sizes/font_size = 32
+text = "SELL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="body_entered" from="attackRange" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="attackRange" to="." method="_on_attack_range_body_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
+[connection signal="pressed" from="sell_Btn" to="." method="_on_sell_btn_pressed"]

@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bbqvbkh1q8p0h" path="res://Scripts/main_menu.gd" id="1_06t4h"]
 [ext_resource type="PackedScene" uid="uid://c6qnklux3wn7" path="res://Scenes/settings.tscn" id="2_16hvj"]
-[ext_resource type="Shader" uid="uid://bf5ufsm6t7hhv" path="res://Scenes/main_menu.gdshader" id="2_n45e2"]
-[ext_resource type="Shader" uid="uid://gcq8y13phgum" path="res://Scenes/main_menu_blur.gdshader" id="3_opfnp"]
+[ext_resource type="Shader" uid="uid://bf5ufsm6t7hhv" path="res://Shaders/main_menu.gdshader" id="2_n45e2"]
+[ext_resource type="Shader" uid="uid://gcq8y13phgum" path="res://Shaders/main_menu_blur.gdshader" id="3_opfnp"]
 [ext_resource type="FontFile" uid="uid://c2edt1vtldka5" path="res://assets/fonts/midnight-letters.italic.ttf" id="4_opfnp"]
 [ext_resource type="Texture2D" uid="uid://d24sr446uxugl" path="res://assets/GUI/mainMenu/main-menu-start-button-idle.png" id="4_yhxw7"]
 [ext_resource type="FontFile" uid="uid://ch5qx16xhvfbv" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="7_cp0ys"]

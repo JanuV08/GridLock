@@ -2,8 +2,29 @@
 
 [ext_resource type="Script" uid="uid://bj7uem2c5kjr7" path="res://Scripts/turret_cannon.gd" id="1_iasbv"]
 [ext_resource type="Texture2D" uid="uid://d0kwbcwmqfw8g" path="res://assets/Turrets/turret_bottom.png" id="2_fp1i7"]
+[ext_resource type="Shader" uid="uid://u0y1ve18qy4e" path="res://Shaders/Turret_cannon.gdshader" id="3_7r2ip"]
 [ext_resource type="Texture2D" uid="uid://pu0m7ppo713t" path="res://assets/Turrets/turret_cannon.png" id="3_8nenh"]
 [ext_resource type="AudioStream" uid="uid://c42bbdp6ct16m" path="res://assets/Sounds/nove_zvuky/shoot_cannon.wav" id="4_fp1i7"]
+[ext_resource type="Texture2D" uid="uid://lhugbwfpc2vk" path="res://assets/GUI/mainMenu/main-menu-quit-button-idle.png" id="5_llb65"]
+[ext_resource type="FontFile" uid="uid://rr5b05y5dj4" path="res://assets/fonts/MidnightLetters-Italic.ttf" id="6_u4ola"]
+[ext_resource type="Texture2D" uid="uid://d24sr446uxugl" path="res://assets/GUI/mainMenu/main-menu-start-button-idle.png" id="7_rbbt3"]
+[ext_resource type="FontFile" uid="uid://ch5qx16xhvfbv" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="8_7r2ip"]
+[ext_resource type="Texture2D" uid="uid://cxksrnasgpnwa" path="res://assets/GUI/gameUI/gold_icon.png" id="9_nw247"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rbbt3"]
+shader = ExtResource("3_7r2ip")
+shader_parameter/dmg_progress = 0.0
+shader_parameter/reload_progress = 0.0
+shader_parameter/body_center = Vector2(0.78, 0.5)
+shader_parameter/body_radius_px = 7.1110003377725
+shader_parameter/blend_softness_px = 0.0
+shader_parameter/dmg_target_color = Color(0.75, 0.15, 1, 1)
+shader_parameter/reload_target_color = Color(0.15, 1, 0.35, 1)
+shader_parameter/only_blue_pixels = true
+shader_parameter/blue_sensitivity = 0.08
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ujabj"]
+radius = 8.003996
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_he84e"]
 radius = 275.0
@@ -15,7 +36,8 @@ script = ExtResource("1_iasbv")
 texture = ExtResource("2_fp1i7")
 
 [node name="vez_turrety" type="Sprite2D" parent="." unique_id=772436437]
-position = Vector2(-2.000915e-06, -0.041932166)
+material = SubResource("ShaderMaterial_rbbt3")
+position = Vector2(-4.5474735e-13, -7.450581e-09)
 scale = Vector2(4.122945, 4.122945)
 texture = ExtResource("3_8nenh")
 centered = false
@@ -24,10 +46,18 @@ offset = Vector2(-25, -16)
 [node name="Marker2D" type="Marker2D" parent="vez_turrety" unique_id=136591722]
 position = Vector2(-19.850267, 3.372835e-07)
 
+[node name="NoBuildZone" type="Area2D" parent="vez_turrety" unique_id=1466926336]
+scale = Vector2(0.99999994, 0.99999994)
+collision_layer = 4
+collision_mask = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="vez_turrety/NoBuildZone" unique_id=1994986743]
+shape = SubResource("CircleShape2D_ujabj")
+
 [node name="range_Area2D" type="Area2D" parent="." unique_id=156589357]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="range_Area2D" unique_id=670972010]
-position = Vector2(-20, 0)
 shape = SubResource("CircleShape2D_he84e")
 
 [node name="DamageTimer" type="Timer" parent="." unique_id=1524885056]
@@ -36,6 +66,198 @@ wait_time = 0.95
 [node name="fire" type="AudioStreamPlayer" parent="." unique_id=234717306]
 stream = ExtResource("4_fp1i7")
 
+[node name="sell_Btn" type="TextureButton" parent="." unique_id=1415274610]
+visible = false
+z_index = 10
+offset_left = -64.0
+offset_top = 60.0
+offset_right = 64.0
+offset_bottom = 124.0
+texture_normal = ExtResource("5_llb65")
+
+[node name="Label" type="Label" parent="sell_Btn" unique_id=370862229]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(1, 0, 0.49803922, 1)
+theme_override_fonts/font = ExtResource("6_u4ola")
+theme_override_font_sizes/font_size = 32
+text = "SELL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DPS" type="Label" parent="." unique_id=115128599]
+offset_left = -40.0
+offset_top = -50.0
+offset_right = 40.0
+offset_bottom = -16.0
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("6_u4ola")
+theme_override_font_sizes/font_size = 16
+text = "AA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Upgrades" type="Control" parent="." unique_id=334814556]
+visible = false
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_right = 2.0
+
+[node name="CannonDmgBtn" type="TextureButton" parent="Upgrades" unique_id=1795187518]
+layout_mode = 0
+offset_left = 80.5
+offset_top = -47.8201
+offset_right = 170.5
+offset_bottom = -2.8200989
+texture_normal = ExtResource("7_rbbt3")
+texture_hover = ExtResource("5_llb65")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Upgrades/CannonDmgBtn" unique_id=647832063]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("8_7r2ip")
+theme_override_font_sizes/font_size = 15
+text = "+DMG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="Upgrades" unique_id=1849261819]
+layout_mode = 0
+offset_left = 181.0
+offset_top = -50.000008
+offset_right = 219.0
+offset_bottom = -26.000008
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
+theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
+theme_override_fonts/font = ExtResource("8_7r2ip")
+theme_override_font_sizes/font_size = 20
+text = "180"
+
+[node name="Sprite2D" type="Sprite2D" parent="Upgrades/Cost" unique_id=1968567716]
+position = Vector2(54, 11.5)
+texture = ExtResource("9_nw247")
+
+[node name="Upgrade" type="Label" parent="Upgrades" unique_id=750571674]
+layout_mode = 0
+offset_left = 179.5
+offset_top = -24.820099
+offset_right = 263.5
+offset_bottom = -0.8200989
+theme_override_colors/font_color = Color(1, 0, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.2901961, 0, 0.2, 1)
+theme_override_fonts/font = ExtResource("8_7r2ip")
+theme_override_font_sizes/font_size = 20
+text = "+2 DMG"
+
+[node name="Count" type="Label" parent="Upgrades" unique_id=1429500902]
+layout_mode = 0
+offset_left = 22.0
+offset_top = -43.0
+offset_right = 83.0
+offset_bottom = -6.0
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_colors/font_shadow_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("8_7r2ip")
+theme_override_font_sizes/font_size = 20
+text = "0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CannonSpeedBtn" type="TextureButton" parent="Upgrades" unique_id=569113285]
+layout_mode = 0
+offset_left = 80.5
+offset_top = 4.179901
+offset_right = 170.5
+offset_bottom = 49.1799
+texture_normal = ExtResource("7_rbbt3")
+texture_hover = ExtResource("5_llb65")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label2" type="Label" parent="Upgrades/CannonSpeedBtn" unique_id=990748702]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("8_7r2ip")
+theme_override_font_sizes/font_size = 15
+text = "-RELOAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Upgrade2" type="Label" parent="Upgrades" unique_id=1579083581]
+layout_mode = 0
+offset_left = 178.5
+offset_top = 28.179901
+offset_right = 266.5
+offset_bottom = 52.1799
+theme_override_colors/font_color = Color(0.2901961, 1, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.05831452, 0.29131567, 0.12010489, 1)
+theme_override_fonts/font = ExtResource("8_7r2ip")
+theme_override_font_sizes/font_size = 20
+text = "-0.1 SEC"
+
+[node name="Cost2" type="Label" parent="Upgrades" unique_id=1261265748]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 4.0
+offset_right = 219.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
+theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
+theme_override_fonts/font = ExtResource("8_7r2ip")
+theme_override_font_sizes/font_size = 20
+text = "160"
+
+[node name="Sprite2D" type="Sprite2D" parent="Upgrades/Cost2" unique_id=571250542]
+position = Vector2(54, 11.5)
+texture = ExtResource("9_nw247")
+
+[node name="Count2" type="Label" parent="Upgrades" unique_id=1247629786]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 9.0
+offset_right = 83.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_colors/font_shadow_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("8_7r2ip")
+theme_override_font_sizes/font_size = 20
+text = "0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="body_entered" from="range_Area2D" to="." method="_on_range_area_2d_body_entered"]
 [connection signal="body_exited" from="range_Area2D" to="." method="_on_range_area_2d_body_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
+[connection signal="pressed" from="sell_Btn" to="." method="_on_sell_btn_pressed"]
+[connection signal="pressed" from="Upgrades/CannonDmgBtn" to="." method="_on_cannon_dmg_btn_pressed"]
+[connection signal="pressed" from="Upgrades/CannonSpeedBtn" to="." method="_on_cannon_speed_btn_pressed"]

@@ -7,6 +7,7 @@ extends Node2D
 var enemies_in_range: Array = []
 var damage_amount = Global.teslaDMG
 @export var cost: int = 220
+@export var click_radius: float = 32.0
 
 func _process(_delta: float) -> void:
 	$DamageTimer.wait_time = Global.teslaSpeed
@@ -109,6 +110,7 @@ var show_range: bool = false
 
 func toggle_range() -> void:
 	show_range = not show_range
+	$sell_Btn.visible = show_range
 	queue_redraw()
 
 func _draw() -> void:
@@ -121,7 +123,20 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, circle.radius, 0, TAU, 64, Color(0.0, 0.9, 1.0, 0.85), 2.0)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if show_range and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if global_position.distance_to(get_global_mouse_position()) > 32.0:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var dist := global_position.distance_to(get_global_mouse_position())
+		if dist <= click_radius:
+			toggle_range()
+		elif show_range:
 			show_range = false
+			if has_node("sell_Btn"):
+				$sell_Btn.visible = false
 			queue_redraw()
+
+
+func _on_sell_btn_pressed() -> void:
+	var refund: int = roundi(Global.turretLVL2_cost * 0.7)
+	Global.gold += refund
+	Global.spawn_floating_text(global_position, "+%dg" % refund)
+	Music.play_click()
+	$".".queue_free()

@@ -5,15 +5,32 @@ extends Node2D
 
 var target: Node2D = null
 @export var damage_amount = Global.cannonDMG
+@export var reload_speed = Global.cannonSpeed
 @export var cost: int = 100
 @export var bullet_scene: PackedScene = preload("res://Scenes/Shell_canon.tscn")
+@export var turret: String = "cannon"
+@export var click_radius: float = 32.0
+@export var max_upgrade_lvl: int = 3
 
 var show_range: bool = false
 var _base_vez_pos: Vector2 = Vector2.ZERO
 var _recoil_tween: Tween = null
 
+var cannondmg: int = 0
+var cannonspeed: int = 0
+
 func _ready() -> void:
 	_base_vez_pos = $vez_turrety.position
+	if $vez_turrety.material != null:
+		$vez_turrety.material = $vez_turrety.material.duplicate()
+	_aktualizuj_barvy()
+
+func _aktualizuj_barvy() -> void:
+	var mat := $vez_turrety.material as ShaderMaterial
+	if mat == null:
+		return
+	mat.set_shader_parameter("dmg_progress", float(cannondmg) / float(max_upgrade_lvl))
+	mat.set_shader_parameter("reload_progress", float(cannonspeed) / float(max_upgrade_lvl))
 
 func _get_enemy_node(body: Node2D) -> Node2D:
 	if body == null:
@@ -25,7 +42,9 @@ func _get_enemy_node(body: Node2D) -> Node2D:
 	return null
 
 func _process(_delta: float) -> void:
-	$DamageTimer.wait_time = Global.cannonSpeed
+	var safe_reload: float = maxf(reload_speed, 0.05)
+	$DamageTimer.wait_time = safe_reload
+	$DPS.text = str(roundi(damage_amount / safe_reload))
 	if is_instance_valid(target) and not target.get("is_dead"):
 		$vez_turrety.look_at(target.global_position)
 		$vez_turrety.rotation += deg_to_rad(180)
@@ -74,15 +93,14 @@ func _on_damage_timer_timeout() -> void:
 			bullet.global_position = $vez_turrety/Marker2D.global_position
 			bullet.target = target
 			bullet.target_pos = target.global_position
-			bullet.damage_amount = Global.cannonDMG
+			bullet.damage_amount = damage_amount
 			bullet.look_at(target.global_position)
 			get_tree().current_scene.add_child(bullet)
 		else:
 			if target.has_method("take_damage"):
-				target.take_damage(Global.cannonDMG)
+				target.take_damage(damage_amount)
 			elif "current_hp" in target:
-				target.current_hp -= Global.cannonDMG
-		
+				target.current_hp -= damage_amount
 
 func _play_recoil(target_pos: Vector2) -> void:
 	if _recoil_tween and _recoil_tween.is_valid():
@@ -111,6 +129,8 @@ func _spawn_muzzle_flash(muzzle_pos: Vector2, target_pos: Vector2) -> void:
 
 func toggle_range() -> void:
 	show_range = not show_range
+	$sell_Btn.visible = show_range
+	$Upgrades.visible = show_range
 	queue_redraw()
 
 func _draw() -> void:
@@ -122,8 +142,6 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO, circle.radius, Color(0.0, 0.9, 1.0, 0.12))
 		draw_arc(Vector2.ZERO, circle.radius, 0, TAU, 64, Color(0.0, 0.9, 1.0, 0.85), 2.0)
 
-@export var click_radius: float = 32.0
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var dist := global_position.distance_to(get_global_mouse_position())
@@ -131,4 +149,83 @@ func _unhandled_input(event: InputEvent) -> void:
 			toggle_range()
 		elif show_range:
 			show_range = false
+			$sell_Btn.visible = false
+			$Upgrades.visible = false
 			queue_redraw()
+
+func _on_sell_btn_pressed() -> void:
+	var refund: int = roundi(Global.turretLVL1_cost * 0.7)
+	Global.gold += refund
+	Global.spawn_floating_text(global_position, "+%dg" % refund)
+	Music.play_click()
+	queue_free()
+
+func _on_cannon_dmg_btn_pressed() -> void:
+	Music.play_click()
+	match cannondmg:
+		0:
+			if Global.gold >= 180:
+				Global.gold -= 180
+				cannondmg = 1
+				damage_amount += 3
+				$Upgrades/Cost.text = "320"
+				$Upgrades/Count.text = "1/3"
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()
+		1:
+			if Global.gold >= 320:
+				Global.gold -= 320
+				cannondmg = 2
+				damage_amount += 4
+				$Upgrades/Cost.text = "520"
+				$Upgrades/Count.text = "2/3"
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()
+		2:
+			if Global.gold >= 520:
+				Global.gold -= 520
+				cannondmg = 3
+				damage_amount += 5
+				$Upgrades/Cost.text = "MAX"
+				$Upgrades/Count.text = "3/3"
+				$Upgrades/CannonDmgBtn.disabled = true
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()
+
+func _on_cannon_speed_btn_pressed() -> void:
+	Music.play_click()
+	match cannonspeed:
+		0:
+			if Global.gold >= 160:
+				Global.gold -= 160
+				cannonspeed = 1
+				reload_speed = maxf(reload_speed - 0.10, 0.05)
+				$Upgrades/Cost2.text = "280"
+				$Upgrades/Count2.text = "1/3"
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()
+		1:
+			if Global.gold >= 280:
+				Global.gold -= 280
+				cannonspeed = 2
+				reload_speed = maxf(reload_speed - 0.10, 0.05)
+				$Upgrades/Cost2.text = "460"
+				$Upgrades/Count2.text = "2/3"
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()
+		2:
+			if Global.gold >= 460:
+				Global.gold -= 460
+				cannonspeed = 3
+				reload_speed = maxf(reload_speed - 0.10, 0.05)
+				$Upgrades/Cost2.text = "MAX"
+				$Upgrades/Count2.text = "3/3"
+				$Upgrades/CannonSpeedBtn.disabled = true
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()

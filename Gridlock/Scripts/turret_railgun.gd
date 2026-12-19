@@ -8,6 +8,7 @@ var target: Node2D = null
 @export var cost: int = 500
 @export var bullet_scene: PackedScene = preload("res://Scenes/Shell_railgun.tscn")
 @export var bullet_speed: float = 1600.0
+@export var click_radius: float = 32.0
 
 var show_range: bool = false
 var _base_vez_pos: Vector2 = Vector2.ZERO
@@ -136,19 +137,31 @@ func _spawn_rail_tracer(from_pos: Vector2, to_pos: Vector2) -> void:
 
 func toggle_range() -> void:
 	show_range = not show_range
+	$sell_Btn.visible = show_range
 	queue_redraw()
 
 func _draw() -> void:
 	if not show_range or not range_shape:
 		return
-	
 	var circle := range_shape.shape as CircleShape2D
 	if circle:
 		draw_circle(Vector2.ZERO, circle.radius, Color(0.0, 0.9, 1.0, 0.12))
 		draw_arc(Vector2.ZERO, circle.radius, 0, TAU, 64, Color(0.0, 0.9, 1.0, 0.85), 2.0)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if show_range and event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if global_position.distance_to(get_global_mouse_position()) > 32.0:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var dist := global_position.distance_to(get_global_mouse_position())
+		if dist <= click_radius:
+			toggle_range()
+		elif show_range:
 			show_range = false
+			if has_node("sell_Btn"):
+				$sell_Btn.visible = false
 			queue_redraw()
+			
+func _on_sell_btn_pressed() -> void:
+	var refund: int = roundi(Global.turretLVL3_cost * 0.7)
+	Global.gold += refund
+	Global.spawn_floating_text(global_position, "+%dg" % refund)
+	Music.play_click()
+	$".".queue_free()

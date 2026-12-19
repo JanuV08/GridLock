@@ -1,7 +1,7 @@
 extends Control
 
 const BANNER_FONT: Font = preload("res://assets/fonts/MidnightLetters-Regular.ttf")
-const BLUR_SHADER: Shader = preload("res://Scenes/main_menu_blur.gdshader")
+const BLUR_SHADER: Shader = preload("res://Shaders/main_menu_blur.gdshader")
 
 @onready var gold_label: Label = $ColorRect/gold
 @onready var gold_icon: Sprite2D = $ColorRect/goldIcon

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c662fvhooagka"]
 
 [ext_resource type="Script" uid="uid://d1kl42aasr1ty" path="res://Scripts/map_1.gd" id="1_4pqaf"]
-[ext_resource type="Shader" uid="uid://bf5ufsm6t7hhv" path="res://Scenes/main_menu.gdshader" id="2_jemul"]
-[ext_resource type="Shader" uid="uid://gcq8y13phgum" path="res://Scenes/main_menu_blur.gdshader" id="3_si05j"]
+[ext_resource type="Shader" uid="uid://bf5ufsm6t7hhv" path="res://Shaders/main_menu.gdshader" id="2_jemul"]
+[ext_resource type="Shader" uid="uid://gcq8y13phgum" path="res://Shaders/main_menu_blur.gdshader" id="3_si05j"]
 [ext_resource type="Texture2D" uid="uid://dsi6vurhcs0aa" path="res://assets/GUI/levelSelect/level-select-idle.png" id="4_tnejx"]
 [ext_resource type="Texture2D" uid="uid://4uk60i0h83oe" path="res://assets/GUI/levelSelect/level-select-hover.png" id="5_si05j"]
 [ext_resource type="FontFile" uid="uid://ch5qx16xhvfbv" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="7_tnejx"]

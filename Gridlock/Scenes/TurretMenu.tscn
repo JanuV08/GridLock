@@ -20,6 +20,10 @@ spacing_glyph = 1
 z_index = 10
 layout_mode = 3
 anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 20.0
 script = ExtResource("1_u5dek")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1460726813]
