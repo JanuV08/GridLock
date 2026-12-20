@@ -11,6 +11,7 @@ var target: Node2D = null
 @export var turret: String = "cannon"
 @export var click_radius: float = 32.0
 @export var max_upgrade_lvl: int = 3
+var refund: int
 
 var show_range: bool = false
 var _base_vez_pos: Vector2 = Vector2.ZERO
@@ -44,7 +45,9 @@ func _get_enemy_node(body: Node2D) -> Node2D:
 func _process(_delta: float) -> void:
 	var safe_reload: float = maxf(reload_speed, 0.05)
 	$DamageTimer.wait_time = safe_reload
-	$DPS.text = str(roundi(damage_amount / safe_reload))
+	$Upgrades/DPS.text = str(roundi(damage_amount / safe_reload)) + " DPS"
+	refund = roundi(cost * 0.7)
+	$sell_Btn/Label2.text = "+" + str(refund)
 	if is_instance_valid(target) and not target.get("is_dead"):
 		$vez_turrety.look_at(target.global_position)
 		$vez_turrety.rotation += deg_to_rad(180)
@@ -154,7 +157,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			queue_redraw()
 
 func _on_sell_btn_pressed() -> void:
-	var refund: int = roundi(Global.turretLVL1_cost * 0.7)
+	refund = roundi(Global.turretLVL1_cost * 0.7)
 	Global.gold += refund
 	Global.spawn_floating_text(global_position, "+%dg" % refund)
 	Music.play_click()
@@ -166,6 +169,7 @@ func _on_cannon_dmg_btn_pressed() -> void:
 		0:
 			if Global.gold >= 180:
 				Global.gold -= 180
+				cost += 180
 				cannondmg = 1
 				damage_amount += 3
 				$Upgrades/Cost.text = "320"
@@ -176,6 +180,7 @@ func _on_cannon_dmg_btn_pressed() -> void:
 		1:
 			if Global.gold >= 320:
 				Global.gold -= 320
+				cost += 320
 				cannondmg = 2
 				damage_amount += 4
 				$Upgrades/Cost.text = "520"
@@ -186,11 +191,13 @@ func _on_cannon_dmg_btn_pressed() -> void:
 		2:
 			if Global.gold >= 520:
 				Global.gold -= 520
+				cost += 520
 				cannondmg = 3
 				damage_amount += 5
 				$Upgrades/Cost.text = "MAX"
 				$Upgrades/Count.text = "3/3"
 				$Upgrades/CannonDmgBtn.disabled = true
+				$Upgrades/CannonDmgBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_CYAN)
 				_aktualizuj_barvy()
 			else:
 				Music.play_error()
@@ -201,6 +208,7 @@ func _on_cannon_speed_btn_pressed() -> void:
 		0:
 			if Global.gold >= 160:
 				Global.gold -= 160
+				cost += 160
 				cannonspeed = 1
 				reload_speed = maxf(reload_speed - 0.10, 0.05)
 				$Upgrades/Cost2.text = "280"
@@ -211,6 +219,7 @@ func _on_cannon_speed_btn_pressed() -> void:
 		1:
 			if Global.gold >= 280:
 				Global.gold -= 280
+				cost += 280
 				cannonspeed = 2
 				reload_speed = maxf(reload_speed - 0.10, 0.05)
 				$Upgrades/Cost2.text = "460"
@@ -221,11 +230,33 @@ func _on_cannon_speed_btn_pressed() -> void:
 		2:
 			if Global.gold >= 460:
 				Global.gold -= 460
+				cost += 460
 				cannonspeed = 3
 				reload_speed = maxf(reload_speed - 0.10, 0.05)
 				$Upgrades/Cost2.text = "MAX"
 				$Upgrades/Count2.text = "3/3"
 				$Upgrades/CannonSpeedBtn.disabled = true
 				_aktualizuj_barvy()
+				$Upgrades/CannonSpeedBtn/Label2.add_theme_color_override("font_shadow_color", SHADOW_CYAN)
 			else:
 				Music.play_error()
+
+const SHADOW_CYAN := Color("00e5ff")
+const SHADOW_PINK := Color("ff007a")
+
+
+func _on_cannon_dmg_btn_mouse_entered() -> void:
+	if not $Upgrades/CannonDmgBtn.disabled:
+		$Upgrades/CannonDmgBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_PINK)
+
+func _on_cannon_dmg_btn_mouse_exited() -> void:
+	$Upgrades/CannonDmgBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_CYAN)
+
+
+func _on_cannon_speed_btn_mouse_entered() -> void:
+	if not $Upgrades/CannonSpeedBtn.disabled:
+		$Upgrades/CannonSpeedBtn/Label2.add_theme_color_override("font_shadow_color", SHADOW_PINK)
+
+
+func _on_cannon_speed_btn_mouse_exited() -> void:
+	$Upgrades/CannonSpeedBtn/Label2.add_theme_color_override("font_shadow_color", SHADOW_CYAN)

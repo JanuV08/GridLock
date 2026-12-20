@@ -14,7 +14,9 @@ extends Control
 @export var textura_railgun: Texture2D
 
 @export var kontejner_vezi: Node2D
-@export var ghost_scale: Vector2 = Vector2(4.0, 4.0)
+@export var scale_kanon: Vector2 = Vector2(4.0, 4.0)
+@export var scale_tesla: Vector2 = Vector2(3.0, 3.0)
+@export var scale_railgun: Vector2 = Vector2(4.0, 4.0)
 
 @export_flags_2d_physics var blokovane_vrstvy: int
 @export var polomer_zakladny: float = 24.0
@@ -85,6 +87,16 @@ func _get_turret_offset(turret_type: int) -> Vector2:
 		3:
 			return offset_railgun
 	return Vector2.ZERO
+	
+func _get_turret_scale(turret_type: int) -> Vector2:
+	match turret_type:
+		1:
+			return scale_kanon
+		2:
+			return scale_tesla
+		3:
+			return scale_railgun
+	return Vector2.ONE
 
 func vybrat_vez(textura: Texture2D, typ_veze: int) -> void:
 	zrusit_vyber()
@@ -96,7 +108,7 @@ func vybrat_vez(textura: Texture2D, typ_veze: int) -> void:
 	ghost = Sprite2D.new()
 	ghost.texture = textura
 	ghost.modulate = Color(1.0, 1.0, 1.0, 0.6)
-	ghost.scale = ghost_scale
+	ghost.scale = _get_turret_scale(typ_veze)
 	ghost.offset = _get_turret_offset(typ_veze)
 	ghost.z_index = 100
 	_get_svet().add_child(ghost)

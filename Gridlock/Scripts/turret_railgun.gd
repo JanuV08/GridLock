@@ -1,22 +1,47 @@
 extends Node2D
 
+const SHADOW_CYAN := Color("00e5ff")
+const SHADOW_PINK := Color("ff007a")
+
 @onready var damage_timer: Timer = $DamageTimer
 @onready var range_shape: CollisionShape2D = $range_Area2D/CollisionShape2D
 
 var target: Node2D = null
 @export var damage_amount = Global.railDMG
-@export var cost: int = 500
+@export var reload_speed = Global.railSpeed
+@export var cost: int = Global.turretLVL3_cost
 @export var bullet_scene: PackedScene = preload("res://Scenes/Shell_railgun.tscn")
 @export var bullet_speed: float = 1600.0
 @export var click_radius: float = 32.0
 
+var refund: int = 0
 var show_range: bool = false
 var _base_vez_pos: Vector2 = Vector2.ZERO
 var _recoil_tween: Tween = null
 
+var raildmg: int = 0
+var railspeed: int = 0
+
 func _ready() -> void:
 	_base_vez_pos = $vez_turrety.position
+	if $vez_turrety.material != null:
+		$vez_turrety.material = $vez_turrety.material.duplicate()
+	update_labels()
+	_aktualizuj_barvy()
 
+func _aktualizuj_barvy() -> void:
+	var mat := $vez_turrety.material as ShaderMaterial
+	if mat == null:
+		return
+	mat.set_shader_parameter("dmg_progress", float(raildmg) / 3.0)
+	mat.set_shader_parameter("reload_progress", float(railspeed) / 3.0)
+
+func update_labels() -> void:
+	var safe_reload: float = maxf(reload_speed, 0.05)
+	$DamageTimer.wait_time = safe_reload
+	$Upgrades/DPS.text = str(roundi(damage_amount / safe_reload)) + " DPS"
+	refund = roundi(cost * 0.7)
+	$sell_Btn/Label2.text = "+" + str(refund)
 
 func _get_enemy_node(body: Node2D) -> Node2D:
 	if body == null:
@@ -28,7 +53,6 @@ func _get_enemy_node(body: Node2D) -> Node2D:
 	return null
 
 func _process(_delta: float) -> void:
-	$DamageTimer.wait_time = Global.railSpeed
 	if is_instance_valid(target) and not target.get("is_dead"):
 		$vez_turrety.look_at(target.global_position)
 	else:
@@ -37,14 +61,14 @@ func _process(_delta: float) -> void:
 func find_target() -> void:
 	var overlapping_bodies = $range_Area2D.get_overlapping_bodies()
 	target = null
-	var highest_hp: int = 0
+	var highest_hp: float = 0.0
 	for body in overlapping_bodies:
 		var enemy = _get_enemy_node(body)
 		if enemy != null and not enemy.get("is_dead") and "current_hp" in enemy:
 			if enemy.current_hp > highest_hp:
 				highest_hp = enemy.current_hp
 				target = enemy
-			
+
 	if target != null:
 		if damage_timer.is_stopped():
 			damage_timer.start()
@@ -78,16 +102,15 @@ func _on_damage_timer_timeout() -> void:
 			bullet.global_position = muzzle_pos
 			bullet.target = target
 			bullet.target_pos = target.global_position
-			bullet.damage_amount = Global.railDMG
+			bullet.damage_amount = damage_amount
 			bullet.speed = bullet_speed
 			bullet.look_at(target.global_position)
 			get_tree().current_scene.add_child(bullet)
 		else:
 			if target.has_method("take_damage"):
-				target.take_damage(Global.railDMG)
+				target.take_damage(damage_amount)
 			elif "current_hp" in target:
-				target.current_hp -= Global.railDMG
-		
+				target.current_hp -= damage_amount
 
 func _play_recoil(target_pos: Vector2) -> void:
 	if _recoil_tween and _recoil_tween.is_valid():
@@ -138,6 +161,7 @@ func _spawn_rail_tracer(from_pos: Vector2, to_pos: Vector2) -> void:
 func toggle_range() -> void:
 	show_range = not show_range
 	$sell_Btn.visible = show_range
+	$Upgrades.visible = show_range
 	queue_redraw()
 
 func _draw() -> void:
@@ -155,13 +179,115 @@ func _unhandled_input(event: InputEvent) -> void:
 			toggle_range()
 		elif show_range:
 			show_range = false
-			if has_node("sell_Btn"):
-				$sell_Btn.visible = false
+			$sell_Btn.visible = false
+			$Upgrades.visible = false
 			queue_redraw()
-			
+
 func _on_sell_btn_pressed() -> void:
-	var refund: int = roundi(Global.turretLVL3_cost * 0.7)
+	refund = roundi(cost * 0.7)
 	Global.gold += refund
 	Global.spawn_floating_text(global_position, "+%dg" % refund)
 	Music.play_click()
-	$".".queue_free()
+	queue_free()
+
+func _on_rail_dmg_btn_pressed() -> void:
+	match raildmg:
+		0:
+			if Global.gold >= 350:
+				Music.play_click()
+				Global.gold -= 350
+				cost += 350
+				raildmg = 1
+				damage_amount += 15
+				$Upgrades/Cost.text = "550"
+				$Upgrades/Count.text = "1/3"
+				update_labels()
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()
+		1:
+			if Global.gold >= 550:
+				Music.play_click()
+				Global.gold -= 550
+				cost += 550
+				raildmg = 2
+				damage_amount += 20
+				$Upgrades/Cost.text = "850"
+				$Upgrades/Count.text = "2/3"
+				update_labels()
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()
+		2:
+			if Global.gold >= 850:
+				Music.play_click()
+				Global.gold -= 850
+				cost += 850
+				raildmg = 3
+				damage_amount += 30
+				$Upgrades/Cost.text = "MAX"
+				$Upgrades/Count.text = "3/3"
+				update_labels()
+				_aktualizuj_barvy()
+				$Upgrades/RailDmgBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_CYAN)
+				$Upgrades/RailDmgBtn.disabled = true
+			else:
+				Music.play_error()
+
+func _on_rail_speed_btn_pressed() -> void:
+	match railspeed:
+		0:
+			if Global.gold >= 320:
+				Music.play_click()
+				Global.gold -= 320
+				cost += 320
+				railspeed = 1
+				reload_speed = maxf(reload_speed - 0.15, 0.05)
+				$Upgrades/Cost2.text = "500"
+				$Upgrades/Count2.text = "1/3"
+				update_labels()
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()
+		1:
+			if Global.gold >= 500:
+				Music.play_click()
+				Global.gold -= 500
+				cost += 500
+				railspeed = 2
+				reload_speed = maxf(reload_speed - 0.15, 0.05)
+				$Upgrades/Cost2.text = "750"
+				$Upgrades/Count2.text = "2/3"
+				update_labels()
+				_aktualizuj_barvy()
+			else:
+				Music.play_error()
+		2:
+			if Global.gold >= 750:
+				Music.play_click()
+				Global.gold -= 750
+				cost += 750
+				railspeed = 3
+				reload_speed = maxf(reload_speed - 0.20, 0.05)
+				$Upgrades/Cost2.text = "MAX"
+				$Upgrades/Count2.text = "3/3"
+				update_labels()
+				_aktualizuj_barvy()
+				$Upgrades/RailSpeedBtn/Label2.add_theme_color_override("font_shadow_color", SHADOW_CYAN)
+				$Upgrades/RailSpeedBtn.disabled = true
+			else:
+				Music.play_error()
+
+func _on_rail_dmg_btn_mouse_entered() -> void:
+	if not $Upgrades/RailDmgBtn.disabled:
+		$Upgrades/RailDmgBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_PINK)
+
+func _on_rail_dmg_btn_mouse_exited() -> void:
+	$Upgrades/RailDmgBtn/Label.add_theme_color_override("font_shadow_color", SHADOW_CYAN)
+
+func _on_rail_speed_btn_mouse_entered() -> void:
+	if not $Upgrades/RailSpeedBtn.disabled:
+		$Upgrades/RailSpeedBtn/Label2.add_theme_color_override("font_shadow_color", SHADOW_PINK)
+
+func _on_rail_speed_btn_mouse_exited() -> void:
+	$Upgrades/RailSpeedBtn/Label2.add_theme_color_override("font_shadow_color", SHADOW_CYAN)

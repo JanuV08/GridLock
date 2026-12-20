@@ -13,15 +13,15 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rbbt3"]
 shader = ExtResource("3_7r2ip")
-shader_parameter/dmg_progress = 0.0
-shader_parameter/reload_progress = 0.0
+shader_parameter/dmg_progress = 1.0
+shader_parameter/reload_progress = 1.0
 shader_parameter/body_center = Vector2(0.78, 0.5)
 shader_parameter/body_radius_px = 7.1110003377725
 shader_parameter/blend_softness_px = 0.0
 shader_parameter/dmg_target_color = Color(0.75, 0.15, 1, 1)
-shader_parameter/reload_target_color = Color(0.15, 1, 0.35, 1)
+shader_parameter/reload_target_color = Color(1, 0, 0.49803922, 1)
 shader_parameter/only_blue_pixels = true
-shader_parameter/blue_sensitivity = 0.08
+shader_parameter/blue_sensitivity = 0.1490000070775
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ujabj"]
 radius = 8.003996
@@ -33,6 +33,7 @@ radius = 275.0
 script = ExtResource("1_iasbv")
 
 [node name="Podstavec_turrety" type="Sprite2D" parent="." unique_id=1790137673]
+visible = false
 texture = ExtResource("2_fp1i7")
 
 [node name="vez_turrety" type="Sprite2D" parent="." unique_id=772436437]
@@ -47,6 +48,7 @@ offset = Vector2(-25, -16)
 position = Vector2(-19.850267, 3.372835e-07)
 
 [node name="NoBuildZone" type="Area2D" parent="vez_turrety" unique_id=1466926336]
+visible = false
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 4
 collision_mask = 0
@@ -56,6 +58,7 @@ monitorable = false
 shape = SubResource("CircleShape2D_ujabj")
 
 [node name="range_Area2D" type="Area2D" parent="." unique_id=156589357]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="range_Area2D" unique_id=670972010]
 shape = SubResource("CircleShape2D_he84e")
@@ -89,17 +92,23 @@ text = "SELL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DPS" type="Label" parent="." unique_id=115128599]
-offset_left = -40.0
-offset_top = -50.0
-offset_right = 40.0
-offset_bottom = -16.0
-theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+[node name="Label2" type="Label" parent="sell_Btn" unique_id=965258094]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 66.0
+offset_right = 97.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
 theme_override_fonts/font = ExtResource("6_u4ola")
-theme_override_font_sizes/font_size = 16
-text = "AA"
+theme_override_font_sizes/font_size = 24
+text = "10000"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="sell_Btn" unique_id=551688668]
+position = Vector2(111.99999, 79)
+scale = Vector2(0.74999976, 0.74999976)
+texture = ExtResource("9_nw247")
 
 [node name="Upgrades" type="Control" parent="." unique_id=334814556]
 visible = false
@@ -108,6 +117,19 @@ layout_mode = 3
 anchors_preset = 0
 offset_left = -1.0
 offset_right = 2.0
+
+[node name="DPS" type="Label" parent="Upgrades" unique_id=115128599]
+layout_mode = 0
+offset_left = -39.0
+offset_top = -69.0
+offset_right = 41.0
+offset_bottom = -35.0
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("6_u4ola")
+theme_override_font_sizes/font_size = 16
+text = "AA"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CannonDmgBtn" type="TextureButton" parent="Upgrades" unique_id=1795187518]
 layout_mode = 0
@@ -122,15 +144,9 @@ stretch_mode = 0
 
 [node name="Label" type="Label" parent="Upgrades/CannonDmgBtn" unique_id=647832063]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -38.0
-offset_top = -11.5
-offset_right = 38.0
-offset_bottom = 11.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
@@ -259,5 +275,9 @@ vertical_alignment = 1
 [connection signal="body_exited" from="range_Area2D" to="." method="_on_range_area_2d_body_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
 [connection signal="pressed" from="sell_Btn" to="." method="_on_sell_btn_pressed"]
+[connection signal="mouse_entered" from="Upgrades/CannonDmgBtn" to="." method="_on_cannon_dmg_btn_mouse_entered"]
+[connection signal="mouse_exited" from="Upgrades/CannonDmgBtn" to="." method="_on_cannon_dmg_btn_mouse_exited"]
 [connection signal="pressed" from="Upgrades/CannonDmgBtn" to="." method="_on_cannon_dmg_btn_pressed"]
+[connection signal="mouse_entered" from="Upgrades/CannonSpeedBtn" to="." method="_on_cannon_speed_btn_mouse_entered"]
+[connection signal="mouse_exited" from="Upgrades/CannonSpeedBtn" to="." method="_on_cannon_speed_btn_mouse_exited"]
 [connection signal="pressed" from="Upgrades/CannonSpeedBtn" to="." method="_on_cannon_speed_btn_pressed"]

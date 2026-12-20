@@ -2,10 +2,25 @@
 
 [ext_resource type="Script" uid="uid://xo1wvhgv2aia" path="res://Scripts/turret_tesla.gd" id="1_oohm5"]
 [ext_resource type="Texture2D" uid="uid://d0kwbcwmqfw8g" path="res://assets/Turrets/turret_bottom.png" id="2_oohm5"]
+[ext_resource type="Shader" uid="uid://lhyul1nysot" path="res://Shaders/Turret_tesla.gdshader" id="3_27ku0"]
 [ext_resource type="Texture2D" uid="uid://f75rim8oli7i" path="res://assets/Turrets/turret_tesla.png" id="3_k4vo1"]
 [ext_resource type="AudioStream" uid="uid://cnc1ehmwgq0fl" path="res://assets/Sounds/nove_zvuky/shoot_tesla.wav" id="4_k4vo1"]
 [ext_resource type="Texture2D" uid="uid://lhugbwfpc2vk" path="res://assets/GUI/mainMenu/main-menu-quit-button-idle.png" id="5_g2uav"]
 [ext_resource type="FontFile" uid="uid://rr5b05y5dj4" path="res://assets/fonts/MidnightLetters-Italic.ttf" id="6_famyn"]
+[ext_resource type="Texture2D" uid="uid://d24sr446uxugl" path="res://assets/GUI/mainMenu/main-menu-start-button-idle.png" id="7_ajamb"]
+[ext_resource type="FontFile" uid="uid://ch5qx16xhvfbv" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="8_27ku0"]
+[ext_resource type="Texture2D" uid="uid://cxksrnasgpnwa" path="res://assets/GUI/gameUI/gold_icon.png" id="9_ihvhr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ajamb"]
+shader = ExtResource("3_27ku0")
+shader_parameter/dmg_progress = 0.0
+shader_parameter/reload_progress = 0.0
+shader_parameter/dmg_target_color = Color(0.75, 0.15, 1, 1)
+shader_parameter/reload_target_color = Color(1, 1, 1, 1)
+shader_parameter/outer_brightness = 2.5
+shader_parameter/outer_min_val = 0.18
+shader_parameter/core_min_val = 0.58
+shader_parameter/blue_sensitivity = 0.04
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n8fhi"]
 radius = 16.747482
@@ -17,15 +32,18 @@ radius = 175.0
 script = ExtResource("1_oohm5")
 
 [node name="Podstavec_turrety" type="Sprite2D" parent="." unique_id=79751571]
+visible = false
 scale = Vector2(3.6875, 3.6875)
 texture = ExtResource("2_oohm5")
 
 [node name="vez_turrety" type="Sprite2D" parent="." unique_id=1297442638]
+material = SubResource("ShaderMaterial_ajamb")
 rotation = 1.5707964
 scale = Vector2(3.2249181, 3.2249181)
 texture = ExtResource("3_k4vo1")
 
 [node name="NoBuildZone" type="Area2D" parent="vez_turrety" unique_id=608641328]
+visible = false
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 4
 collision_mask = 0
@@ -35,6 +53,7 @@ monitorable = false
 shape = SubResource("CircleShape2D_n8fhi")
 
 [node name="attackRange" type="Area2D" parent="." unique_id=1331218745]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attackRange" unique_id=1827355055]
 shape = SubResource("CircleShape2D_he84e")
@@ -68,7 +87,197 @@ text = "SELL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Label2" type="Label" parent="sell_Btn" unique_id=407013939]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 66.0
+offset_right = 97.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("6_famyn")
+theme_override_font_sizes/font_size = 24
+text = "10000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="sell_Btn" unique_id=1367687662]
+position = Vector2(111.99999, 79)
+scale = Vector2(0.74999976, 0.74999976)
+texture = ExtResource("9_ihvhr")
+
+[node name="Upgrades" type="Control" parent="." unique_id=1104728991]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DPS" type="Label" parent="Upgrades" unique_id=180448248]
+layout_mode = 0
+offset_left = -39.0
+offset_top = -90.0
+offset_right = 41.0
+offset_bottom = -56.0
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("6_famyn")
+theme_override_font_sizes/font_size = 16
+text = "AA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TeslaDmgBtn" type="TextureButton" parent="Upgrades" unique_id=1865391902]
+layout_mode = 0
+offset_left = 114.5
+offset_top = -47.8201
+offset_right = 204.5
+offset_bottom = -2.8200989
+texture_normal = ExtResource("7_ajamb")
+texture_hover = ExtResource("5_g2uav")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Upgrades/TeslaDmgBtn" unique_id=2045078019]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("8_27ku0")
+theme_override_font_sizes/font_size = 15
+text = "+DMG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="Upgrades" unique_id=599556122]
+layout_mode = 0
+offset_left = 215.0
+offset_top = -50.000008
+offset_right = 253.0
+offset_bottom = -26.000008
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
+theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
+theme_override_fonts/font = ExtResource("8_27ku0")
+theme_override_font_sizes/font_size = 20
+text = "220"
+
+[node name="Sprite2D" type="Sprite2D" parent="Upgrades/Cost" unique_id=26782491]
+position = Vector2(54, 11.5)
+texture = ExtResource("9_ihvhr")
+
+[node name="Upgrade" type="Label" parent="Upgrades" unique_id=1238531349]
+layout_mode = 0
+offset_left = 213.5
+offset_top = -24.820099
+offset_right = 297.5
+offset_bottom = -0.8200989
+theme_override_colors/font_color = Color(1, 0, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.2901961, 0, 0.2, 1)
+theme_override_fonts/font = ExtResource("8_27ku0")
+theme_override_font_sizes/font_size = 20
+text = "+2 DMG"
+
+[node name="Count" type="Label" parent="Upgrades" unique_id=611087017]
+layout_mode = 0
+offset_left = 56.0
+offset_top = -43.3201
+offset_right = 117.0
+offset_bottom = -6.320099
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_colors/font_shadow_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("8_27ku0")
+theme_override_font_sizes/font_size = 20
+text = "0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TeslaSpeedBtn" type="TextureButton" parent="Upgrades" unique_id=1139606030]
+layout_mode = 0
+offset_left = 114.5
+offset_top = 4.179901
+offset_right = 204.5
+offset_bottom = 49.1799
+texture_normal = ExtResource("7_ajamb")
+texture_hover = ExtResource("5_g2uav")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label2" type="Label" parent="Upgrades/TeslaSpeedBtn" unique_id=324098051]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("8_27ku0")
+theme_override_font_sizes/font_size = 15
+text = "-RELOAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Upgrade2" type="Label" parent="Upgrades" unique_id=1622958104]
+layout_mode = 0
+offset_left = 212.5
+offset_top = 28.179901
+offset_right = 321.5
+offset_bottom = 52.1799
+theme_override_colors/font_color = Color(0.2901961, 1, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.05831452, 0.29131567, 0.12010489, 1)
+theme_override_fonts/font = ExtResource("8_27ku0")
+theme_override_font_sizes/font_size = 20
+text = "-0.05 SEC"
+
+[node name="Cost2" type="Label" parent="Upgrades" unique_id=15795096]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 4.0
+offset_right = 253.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
+theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
+theme_override_fonts/font = ExtResource("8_27ku0")
+theme_override_font_sizes/font_size = 20
+text = "200"
+
+[node name="Sprite2D" type="Sprite2D" parent="Upgrades/Cost2" unique_id=551398898]
+position = Vector2(54, 11.5)
+texture = ExtResource("9_ihvhr")
+
+[node name="Count2" type="Label" parent="Upgrades" unique_id=520708076]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 8.679901
+offset_right = 117.0
+offset_bottom = 45.6799
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_colors/font_shadow_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("8_27ku0")
+theme_override_font_sizes/font_size = 20
+text = "0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="body_entered" from="attackRange" to="." method="_on_attack_range_body_entered"]
 [connection signal="body_exited" from="attackRange" to="." method="_on_attack_range_body_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
 [connection signal="pressed" from="sell_Btn" to="." method="_on_sell_btn_pressed"]
+[connection signal="mouse_entered" from="Upgrades/TeslaDmgBtn" to="." method="_on_tesla_dmg_btn_mouse_entered"]
+[connection signal="mouse_exited" from="Upgrades/TeslaDmgBtn" to="." method="_on_tesla_dmg_btn_mouse_exited"]
+[connection signal="pressed" from="Upgrades/TeslaDmgBtn" to="." method="_on_tesla_dmg_btn_pressed"]
+[connection signal="mouse_entered" from="Upgrades/TeslaSpeedBtn" to="." method="_on_tesla_speed_btn_mouse_entered"]
+[connection signal="mouse_exited" from="Upgrades/TeslaSpeedBtn" to="." method="_on_tesla_speed_btn_mouse_exited"]
+[connection signal="pressed" from="Upgrades/TeslaSpeedBtn" to="." method="_on_tesla_speed_btn_pressed"]

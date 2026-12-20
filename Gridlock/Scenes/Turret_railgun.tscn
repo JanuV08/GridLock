@@ -3,9 +3,26 @@
 [ext_resource type="Script" uid="uid://cmkl16gwxik10" path="res://Scripts/turret_railgun.gd" id="1_xswnr"]
 [ext_resource type="Texture2D" uid="uid://d0kwbcwmqfw8g" path="res://assets/Turrets/turret_bottom.png" id="2_faqoq"]
 [ext_resource type="Texture2D" uid="uid://dd3k664t50mrr" path="res://assets/Turrets/railgun_turret.png" id="3_loun1"]
+[ext_resource type="Shader" uid="uid://bppug7r6xeq58" path="res://Shaders/Turret_railgun.gdshader" id="3_sltrb"]
 [ext_resource type="AudioStream" uid="uid://b4wdp4jin0wns" path="res://assets/Sounds/nove_zvuky/shoot_railgun.wav" id="4_faqoq"]
 [ext_resource type="Texture2D" uid="uid://lhugbwfpc2vk" path="res://assets/GUI/mainMenu/main-menu-quit-button-idle.png" id="5_fm820"]
 [ext_resource type="FontFile" uid="uid://rr5b05y5dj4" path="res://assets/fonts/MidnightLetters-Italic.ttf" id="6_xmci3"]
+[ext_resource type="Texture2D" uid="uid://d24sr446uxugl" path="res://assets/GUI/mainMenu/main-menu-start-button-idle.png" id="7_gwopa"]
+[ext_resource type="FontFile" uid="uid://ch5qx16xhvfbv" path="res://assets/fonts/MidnightLetters-Regular.ttf" id="8_sltrb"]
+[ext_resource type="Texture2D" uid="uid://cxksrnasgpnwa" path="res://assets/GUI/gameUI/gold_icon.png" id="9_f82gj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sltrb"]
+shader = ExtResource("3_sltrb")
+shader_parameter/dmg_progress = 1.0
+shader_parameter/reload_progress = 1.0
+shader_parameter/split_x = 0.4
+shader_parameter/blend_softness = 0.0
+shader_parameter/dmg_target_color = Color(0.75, 0.15, 1, 1)
+shader_parameter/reload_target_color = Color(1, 0, 0.49803922, 1)
+shader_parameter/body_brightness = 1.35
+shader_parameter/min_val = 0.0
+shader_parameter/blue_sensitivity = 0.30000001192093
+shader_parameter/white_keep = 0.55
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ujabj"]
 radius = 4.850902
@@ -21,7 +38,7 @@ script = ExtResource("1_xswnr")
 texture = ExtResource("2_faqoq")
 
 [node name="vez_turrety" type="Sprite2D" parent="." unique_id=772436437]
-rotation = 1.5707964
+material = SubResource("ShaderMaterial_sltrb")
 scale = Vector2(4.122945, 4.122945)
 texture = ExtResource("3_loun1")
 centered = false
@@ -31,6 +48,7 @@ offset = Vector2(-16, -16)
 position = Vector2(39, 0)
 
 [node name="NoBuildZone" type="Area2D" parent="vez_turrety" unique_id=1036232884]
+visible = false
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 4
 collision_mask = 0
@@ -42,6 +60,7 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_ujabj")
 
 [node name="range_Area2D" type="Area2D" parent="." unique_id=156589357]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="range_Area2D" unique_id=1245016613]
 shape = SubResource("CircleShape2D_5gviv")
@@ -75,7 +94,197 @@ text = "SELL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Label2" type="Label" parent="sell_Btn" unique_id=1126712923]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 66.0
+offset_right = 97.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("6_xmci3")
+theme_override_font_sizes/font_size = 24
+text = "10000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="sell_Btn" unique_id=1403833468]
+position = Vector2(111.99999, 79)
+scale = Vector2(0.74999976, 0.74999976)
+texture = ExtResource("9_f82gj")
+
+[node name="Upgrades" type="Control" parent="." unique_id=170399498]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DPS" type="Label" parent="Upgrades" unique_id=1049915972]
+layout_mode = 0
+offset_left = -40.0
+offset_top = -74.0
+offset_right = 40.0
+offset_bottom = -40.0
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("6_xmci3")
+theme_override_font_sizes/font_size = 16
+text = "AA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RailDmgBtn" type="TextureButton" parent="Upgrades" unique_id=327300635]
+layout_mode = 0
+offset_left = 117.5
+offset_top = -46.8201
+offset_right = 207.5
+offset_bottom = -1.8200989
+texture_normal = ExtResource("7_gwopa")
+texture_hover = ExtResource("5_fm820")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Upgrades/RailDmgBtn" unique_id=2135196239]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("8_sltrb")
+theme_override_font_sizes/font_size = 15
+text = "+DMG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cost" type="Label" parent="Upgrades" unique_id=828672154]
+layout_mode = 0
+offset_left = 218.0
+offset_top = -49.000008
+offset_right = 256.0
+offset_bottom = -25.000008
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
+theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
+theme_override_fonts/font = ExtResource("8_sltrb")
+theme_override_font_sizes/font_size = 20
+text = "260"
+
+[node name="Sprite2D" type="Sprite2D" parent="Upgrades/Cost" unique_id=1317613848]
+position = Vector2(54, 11.5)
+texture = ExtResource("9_f82gj")
+
+[node name="Upgrade" type="Label" parent="Upgrades" unique_id=2008599962]
+layout_mode = 0
+offset_left = 216.5
+offset_top = -23.820099
+offset_right = 300.5
+offset_bottom = 0.17990112
+theme_override_colors/font_color = Color(1, 0, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.2901961, 0, 0.2, 1)
+theme_override_fonts/font = ExtResource("8_sltrb")
+theme_override_font_sizes/font_size = 20
+text = "+2 DMG"
+
+[node name="Count" type="Label" parent="Upgrades" unique_id=1603477939]
+layout_mode = 0
+offset_left = 59.0
+offset_top = -42.667206
+offset_right = 120.0
+offset_bottom = -5.667206
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_colors/font_shadow_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("8_sltrb")
+theme_override_font_sizes/font_size = 20
+text = "0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RailSpeedBtn" type="TextureButton" parent="Upgrades" unique_id=1115584660]
+layout_mode = 0
+offset_left = 117.5
+offset_top = 5.179901
+offset_right = 207.5
+offset_bottom = 50.1799
+texture_normal = ExtResource("7_gwopa")
+texture_hover = ExtResource("5_fm820")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label2" type="Label" parent="Upgrades/RailSpeedBtn" unique_id=1255990811]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0.8980392, 1, 1)
+theme_override_fonts/font = ExtResource("8_sltrb")
+theme_override_font_sizes/font_size = 15
+text = "-RELOAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Upgrade2" type="Label" parent="Upgrades" unique_id=916274565]
+layout_mode = 0
+offset_left = 215.5
+offset_top = 29.179901
+offset_right = 324.5
+offset_bottom = 53.1799
+theme_override_colors/font_color = Color(0.2901961, 1, 0.47843137, 1)
+theme_override_colors/font_shadow_color = Color(0.05831452, 0.29131567, 0.12010489, 1)
+theme_override_fonts/font = ExtResource("8_sltrb")
+theme_override_font_sizes/font_size = 20
+text = "-0.05 SEC"
+
+[node name="Cost2" type="Label" parent="Upgrades" unique_id=1005686151]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 5.0
+offset_right = 256.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(1, 0.7176471, 0.011764706, 1)
+theme_override_colors/font_shadow_color = Color(0.6284904, 0.4455658, 0.0041508116, 1)
+theme_override_fonts/font = ExtResource("8_sltrb")
+theme_override_font_sizes/font_size = 20
+text = "240"
+
+[node name="Sprite2D" type="Sprite2D" parent="Upgrades/Cost2" unique_id=977245574]
+position = Vector2(54, 11.5)
+texture = ExtResource("9_f82gj")
+
+[node name="Count2" type="Label" parent="Upgrades" unique_id=590394021]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 10.332794
+offset_right = 120.0
+offset_bottom = 47.332794
+theme_override_colors/font_color = Color(0.5803922, 0.6392157, 0.72156864, 1)
+theme_override_colors/font_shadow_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("8_sltrb")
+theme_override_font_sizes/font_size = 20
+text = "0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="body_entered" from="range_Area2D" to="." method="_on_range_area_2d_body_entered"]
 [connection signal="body_exited" from="range_Area2D" to="." method="_on_range_area_2d_body_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
 [connection signal="pressed" from="sell_Btn" to="." method="_on_sell_btn_pressed"]
+[connection signal="mouse_entered" from="Upgrades/RailDmgBtn" to="." method="_on_rail_dmg_btn_mouse_entered"]
+[connection signal="mouse_exited" from="Upgrades/RailDmgBtn" to="." method="_on_rail_dmg_btn_mouse_exited"]
+[connection signal="pressed" from="Upgrades/RailDmgBtn" to="." method="_on_rail_dmg_btn_pressed"]
+[connection signal="mouse_entered" from="Upgrades/RailSpeedBtn" to="." method="_on_rail_speed_btn_mouse_entered"]
+[connection signal="mouse_exited" from="Upgrades/RailSpeedBtn" to="." method="_on_rail_speed_btn_mouse_exited"]
+[connection signal="pressed" from="Upgrades/RailSpeedBtn" to="." method="_on_rail_speed_btn_pressed"]
