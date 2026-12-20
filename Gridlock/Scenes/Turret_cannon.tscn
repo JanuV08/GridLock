@@ -13,8 +13,8 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rbbt3"]
 shader = ExtResource("3_7r2ip")
-shader_parameter/dmg_progress = 1.0
-shader_parameter/reload_progress = 1.0
+shader_parameter/dmg_progress = 0.0
+shader_parameter/reload_progress = 0.0
 shader_parameter/body_center = Vector2(0.78, 0.5)
 shader_parameter/body_radius_px = 7.1110003377725
 shader_parameter/blend_softness_px = 0.0

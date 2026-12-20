@@ -13,8 +13,8 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sltrb"]
 shader = ExtResource("3_sltrb")
-shader_parameter/dmg_progress = 1.0
-shader_parameter/reload_progress = 1.0
+shader_parameter/dmg_progress = 0.0
+shader_parameter/reload_progress = 0.0
 shader_parameter/split_x = 0.4
 shader_parameter/blend_softness = 0.0
 shader_parameter/dmg_target_color = Color(0.75, 0.15, 1, 1)
